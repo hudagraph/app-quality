@@ -1,43 +1,82 @@
+<div align="center">
+
 # App Quality Standard Skill
 
-> Kumpulan aturan & SOP pengembangan aplikasi berkualitas (UI/UX, Arsitektur, Performa, Keamanan & QA) dalam format Agent Skill (`SKILL.md`) untuk memastikan AI Coding Assistant (Antigravity, Claude Code, Cursor, Windsurf, Codex, Cline, GitHub Copilot) menghasilkan kode siap produksi.
+**Biar aplikasi hasil AI Coding nggak cuma jalan di `localhost`, tapi benar-benar siap produksi.**
 
-Repositori ini dirancang untuk **vibe coders**, **indie hackers**, dan **tim software engineering** agar kode yang dihasilkan AI tidak sekadar jalan di localhost (*prototype-only*), melainkan memenuhi standar industri dari sisi UI/UX, arsitektur, efisiensi performa, keamanan, dan keandalan sistem.
+[![MIT License](https://img.shields.io/badge/License-MIT-22c55e.svg?style=flat-square)](./LICENSE)
+[![Agent Skill](https://img.shields.io/badge/Format-SKILL.md-0ea5e9.svg?style=flat-square)](./skills/app-quality-standard/SKILL.md)
+[![GitHub Stars](https://img.shields.io/github/stars/hudagraph/app-quality?style=flat-square&color=eab308)](https://github.com/hudagraph/app-quality/stargazers)
+[![Compatible](https://img.shields.io/badge/Works%20With-Antigravity%20%7C%20Claude%20%7C%20Cursor%20%7C%20Windsurf%20%7C%20Copilot-6366f1.svg?style=flat-square)](#-panduan-integrasi-manual)
+
+Kumpulan standar & SOP pengembangan web/app (**UI/UX, Arsitektur, Performa, Keamanan & QA**) dalam format **Agent Skill (`SKILL.md`)** untuk **vibe coders**, **indie hackers**, dan **developer Indonesia**.
+
+[Coba dalam 30 Detik](#-coba-dalam-30-detik) · [Before vs After](#-before-vs-after) · [Go-Live Checklist](./skills/app-quality-standard/references/go-live-checklist.md) · [Contoh Prompt](./skills/app-quality-standard/examples/prompt-examples.md)
+
+</div>
 
 ---
 
-## Keunggulan Utama
+## Kenapa Skill Ini Dibuat?
 
-* **Standar Siap Pakai:** Mengintegrasikan praktik terbaik software engineering tanpa konfigurasi rumit.
-* **Multi-Platform Compatible:** Mengikuti standar terbuka Agent Skills (`skills/<name>/SKILL.md`), sehingga mudah dipasang di berbagai IDE dan AI Agent modern.
-* **Fokus Production-Ready:** Menghindari pola *quick-and-dirty code* yang menyulitkan saat aplikasi sudah punya pengguna nyata.
-* **Self-Contained:** Instruksi inti, checklist Go-Live, dan contoh prompt tersimpan rapi dalam satu paket skill.
+Masalah paling sering saat *vibe coding* dengan AI: fitur memang cepat jadi, tapi pas mau deploy ke user nyata ternyata masih banyak bolongnya — tombol tanpa loading state, query database N+1 tanpa index, `console.log` bertebaran, input nggak divalidasi di backend, sampai API key lupa dipindah ke `.env`.
+
+Dengan **`app-quality-standard`**, kamu nggak perlu nulis ulang aturan panjang di setiap prompt. Cukup pasang sekali, AI Agent otomatis menerapkan guardrail standar industri dan memberi peringatan proaktif kalau ada pola kode yang berisiko.
 
 ---
 
-## Instalasi Cepat (1 Perintah — Direkomendasikan)
+## Coba dalam 30 Detik
 
-Jika Anda menggunakan CLI Agent Skills (`skills.sh`), cukup jalankan perintah berikut di terminal:
+### 1. Install dengan 1 Perintah
 
 ```bash
 npx skills add hudagraph/app-quality
 ```
 
-Perintah di atas otomatis memasang skill `app-quality-standard` lengkap beserta `references/go-live-checklist.md` dan `examples/prompt-examples.md` ke AI coding assistant yang Anda gunakan.
+### 2. Langsung Uji di Project Kamu Sekarang
+
+Buka AI coding assistant kamu (Antigravity, Claude Code, Cursor, dll.) lalu jalankan prompt ini di project yang sedang kamu kerjakan:
+
+> *"Gunakan skill `app-quality-standard` untuk mengaudit project ini. Cek apakah ada komponen UI yang belum punya 4 feedback states (loading/success/error/empty), potensi celah keamanan atau hardcoded secret, N+1 query / missing index, dan berikan ringkasan perbaikannya."*
+
+Lihat berapa banyak potensi bug produksi yang langsung tertangkap sebelum user kamu menemukannya.
+
+---
+
+## Before vs After
+
+| Aspek | Tanpa Skill (Default AI Output) | Pakai `app-quality-standard` |
+|---|---|---|
+| **UI & UX** | Hanya tampilan *happy path*; saat loading diam saja, saat data kosong layar blank. | Wajib 4 Feedback States (**Loading, Success, Error, Empty**), spasi 4/8px, responsif, & kontras **WCAG 2.1 AA**. |
+| **Arsitektur & DB** | Query database dicampur di komponen UI/route, tanpa index pada Foreign Key. | Pemisahan tegas (**UI → Service → Repository**), normalisasi **3NF**, penamaan `snake_case`, & index wajib. |
+| **Performa** | Return semua data sekaligus tanpa limit, rawan N+1 query, gambar berat. | Paginasi wajib untuk list `> 20` item, cegah N+1 query, WebP/AVIF + lazy loading, target **Core Web Vitals**. |
+| **Keamanan** | Validasi hanya di frontend, rawan XSS/SQLi, kadang saran simpan token di `localStorage`. | Validasi berlapis client + server, RBAC/RLS, cookie `HttpOnly`/`Secure`/`SameSite`, & **peringatan proaktif** saat ada pola tidak aman. |
+| **Kesiapan Rilis** | Langsung deploy tanpa audit sistematis. | Dilengkapi **15-poin [Go-Live Readiness Checklist](./skills/app-quality-standard/references/go-live-checklist.md)** sebelum rilis. |
+
+---
+
+## 5 Pilar Kualitas Utama
+
+1. **UI/UX & Aksesibilitas:** Navigasi ≤ 3 langkah, 4 Feedback States, skala spasi 4/8px, responsivitas Mobile/Tablet/Desktop, & WCAG 2.1 AA.
+2. **Arsitektur & Kebersihan Kode:** Separation of Concerns, database 3NF + indexing, penamaan deskriptif, bebas *dead code*, `console.log`, & wajib `.env.example`.
+3. **Performa Sistem:** Optimasi WebP/AVIF & lazy loading, paginasi API `> 20` item, anti N+1 Query, caching, serta target Google Web Vitals (`LCP < 2.5s`, `CLS < 0.1`, `INP < 200ms`).
+4. **Keamanan & Ketahanan Sistem:** Validasi/sanitasi berlapis (anti XSS/SQLi), RBAC/RLS, manajemen sesi aman, bebas hardcoded secrets, plus penanganan offline, timeout, retry, & fallback UI.
+5. **Pengujian & Operasional (QA & Ops):** Pengujian *Happy Path* & *Negative Testing*, uji lintas browser/layar, backup database, & error monitoring di produksi.
 
 ---
 
 ## Panduan Integrasi Manual
 
-Jika ingin memasang secara manual, clone repositori ini terlebih dahulu:
+Jika tidak menggunakan `npx skills add`, clone repositori ini terlebih dahulu:
 
 ```bash
 git clone https://github.com/hudagraph/app-quality.git
 ```
 
-### 1. Antigravity & Agent Skills Open Standard (Project-Level)
+<details>
+<summary><strong>1. Antigravity & Agent Skills Open Standard</strong></summary>
 
-Salin seluruh folder skill ke direktori `.agents/skills/` di proyek Anda:
+Pasang per project (`.agents/skills/`):
 
 ```bash
 mkdir -p .agents/skills
@@ -51,46 +90,54 @@ mkdir -p ~/.gemini/config/skills
 cp -r app-quality/skills/app-quality-standard ~/.gemini/config/skills/
 ```
 
-### 2. Claude Code
+</details>
 
-Pasang secara global untuk semua proyek di Claude Code:
+<details>
+<summary><strong>2. Claude Code</strong></summary>
 
 ```bash
 mkdir -p ~/.claude/skills
 cp -r app-quality/skills/app-quality-standard ~/.claude/skills/
 ```
 
-### 3. Cursor IDE
+</details>
 
-Salin `SKILL.md` ke format aturan Cursor terbaru (`.cursor/rules/`):
+<details>
+<summary><strong>3. Cursor IDE</strong></summary>
+
+Format aturan Cursor terbaru (`.cursor/rules/`):
 
 ```bash
 mkdir -p .cursor/rules
 cp app-quality/skills/app-quality-standard/SKILL.md .cursor/rules/app-quality-standard.mdc
 ```
 
-*(Opsional untuk versi Cursor lama)*:
+*(Opsional untuk Cursor versi lama)*:
 
 ```bash
 cp app-quality/skills/app-quality-standard/SKILL.md .cursorrules
 ```
 
-### 4. Windsurf IDE
+</details>
 
-Salin isi `SKILL.md` ke berkas aturan Windsurf di akar proyek:
+<details>
+<summary><strong>4. Windsurf IDE</strong></summary>
 
 ```bash
 cp app-quality/skills/app-quality-standard/SKILL.md .windsurfrules
 ```
 
-### 5. GitHub Copilot
+</details>
 
-Salin `SKILL.md` ke direktori petunjuk GitHub Copilot:
+<details>
+<summary><strong>5. GitHub Copilot</strong></summary>
 
 ```bash
 mkdir -p .github
 cp app-quality/skills/app-quality-standard/SKILL.md .github/copilot-instructions.md
 ```
+
+</details>
 
 ---
 
@@ -98,7 +145,8 @@ cp app-quality/skills/app-quality-standard/SKILL.md .github/copilot-instructions
 
 ```text
 app-quality/
-├── README.md                                          # Dokumentasi utama & panduan instalasi multi-platform
+├── README.md                                          # Dokumentasi utama & panduan instalasi
+├── CONTRIBUTING.md                                    # Panduan kontribusi & request standar baru
 ├── LICENSE                                            # Lisensi open-source MIT
 ├── .gitignore                                         # Pengecualian file sistem & sementara
 └── skills/
@@ -107,20 +155,21 @@ app-quality/
         ├── references/
         │   └── go-live-checklist.md                   # Daftar periksa 15 poin sebelum deploy ke produksi
         └── examples/
-            └── prompt-examples.md                     # Contoh skenario & prompt siap pakai untuk uji skill
+            └── prompt-examples.md                     # 4 skenario prompt siap pakai untuk uji skill
 ```
 
 ---
 
-## Pilar Kualitas Utama
+## Roadmap
 
-1. **UI/UX & Aksesibilitas:** Kelengkapan 4 Feedback States (Loading, Success, Error, Empty), skala spasi kelipatan 4/8px, responsivitas multi-perangkat, dan WCAG 2.1 AA.
-2. **Arsitektur & Kebersihan Kode:** Separation of Concerns (UI / Service / Repository), normalisasi 3NF, indexing database, bebas *dead code* & `console.log`.
-3. **Performa Sistem:** Optimasi aset WebP/AVIF & lazy loading, paginasi API `> 20` item, pencegahan N+1 Query, serta target Google Web Vitals (`LCP < 2.5s`, `CLS < 0.1`, `INP < 200ms`).
-4. **Keamanan Data & Ketahanan:** Validasi & sanitasi input berlapis, RBAC/RLS, cookie sesi aman, bebas hardcoded secrets (`.env`), serta penanganan offline/timeout/retry/fallback.
-5. **Pengujian & Operasional (QA & Ops):** Pengujian Happy Path & Negative Testing, uji lintas browser/layar, backup database, dan error monitoring di produksi.
+Repositori ini dirancang modular supaya bisa terus berkembang mengikuti kebutuhan builder Indonesia:
 
-Lihat contoh penggunaan di [prompt-examples.md](./skills/app-quality-standard/examples/prompt-examples.md) dan daftar audit rilis di [go-live-checklist.md](./skills/app-quality-standard/references/go-live-checklist.md).
+- [x] **v1.0** — `app-quality-standard`: Standar inti web/app siap produksi + 15-poin Go-Live Checklist.
+- [ ] **v1.1** — Contoh output audit nyata (*Before/After code snippets*) untuk React/Next.js & Node.js.
+- [ ] **v1.2** — Skill tambahan khusus **Security Deep Audit** (OWASP & RLS checklist untuk Supabase/Firebase).
+- [ ] **v1.3** — Skill khusus **Mobile App Readiness** (Play Store & App Store pre-submission checklist).
+
+Punya ide skill atau standar tambahan? Buka [Issue](https://github.com/hudagraph/app-quality/issues) atau baca [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ---
 
@@ -128,17 +177,23 @@ Lihat contoh penggunaan di [prompt-examples.md](./skills/app-quality-standard/ex
 
 Aturan teknis di dalam skill ini disusun dengan mengacu pada standar global teruji berikut:
 
-* **W3C Web Content Accessibility Guidelines (WCAG) 2.1:** Acuan standar rasio kontras warna Level AA (`4.5:1`) dan ukuran target sentuh antarmuka.
-* **Nielsen Norman Group — 10 Usability Heuristics:** Acuan prinsip *Visibility of System Status* pada penyediaan Loading, Success, Error, dan Empty States.
-* **OWASP Top 10 & Application Security Verification Standard (ASVS):** Acuan validasi input berlapis, pencegahan XSS/SQL Injection, kontrol akses (RBAC), dan keamanan sesi.
-* **The Twelve-Factor App:** Acuan pemisahan konfigurasi serta kredensial dari kode sumber menggunakan *environment variables*.
-* **Google Web Vitals:** Acuan metrik performa pemuatan dan stabilitas visual halaman (`LCP < 2.5s`, `CLS < 0.1`, `INP < 200ms`).
-* **ISO/IEC 25010 Software Quality Model:** Kerangka acuan karakteristik kualitas perangkat lunak (reliabilitas, keamanan, maintainability, dan efisiensi performa).
-* **ISTQB Foundation Level Syllabus:** Acuan metodologi pengujian fungsional (*happy path*) dan pengujian negatif (*negative testing*).
-* **Agent Skills Open Format:** Format standar spesifikasi terbuka untuk pembuatan instruksi modular pada AI Agent.
+* **W3C Web Content Accessibility Guidelines (WCAG) 2.1:** Rasio kontras warna Level AA (`4.5:1`) dan ukuran target sentuh antarmuka.
+* **Nielsen Norman Group — 10 Usability Heuristics:** Prinsip *Visibility of System Status* (Loading, Success, Error, Empty States).
+* **OWASP Top 10 & ASVS:** Validasi input berlapis, pencegahan XSS/SQL Injection, RBAC, dan keamanan sesi.
+* **The Twelve-Factor App:** Pemisahan konfigurasi dan kredensial dari kode sumber via *environment variables*.
+* **Google Web Vitals:** Metrik performa `LCP < 2.5s`, `CLS < 0.1`, dan `INP < 200ms`.
+* **ISO/IEC 25010 Software Quality Model:** Reliabilitas, keamanan, maintainability, dan efisiensi performa.
+* **ISTQB Foundation Level Syllabus:** Metodologi *Happy Path* dan *Negative Testing*.
+* **Agent Skills Open Format:** Spesifikasi terbuka untuk instruksi modular AI Agent.
 
 ---
 
-## Lisensi
+## Dukung Proyek Ini
 
-Dirilis di bawah lisensi [MIT](./LICENSE) — bebas digunakan, dimodifikasi, dan dibagikan untuk proyek personal maupun komersial.
+Kalau skill ini membantu project kamu jadi lebih rapi, aman, dan siap rilis:
+
+1. **Kasih ⭐ Star** di repositori ini supaya makin banyak builder Indonesia yang terbantu (dan gampang kamu cari lagi saat butuh).
+2. **Bagikan** ke teman tim atau komunitas *vibe coding* kamu.
+3. **Kontribusi** ide standar baru lewat [Issues](https://github.com/hudagraph/app-quality/issues) atau Pull Request.
+
+Dirilis di bawah lisensi [MIT](./LICENSE) oleh [hudagraph](https://github.com/hudagraph).

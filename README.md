@@ -7,11 +7,11 @@
 [![MIT License](https://img.shields.io/badge/License-MIT-22c55e.svg?style=flat-square)](./LICENSE)
 [![Agent Skill](https://img.shields.io/badge/Format-SKILL.md-0ea5e9.svg?style=flat-square)](./skills/app-quality-standard/SKILL.md)
 [![GitHub Stars](https://img.shields.io/github/stars/hudagraph/app-quality?style=flat-square&color=eab308)](https://github.com/hudagraph/app-quality/stargazers)
-[![Compatible](https://img.shields.io/badge/Works%20With-Antigravity%20%7C%20Claude%20%7C%20Cursor%20%7C%20Windsurf%20%7C%20Copilot-6366f1.svg?style=flat-square)](#-panduan-integrasi-manual)
+[![Compatible](https://img.shields.io/badge/Works%20With-Antigravity%20%7C%20Claude%20Code%20%7C%20Gemini%20Web%20%7C%20ChatGPT-6366f1.svg?style=flat-square)](./docs/INSTALL.md)
 
 Kumpulan standar & SOP pengembangan web/app (**UI/UX, Arsitektur, Performa, Keamanan & QA**) dalam format **Agent Skill (`SKILL.md`)** untuk **vibe coders**, **indie hackers**, dan **developer Indonesia**.
 
-[Coba dalam 30 Detik](#-coba-dalam-30-detik) · [Before vs After](#-before-vs-after) · [Go-Live Checklist](./skills/app-quality-standard/references/go-live-checklist.md) · [Contoh Prompt](./skills/app-quality-standard/examples/prompt-examples.md)
+[**▶ Live Demo Before vs After (5 Pilar)**](https://hudagraph.github.io/app-quality/demo/) · [Panduan Install (4 AI)](./docs/INSTALL.md) · [Coba dalam 30 Detik](#-coba-dalam-30-detik) · [Go-Live Checklist](./skills/app-quality-standard/references/go-live-checklist.md) · [Contoh Prompt](./skills/app-quality-standard/examples/prompt-examples.md)
 
 </div>
 
@@ -45,6 +45,8 @@ Lihat berapa banyak potensi bug produksi yang langsung tertangkap sebelum user k
 
 ## Before vs After
 
+> **Ingin lihat bedanya langsung tanpa install?** Buka [**Interactive Demo: Before vs After (5 Pilar Lengkap)**](https://hudagraph.github.io/app-quality/demo/) — coba langsung simulasi double-submit, offline error, 45 item pagination, uji XSS, tampilan mobile `375px`, dan 15-poin Go-Live Checklist di browser!
+
 | Aspek | Tanpa Skill (Default AI Output) | Pakai `app-quality-standard` |
 |---|---|---|
 | **UI & UX** | Hanya tampilan *happy path*; saat loading diam saja, saat data kosong layar blank. | Wajib 4 Feedback States (**Loading, Success, Error, Empty**), spasi 4/8px, responsif, & kontras **WCAG 2.1 AA**. |
@@ -65,77 +67,36 @@ Lihat berapa banyak potensi bug produksi yang langsung tertangkap sebelum user k
 
 ---
 
-## Panduan Integrasi Manual
+## Panduan Instalasi (4 Platform AI Utama)
 
-Jika tidak menggunakan `npx skills add`, clone repositori ini terlebih dahulu:
+Pilih platform AI yang kamu pakai. Untuk panduan lengkap step-by-step (**Windows PowerShell**, **macOS/Linux**, **Download ZIP tanpa terminal**, dan **Tes Verifikasi 10 Detik**), buka **[docs/INSTALL.md](./docs/INSTALL.md)**.
 
-```bash
-git clone https://github.com/hudagraph/app-quality.git
-```
-
-<details>
-<summary><strong>1. Antigravity & Agent Skills Open Standard</strong></summary>
-
-Pasang per project (`.agents/skills/`):
-
-```bash
-mkdir -p .agents/skills
-cp -r app-quality/skills/app-quality-standard .agents/skills/
-```
-
-Atau pasang secara global di Antigravity:
-
-```bash
-mkdir -p ~/.gemini/config/skills
-cp -r app-quality/skills/app-quality-standard ~/.gemini/config/skills/
-```
-
-</details>
+| Platform | Cara Tercepat Pasang | Panduan Lengkap |
+|---|---|---|
+| **1. Antigravity** | Jalankan `npx skills add hudagraph/app-quality` atau copy ke `.agents/skills/app-quality-standard/` | [Panduan Antigravity](./docs/INSTALL.md#1-antigravity) |
+| **2. Claude Code** | Jalankan `npx skills add hudagraph/app-quality` atau copy ke `~/.claude/skills/app-quality-standard/` | [Panduan Claude Code](./docs/INSTALL.md#2-claude-code) |
+| **3. Gemini Web** (`gemini.google.com`) | Tanpa terminal: buat **Gem** baru → copy-paste isi [Raw `SKILL.md`](https://raw.githubusercontent.com/hudagraph/app-quality/main/skills/app-quality-standard/SKILL.md) | [Panduan Gemini Web](./docs/INSTALL.md#3-gemini-web-geminigooglecom) |
+| **4. ChatGPT** (`chatgpt.com`) | Tanpa terminal: pakai **Projects** / **Custom GPT** atau paste [Raw `SKILL.md`](https://raw.githubusercontent.com/hudagraph/app-quality/main/skills/app-quality-standard/SKILL.md) di awal chat | [Panduan ChatGPT](./docs/INSTALL.md#4-chatgpt-chatgptcom) |
 
 <details>
-<summary><strong>2. Claude Code</strong></summary>
+<summary><strong>Platform IDE Lainnya (Cursor, Windsurf, GitHub Copilot)</strong></summary>
 
-```bash
-mkdir -p ~/.claude/skills
-cp -r app-quality/skills/app-quality-standard ~/.claude/skills/
-```
+Setelah `git clone https://github.com/hudagraph/app-quality.git`:
 
-</details>
-
-<details>
-<summary><strong>3. Cursor IDE</strong></summary>
-
-Format aturan Cursor terbaru (`.cursor/rules/`):
-
-```bash
-mkdir -p .cursor/rules
-cp app-quality/skills/app-quality-standard/SKILL.md .cursor/rules/app-quality-standard.mdc
-```
-
-*(Opsional untuk Cursor versi lama)*:
-
-```bash
-cp app-quality/skills/app-quality-standard/SKILL.md .cursorrules
-```
-
-</details>
-
-<details>
-<summary><strong>4. Windsurf IDE</strong></summary>
-
-```bash
-cp app-quality/skills/app-quality-standard/SKILL.md .windsurfrules
-```
-
-</details>
-
-<details>
-<summary><strong>5. GitHub Copilot</strong></summary>
-
-```bash
-mkdir -p .github
-cp app-quality/skills/app-quality-standard/SKILL.md .github/copilot-instructions.md
-```
+- **Cursor IDE:**
+  ```bash
+  mkdir -p .cursor/rules
+  cp app-quality/skills/app-quality-standard/SKILL.md .cursor/rules/app-quality-standard.mdc
+  ```
+- **Windsurf IDE:**
+  ```bash
+  cp app-quality/skills/app-quality-standard/SKILL.md .windsurfrules
+  ```
+- **GitHub Copilot:**
+  ```bash
+  mkdir -p .github
+  cp app-quality/skills/app-quality-standard/SKILL.md .github/copilot-instructions.md
+  ```
 
 </details>
 
@@ -145,7 +106,13 @@ cp app-quality/skills/app-quality-standard/SKILL.md .github/copilot-instructions
 
 ```text
 app-quality/
-├── README.md                                          # Dokumentasi utama & panduan instalasi
+├── README.md                                          # Dokumentasi utama & ringkasan instalasi
+├── docs/
+│   └── INSTALL.md                                     # Panduan install detail: Antigravity, Claude Code, Gemini Web, ChatGPT
+├── demo/                                              # Prototype interaktif Before vs After (GitHub Pages ready)
+│   ├── index.html
+│   ├── styles.css
+│   └── app.js
 ├── CONTRIBUTING.md                                    # Panduan kontribusi & request standar baru
 ├── LICENSE                                            # Lisensi open-source MIT
 ├── .gitignore                                         # Pengecualian file sistem & sementara
@@ -165,7 +132,7 @@ app-quality/
 Repositori ini dirancang modular supaya bisa terus berkembang mengikuti kebutuhan builder Indonesia:
 
 - [x] **v1.0** — `app-quality-standard`: Standar inti web/app siap produksi + 15-poin Go-Live Checklist.
-- [ ] **v1.1** — Contoh output audit nyata (*Before/After code snippets*) untuk React/Next.js & Node.js.
+- [x] **v1.1** — Prototype interaktif *Before vs After* (`demo/`) & panduan instalasi 4 platform AI (`docs/INSTALL.md`).
 - [ ] **v1.2** — Skill tambahan khusus **Security Deep Audit** (OWASP & RLS checklist untuk Supabase/Firebase).
 - [ ] **v1.3** — Skill khusus **Mobile App Readiness** (Play Store & App Store pre-submission checklist).
 

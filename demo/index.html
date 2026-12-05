@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Before vs After Demo — App Quality Standard Skill</title>
+  <meta name="description" content="Prototype interaktif yang memperlihatkan perbedaan nyata aplikasi hasil vibe coding default vs aplikasi dengan skill app-quality-standard pada 5 pilar kualitas.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Langsung ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <span class="brand-badge">Interactive Proof</span>
+        <h1 class="site-title">App Quality Standard: Before vs After</h1>
+        <p class="site-subtitle">
+          Bandingkan langsung hasil aplikasi <strong>Manajemen Produk (Mini Toko/SaaS)</strong> dari <em>vibe coding</em> biasa vs setelah memasang skill <code>app-quality-standard</code> — mencakup seluruh <strong>5 Pilar Kualitas</strong>.
+        </p>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-secondary" href="https://github.com/hudagraph/app-quality/blob/main/docs/INSTALL.md" target="_blank" rel="noopener noreferrer">
+          Panduan Install (4 AI)
+        </a>
+        <a class="btn btn-primary" href="https://github.com/hudagraph/app-quality" target="_blank" rel="noopener noreferrer">
+          Star di GitHub
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="sticky-controls" role="region" aria-label="Pengontrol Mode Before dan After">
+    <div class="container sticky-inner">
+      <div class="mode-switch" role="group" aria-label="Pilih mode perbandingan">
+        <button type="button" id="btn-mode-before" class="mode-btn is-before-active" aria-pressed="true">
+          <span class="mode-dot mode-dot-bad" aria-hidden="true"></span>
+          <span>Before (Tanpa Skill)</span>
+        </button>
+        <button type="button" id="btn-mode-after" class="mode-btn" aria-pressed="false">
+          <span class="mode-dot mode-dot-good" aria-hidden="true"></span>
+          <span>After (Pakai Skill)</span>
+        </button>
+      </div>
+
+      <div class="score-pill" id="live-score-pill" aria-live="polite">
+        <span class="score-label">Go-Live Score:</span>
+        <strong id="live-score-value" class="score-value is-bad">1 / 15 Lolos</strong>
+      </div>
+
+      <nav class="pillar-nav" aria-label="Navigasi 5 Pilar">
+        <a href="#pilar-1" class="pillar-chip">1. UI/UX</a>
+        <a href="#pilar-2" class="pillar-chip">2. Arsitektur &amp; DB</a>
+        <a href="#pilar-3" class="pillar-chip">3. Performa</a>
+        <a href="#pilar-4" class="pillar-chip">4. Keamanan</a>
+        <a href="#pilar-5" class="pillar-chip">5. QA &amp; Ops</a>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main-content" class="container main-stack">
+
+    <!-- PILAR 1, 3, 4 LIVE SIMULATOR -->
+    <section id="pilar-1" class="section-card" aria-labelledby="sim-heading">
+      <div class="section-header">
+        <div>
+          <span class="pillar-tag">Pilar 1, 3 &amp; 4 · Live Interactive Simulator</span>
+          <h2 id="sim-heading">Simulasi Aplikasi Nyata: Dashboard Produk Mini-SaaS</h2>
+          <p class="section-desc">
+            Klik skenario di bawah ini, lalu ubah toggle <strong>Before ↔ After</strong> di atas untuk melihat bagaimana aplikasi bereaksi terhadap kondisi dunia nyata.
+          </p>
+        </div>
+      </div>
+
+      <!-- Scenario Trigger Bar -->
+      <div class="scenario-bar" role="group" aria-label="Skenario simulasi kondisi nyata">
+        <button type="button" class="scenario-btn is-active" data-scenario="normal">
+          1. Normal (Happy Path)
+        </button>
+        <button type="button" class="scenario-btn" data-scenario="loading">
+          2. Loading Lambat (1.5s)
+        </button>
+        <button type="button" class="scenario-btn" data-scenario="error">
+          3. Server Error / Offline
+        </button>
+        <button type="button" class="scenario-btn" data-scenario="empty">
+          4. Data Kosong
+        </button>
+        <button type="button" class="scenario-btn" data-scenario="scale">
+          5. 45 Produk (Performa)
+        </button>
+        <button type="button" class="scenario-btn" data-scenario="xss">
+          6. Uji XSS &amp; Input Ngawur
+        </button>
+        <button type="button" id="btn-toggle-mobile" class="scenario-btn scenario-btn-outline" aria-pressed="false">
+          Viewport Mobile (375px)
+        </button>
+      </div>
+
+      <!-- Simulated App Frame -->
+      <div id="sim-viewport-wrapper" class="sim-viewport-wrapper">
+        <div id="sim-app" class="sim-app is-before" aria-live="polite">
+          <!-- Simulated App Topbar -->
+          <div class="sim-topbar">
+            <div class="sim-brand">
+              <strong id="sim-app-title">TokoVibe Admin</strong>
+              <span id="sim-auth-badge" class="sim-auth-badge">Auth: localStorage (Rawan XSS)</span>
+            </div>
+            <div class="sim-metrics" id="sim-vitals-bar">
+              <span class="vital-chip" id="vital-lcp">LCP: 3.1s</span>
+              <span class="vital-chip" id="vital-cls">CLS: 0.24</span>
+              <span class="vital-chip" id="vital-inp">INP: 310ms</span>
+              <span class="vital-chip" id="vital-queries">DB: 12 Queries (N+1)</span>
+            </div>
+          </div>
+
+          <!-- Offline / Security / Toast Banners inside Simulated App -->
+          <div id="sim-banner-area" class="sim-banner-area" hidden></div>
+          <div id="sim-toast-area" class="sim-toast-area" aria-live="polite"></div>
+
+          <!-- Simulated Content Grid -->
+          <div class="sim-body">
+            <!-- Form Panel -->
+            <form id="sim-product-form" class="sim-form-card" novalidate>
+              <h3 class="sim-card-title">Tambah Produk Baru</h3>
+
+              <div class="sim-field">
+                <label for="input-product-name" class="sim-label">Nama Produk</label>
+                <input
+                  id="input-product-name"
+                  name="name"
+                  type="text"
+                  class="sim-input"
+                  placeholder="Contoh: Kopi Arabika Gayo 250g"
+                  autocomplete="off"
+                >
+                <p id="error-product-name" class="sim-field-error" hidden></p>
+              </div>
+
+              <div class="sim-field">
+                <label for="input-product-price" class="sim-label">Harga (Rp)</label>
+                <input
+                  id="input-product-price"
+                  name="price"
+                  type="number"
+                  class="sim-input"
+                  placeholder="Contoh: 85000"
+                >
+                <p id="error-product-price" class="sim-field-error" hidden></p>
+              </div>
+
+              <div class="sim-field">
+                <label for="input-product-category" class="sim-label">Kategori</label>
+                <select id="input-product-category" name="category" class="sim-input">
+                  <option value="Minuman">Minuman</option>
+                  <option value="Digital">Produk Digital</option>
+                  <option value="Aksesoris">Aksesoris</option>
+                </select>
+              </div>
+
+              <button type="submit" id="btn-sim-submit" class="sim-submit-btn">
+                Simpan Produk
+              </button>
+              <p id="sim-submit-hint" class="sim-hint"></p>
+            </form>
+
+            <!-- List Panel -->
+            <div class="sim-list-card">
+              <div class="sim-list-header">
+                <h3 class="sim-card-title">Daftar Produk (<span id="sim-total-count">3</span>)</h3>
+                <span id="sim-asset-badge" class="sim-asset-badge">Gambar: raw .png (2.4MB)</span>
+              </div>
+
+              <div id="sim-list-container" class="sim-list-container"></div>
+
+              <!-- Pagination (only shown in After mode when > 20 items) -->
+              <div id="sim-pagination" class="sim-pagination" hidden>
+                <button type="button" id="btn-page-prev" class="sim-page-btn">Sebelumnya</button>
+                <span id="sim-page-info" class="sim-page-info">Halaman 1 dari 5</span>
+                <button type="button" id="btn-page-next" class="sim-page-btn">Berikutnya</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diagnostic Explanation Bar -->
+      <div id="diagnostic-box" class="diagnostic-box is-before" role="status">
+        <div class="diagnostic-header">
+          <span id="diagnostic-badge" class="diagnostic-badge">TEMUAN AUDIT SKILL</span>
+          <strong id="diagnostic-title">Mode Before: Terlihat jalan di localhost, tapi rapuh untuk user nyata</strong>
+        </div>
+        <ul id="diagnostic-list" class="diagnostic-list"></ul>
+      </div>
+    </section>
+
+    <!-- PILAR 2, 3, 4 UNDER THE HOOD CODE & ARCHITECTURE DIFF -->
+    <section id="pilar-2" class="section-card" aria-labelledby="hood-heading">
+      <div class="section-header">
+        <div>
+          <span class="pillar-tag">Pilar 2, 3 &amp; 4 · Under The Hood</span>
+          <h2 id="hood-heading">Perbedaan Kode, Database &amp; Keamanan di Balik Layar</h2>
+          <p class="section-desc">
+            User tidak melihat kode backend, tapi dampak arsitektur, index database, N+1 query, dan keamanan langsung terasa saat traffic naik.
+          </p>
+        </div>
+      </div>
+
+      <div id="pilar-3" class="tab-bar" role="tablist" aria-label="Kategori perbandingan kode">
+        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="arch">
+          Pilar 2: Arsitektur, DB 3NF &amp; Clean Code
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="perf">
+          Pilar 3: Performa, Paginasi &amp; Anti N+1
+        </button>
+        <button type="button" id="pilar-4" class="tab-btn" role="tab" aria-selected="false" data-tab="sec">
+          Pilar 4: Keamanan, Validasi &amp; Ketahanan
+        </button>
+      </div>
+
+      <div class="diff-grid" id="code-diff-container">
+        <article class="diff-panel diff-panel-bad">
+          <header class="diff-panel-header">
+            <span class="diff-label diff-label-bad">BEFORE · Tanpa Skill</span>
+            <span id="diff-bad-subtitle" class="diff-subtitle"></span>
+          </header>
+          <pre class="code-block"><code id="diff-bad-code"></code></pre>
+          <ul id="diff-bad-notes" class="diff-notes"></ul>
+        </article>
+
+        <article class="diff-panel diff-panel-good">
+          <header class="diff-panel-header">
+            <span class="diff-label diff-label-good">AFTER · Pakai app-quality-standard</span>
+            <span id="diff-good-subtitle" class="diff-subtitle"></span>
+          </header>
+          <pre class="code-block"><code id="diff-good-code"></code></pre>
+          <ul id="diff-good-notes" class="diff-notes"></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- PILAR 5: QA TEST RUNNER, OPS & 15-POINT GO-LIVE CHECKLIST -->
+    <section id="pilar-5" class="section-card" aria-labelledby="qa-heading">
+      <div class="section-header qa-header-row">
+        <div>
+          <span class="pillar-tag">Pilar 5 · QA Testing, Ops &amp; Go-Live Readiness</span>
+          <h2 id="qa-heading">Simulasi Uji QA &amp; 15-Poin Checklist Sebelum Deploy</h2>
+          <p class="section-desc">
+            Skill ini mewajibkan pengujian <em>Happy Path</em> + <em>Negative Testing</em>, kesiapan operasional (backup &amp; error monitoring), dan audit 15 poin sebelum rilis.
+          </p>
+        </div>
+        <button type="button" id="btn-run-qa" class="btn btn-primary">
+          Jalankan Audit QA (6 Skenario)
+        </button>
+      </div>
+
+      <!-- QA Runner Results -->
+      <div class="qa-grid">
+        <div class="qa-results-panel">
+          <div class="qa-summary-bar">
+            <strong>Hasil Pengujian Happy Path &amp; Negative Testing</strong>
+            <span id="qa-summary-badge" class="score-value is-bad">Belum dijalankan</span>
+          </div>
+          <ul id="qa-test-list" class="qa-test-list"></ul>
+        </div>
+
+        <div class="ops-panel">
+          <h3>Kesiapan Operasional (Ops)</h3>
+          <div id="ops-cards" class="ops-cards"></div>
+        </div>
+      </div>
+
+      <!-- 15-Point Go-Live Checklist -->
+      <div class="checklist-wrapper">
+        <div class="checklist-header">
+          <h3>15-Poin Go-Live Readiness Checklist</h3>
+          <span id="checklist-status-summary" class="checklist-summary"></span>
+        </div>
+        <div class="table-scroll">
+          <table class="checklist-table">
+            <thead>
+              <tr>
+                <th scope="col">No</th>
+                <th scope="col">Kategori</th>
+                <th scope="col">Kriteria Standar Kualitas</th>
+                <th scope="col">Status</th>
+                <th scope="col">Catatan Audit</th>
+              </tr>
+            </thead>
+            <tbody id="checklist-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTALL CTA -->
+    <section class="cta-card" aria-labelledby="cta-heading">
+      <div class="cta-content">
+        <h2 id="cta-heading">Siap Bikin Hasil Vibe Coding Kamu Naik Kelas?</h2>
+        <p>
+          Pasang sekali di Antigravity, Claude Code, Gemini Web, atau ChatGPT. Tidak perlu ulangi prompt panjang setiap bikin fitur baru.
+        </p>
+        <div class="copy-box">
+          <code id="install-cmd">npx skills add hudagraph/app-quality</code>
+          <button type="button" id="btn-copy-cmd" class="btn btn-primary">Salin Perintah</button>
+        </div>
+        <div class="cta-links">
+          <a class="btn btn-secondary" href="https://github.com/hudagraph/app-quality/blob/main/docs/INSTALL.md" target="_blank" rel="noopener noreferrer">
+            Buka Panduan Install 4 Platform (Windows, Mac &amp; Web)
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/hudagraph/app-quality" target="_blank" rel="noopener noreferrer">
+            Lihat Repositori di GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        Dibuat untuk komunitas builder &amp; vibe coding Indonesia oleh <a href="https://github.com/hudagraph" target="_blank" rel="noopener noreferrer">hudagraph</a> · Lisensi MIT.
+      </p>
+      <p class="footer-note">
+        Halaman demo ini sendiri dibangun mematuhi <code>app-quality-standard</code> (WCAG 2.1 AA, spasi 4/8px, zero console.log, anti-XSS, responsif mobile 375px).
+      </p>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

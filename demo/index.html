@@ -3,25 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Before vs After Demo — App Quality Standard Skill</title>
-  <meta name="description" content="Prototype interaktif yang memperlihatkan perbedaan nyata aplikasi hasil vibe coding default vs aplikasi dengan skill app-quality-standard pada 5 pilar kualitas.">
+  <title>Demo Before vs After — App Quality Standard</title>
+  <meta name="description" content="5 simulasi 1-klik yang memperlihatkan langsung perbedaan aplikasi vibe coding biasa vs aplikasi dengan skill app-quality-standard.">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Langsung ke konten utama</a>
+  <a class="skip-link" href="#main-content">Langsung ke demo</a>
 
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand-group">
-        <span class="brand-badge">Interactive Proof</span>
-        <h1 class="site-title">App Quality Standard: Before vs After</h1>
+        <span class="brand-badge">Demo Interaktif · Paham dalam 30 Detik</span>
+        <h1 class="site-title">Bedanya Vibe Coding Biasa vs Pakai <code>app-quality-standard</code></h1>
         <p class="site-subtitle">
-          Bandingkan langsung hasil aplikasi <strong>Manajemen Produk (Mini Toko/SaaS)</strong> dari <em>vibe coding</em> biasa vs setelah memasang skill <code>app-quality-standard</code> — mencakup seluruh <strong>5 Pilar Kualitas</strong>.
+          Nggak perlu ngerti coding. Klik tombol aksi di tiap kotak, lalu lihat bedanya langsung di <strong>kiri vs kanan</strong>.
         </p>
       </div>
       <div class="header-actions">
         <a class="btn btn-secondary" href="https://github.com/hudagraph/app-quality/blob/main/docs/INSTALL.md" target="_blank" rel="noopener noreferrer">
-          Panduan Install (4 AI)
+          Cara Install (4 AI)
         </a>
         <a class="btn btn-primary" href="https://github.com/hudagraph/app-quality" target="_blank" rel="noopener noreferrer">
           Star di GitHub
@@ -30,288 +30,415 @@
     </div>
   </header>
 
-  <div class="sticky-controls" role="region" aria-label="Pengontrol Mode Before dan After">
-    <div class="container sticky-inner">
-      <div class="mode-switch" role="group" aria-label="Pilih mode perbandingan">
-        <button type="button" id="btn-mode-before" class="mode-btn is-before-active" aria-pressed="true">
-          <span class="mode-dot mode-dot-bad" aria-hidden="true"></span>
-          <span>Before (Tanpa Skill)</span>
-        </button>
-        <button type="button" id="btn-mode-after" class="mode-btn" aria-pressed="false">
-          <span class="mode-dot mode-dot-good" aria-hidden="true"></span>
-          <span>After (Pakai Skill)</span>
-        </button>
+  <nav class="sticky-nav" aria-label="Lompat ke demo">
+    <div class="container sticky-nav-inner">
+      <span class="nav-hint">Pilih demo:</span>
+      <div class="nav-pills">
+        <a href="#demo-1" class="nav-pill">1. Double Order</a>
+        <a href="#demo-2" class="nav-pill">2. 4 Feedback States</a>
+        <a href="#demo-3" class="nav-pill">3. Tampilan di HP</a>
+        <a href="#demo-4" class="nav-pill">4. Internet Putus</a>
+        <a href="#demo-5" class="nav-pill">5. Input Jahat</a>
       </div>
-
-      <div class="score-pill" id="live-score-pill" aria-live="polite">
-        <span class="score-label">Go-Live Score:</span>
-        <strong id="live-score-value" class="score-value is-bad">1 / 15 Lolos</strong>
-      </div>
-
-      <nav class="pillar-nav" aria-label="Navigasi 5 Pilar">
-        <a href="#pilar-1" class="pillar-chip">1. UI/UX</a>
-        <a href="#pilar-2" class="pillar-chip">2. Arsitektur &amp; DB</a>
-        <a href="#pilar-3" class="pillar-chip">3. Performa</a>
-        <a href="#pilar-4" class="pillar-chip">4. Keamanan</a>
-        <a href="#pilar-5" class="pillar-chip">5. QA &amp; Ops</a>
-      </nav>
     </div>
-  </div>
+  </nav>
 
   <main id="main-content" class="container main-stack">
 
-    <!-- PILAR 1, 3, 4 LIVE SIMULATOR -->
-    <section id="pilar-1" class="section-card" aria-labelledby="sim-heading">
-      <div class="section-header">
+    <!-- DEMO 1: DOUBLE ORDER -->
+    <section id="demo-1" class="demo-card" aria-labelledby="demo1-title">
+      <div class="demo-head">
         <div>
-          <span class="pillar-tag">Pilar 1, 3 &amp; 4 · Live Interactive Simulator</span>
-          <h2 id="sim-heading">Simulasi Aplikasi Nyata: Dashboard Produk Mini-SaaS</h2>
-          <p class="section-desc">
-            Klik skenario di bawah ini, lalu ubah toggle <strong>Before ↔ After</strong> di atas untuk melihat bagaimana aplikasi bereaksi terhadap kondisi dunia nyata.
-          </p>
+          <span class="demo-step">Demo 1 dari 5</span>
+          <h2 id="demo1-title">Tombol Lemot Diklik 2x Cepat (Double Order)</h2>
+          <p class="demo-lead">Apa yang terjadi kalau user tidak sabar lalu menekan tombol "Bayar" dua kali berturut-turut?</p>
+        </div>
+        <div class="demo-actions">
+          <button type="button" id="btn-demo1-run" class="btn btn-primary">
+            ▶ Simulasikan Klik "Bayar" 2x Cepat
+          </button>
+          <button type="button" id="btn-demo1-reset" class="btn btn-secondary">
+            Reset
+          </button>
         </div>
       </div>
 
-      <!-- Scenario Trigger Bar -->
-      <div class="scenario-bar" role="group" aria-label="Skenario simulasi kondisi nyata">
-        <button type="button" class="scenario-btn is-active" data-scenario="normal">
-          1. Normal (Happy Path)
-        </button>
-        <button type="button" class="scenario-btn" data-scenario="loading">
-          2. Loading Lambat (1.5s)
-        </button>
-        <button type="button" class="scenario-btn" data-scenario="error">
-          3. Server Error / Offline
-        </button>
-        <button type="button" class="scenario-btn" data-scenario="empty">
-          4. Data Kosong
-        </button>
-        <button type="button" class="scenario-btn" data-scenario="scale">
-          5. 45 Produk (Performa)
-        </button>
-        <button type="button" class="scenario-btn" data-scenario="xss">
-          6. Uji XSS &amp; Input Ngawur
-        </button>
-        <button type="button" id="btn-toggle-mobile" class="scenario-btn scenario-btn-outline" aria-pressed="false">
-          Viewport Mobile (375px)
-        </button>
-      </div>
-
-      <!-- Simulated App Frame -->
-      <div id="sim-viewport-wrapper" class="sim-viewport-wrapper">
-        <div id="sim-app" class="sim-app is-before" aria-live="polite">
-          <!-- Simulated App Topbar -->
-          <div class="sim-topbar">
-            <div class="sim-brand">
-              <strong id="sim-app-title">TokoVibe Admin</strong>
-              <span id="sim-auth-badge" class="sim-auth-badge">Auth: localStorage (Rawan XSS)</span>
-            </div>
-            <div class="sim-metrics" id="sim-vitals-bar">
-              <span class="vital-chip" id="vital-lcp">LCP: 3.1s</span>
-              <span class="vital-chip" id="vital-cls">CLS: 0.24</span>
-              <span class="vital-chip" id="vital-inp">INP: 310ms</span>
-              <span class="vital-chip" id="vital-queries">DB: 12 Queries (N+1)</span>
-            </div>
-          </div>
-
-          <!-- Offline / Security / Toast Banners inside Simulated App -->
-          <div id="sim-banner-area" class="sim-banner-area" hidden></div>
-          <div id="sim-toast-area" class="sim-toast-area" aria-live="polite"></div>
-
-          <!-- Simulated Content Grid -->
-          <div class="sim-body">
-            <!-- Form Panel -->
-            <form id="sim-product-form" class="sim-form-card" novalidate>
-              <h3 class="sim-card-title">Tambah Produk Baru</h3>
-
-              <div class="sim-field">
-                <label for="input-product-name" class="sim-label">Nama Produk</label>
-                <input
-                  id="input-product-name"
-                  name="name"
-                  type="text"
-                  class="sim-input"
-                  placeholder="Contoh: Kopi Arabika Gayo 250g"
-                  autocomplete="off"
-                >
-                <p id="error-product-name" class="sim-field-error" hidden></p>
+      <div class="compare-grid">
+        <article class="side-panel side-bad">
+          <header class="side-header">
+            <span class="side-badge badge-bad">❌ TANPA SKILL</span>
+            <span class="side-tag">Tidak ada loading &amp; tombol tidak dikunci</span>
+          </header>
+          <div class="mini-app">
+            <div class="mini-checkout">
+              <div>
+                <strong>Kopi Arabika Gayo 250g</strong>
+                <p class="mini-sub">Harga: Rp 85.000</p>
               </div>
-
-              <div class="sim-field">
-                <label for="input-product-price" class="sim-label">Harga (Rp)</label>
-                <input
-                  id="input-product-price"
-                  name="price"
-                  type="number"
-                  class="sim-input"
-                  placeholder="Contoh: 85000"
-                >
-                <p id="error-product-price" class="sim-field-error" hidden></p>
-              </div>
-
-              <div class="sim-field">
-                <label for="input-product-category" class="sim-label">Kategori</label>
-                <select id="input-product-category" name="category" class="sim-input">
-                  <option value="Minuman">Minuman</option>
-                  <option value="Digital">Produk Digital</option>
-                  <option value="Aksesoris">Aksesoris</option>
-                </select>
-              </div>
-
-              <button type="submit" id="btn-sim-submit" class="sim-submit-btn">
-                Simpan Produk
+              <button type="button" id="d1-bad-btn" class="mini-btn mini-btn-bad">
+                Bayar Rp 85.000
               </button>
-              <p id="sim-submit-hint" class="sim-hint"></p>
-            </form>
+            </div>
+            <div id="d1-bad-result" class="mini-result" aria-live="polite"></div>
+          </div>
+        </article>
 
-            <!-- List Panel -->
-            <div class="sim-list-card">
-              <div class="sim-list-header">
-                <h3 class="sim-card-title">Daftar Produk (<span id="sim-total-count">3</span>)</h3>
-                <span id="sim-asset-badge" class="sim-asset-badge">Gambar: raw .png (2.4MB)</span>
+        <article class="side-panel side-good">
+          <header class="side-header">
+            <span class="side-badge badge-good">✅ PAKAI SKILL</span>
+            <span class="side-tag">Loading aktif + anti double-submit</span>
+          </header>
+          <div class="mini-app">
+            <div class="mini-checkout">
+              <div>
+                <strong>Kopi Arabika Gayo 250g</strong>
+                <p class="mini-sub">Harga: Rp 85.000</p>
               </div>
+              <button type="button" id="d1-good-btn" class="mini-btn mini-btn-good">
+                <span id="d1-good-spinner" class="spinner" hidden aria-hidden="true"></span>
+                <span id="d1-good-btn-text">Bayar Rp 85.000</span>
+              </button>
+            </div>
+            <div id="d1-good-result" class="mini-result" aria-live="polite"></div>
+          </div>
+        </article>
+      </div>
 
-              <div id="sim-list-container" class="sim-list-container"></div>
+      <p class="takeaway">
+        <strong>Kenapa penting?</strong> Tanpa skill, user sering tidak sadar klik 2x karena tombol diam saja — akibatnya saldo terpotong dua kali atau data masuk kembar.
+      </p>
+    </section>
 
-              <!-- Pagination (only shown in After mode when > 20 items) -->
-              <div id="sim-pagination" class="sim-pagination" hidden>
-                <button type="button" id="btn-page-prev" class="sim-page-btn">Sebelumnya</button>
-                <span id="sim-page-info" class="sim-page-info">Halaman 1 dari 5</span>
-                <button type="button" id="btn-page-next" class="sim-page-btn">Berikutnya</button>
+    <!-- DEMO 2: 4 FEEDBACK STATES -->
+    <section id="demo-2" class="demo-card" aria-labelledby="demo2-title">
+      <div class="demo-head">
+        <div>
+          <span class="demo-step">Demo 2 dari 5</span>
+          <h2 id="demo2-title">Kelengkapan 4 Feedback States (Loading, Sukses, Error, Kosong)</h2>
+          <p class="demo-lead">Klik 4 kondisi di bawah ini untuk melihat seberapa jelas aplikasi memberi kabar ke user.</p>
+        </div>
+      </div>
+
+      <div class="state-pills" role="group" aria-label="Pilih kondisi feedback state">
+        <button type="button" class="pill-btn" data-d2-state="loading">1. Saat Loading</button>
+        <button type="button" class="pill-btn" data-d2-state="success">2. Saat Sukses</button>
+        <button type="button" class="pill-btn" data-d2-state="error">3. Saat Error</button>
+        <button type="button" class="pill-btn is-active" data-d2-state="empty">4. Saat Data Kosong</button>
+      </div>
+
+      <div class="compare-grid">
+        <article class="side-panel side-bad">
+          <header class="side-header">
+            <span class="side-badge badge-bad">❌ TANPA SKILL</span>
+            <span class="side-tag" id="d2-bad-tag">Layar kosong melompong</span>
+          </header>
+          <div id="d2-bad-stage" class="mini-app d2-stage" aria-live="polite"></div>
+        </article>
+
+        <article class="side-panel side-good">
+          <header class="side-header">
+            <span class="side-badge badge-good">✅ PAKAI SKILL</span>
+            <span class="side-tag" id="d2-good-tag">Selalu ada panduan &amp; tombol aksi</span>
+          </header>
+          <div id="d2-good-stage" class="mini-app d2-stage" aria-live="polite"></div>
+        </article>
+      </div>
+
+      <p class="takeaway">
+        <strong>Kenapa penting?</strong> Aplikasi yang baik tidak pernah bikin user menebak-nebak <em>"ini lagi loading, rusak, atau memang belum ada data?"</em>.
+      </p>
+    </section>
+
+    <!-- DEMO 3: TAMPILAN DI LAYAR HP -->
+    <section id="demo-3" class="demo-card" aria-labelledby="demo3-title">
+      <div class="demo-head">
+        <div>
+          <span class="demo-step">Demo 3 dari 5</span>
+          <h2 id="demo3-title">Tampilan di Layar HP (Pecah &amp; Susah Diklik vs Rapi &amp; Nyaman)</h2>
+          <p class="demo-lead">Mayoritas pengunjung datang dari HP. Begini bedanya tampilan yang cuma dites di laptop vs yang sudah lolos standar mobile.</p>
+        </div>
+        <div class="demo-actions">
+          <button type="button" id="btn-demo3-highlight" class="btn btn-primary" aria-pressed="true">
+            Sembunyikan Sorotan Masalah
+          </button>
+        </div>
+      </div>
+
+      <div class="compare-grid">
+        <article class="side-panel side-bad">
+          <header class="side-header">
+            <span class="side-badge badge-bad">❌ TANPA SKILL</span>
+            <span class="side-tag">Kepotong, pucat &amp; tombol kekecilan</span>
+          </header>
+          <div class="phone-stage">
+            <div class="phone-frame">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <div class="phone-screen phone-screen-bad">
+                <p class="phone-title-bad">Katalog Produk Toko</p>
+                <div class="phone-table-clip">
+                  <table class="phone-legacy-table">
+                    <thead>
+                      <tr>
+                        <th>Produk</th>
+                        <th>Kategori</th>
+                        <th>Stok</th>
+                        <th>Harga</th>
+                        <th>Beli</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Kopi Gayo</td>
+                        <td>Minuman</td>
+                        <td>12</td>
+                        <td>Rp 85.000</td>
+                        <td><button type="button" class="tiny-bad-btn">Beli</button></td>
+                      </tr>
+                      <tr>
+                        <td>Matcha 100g</td>
+                        <td>Minuman</td>
+                        <td>8</td>
+                        <td>Rp 120.000</td>
+                        <td><button type="button" class="tiny-bad-btn">Beli</button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="phone-hint-bad">→ Geser ke kanan untuk lihat harga &amp; tombol</p>
               </div>
             </div>
+            <div id="d3-bad-callouts" class="callout-row">
+              <span class="callout-chip callout-bad">1. Tabel kepotong di kanan</span>
+              <span class="callout-chip callout-bad">2. Teks pucat susah dibaca</span>
+              <span class="callout-chip callout-bad">3. Tombol kekecilan (22px)</span>
+            </div>
           </div>
-        </div>
-      </div>
-
-      <!-- Diagnostic Explanation Bar -->
-      <div id="diagnostic-box" class="diagnostic-box is-before" role="status">
-        <div class="diagnostic-header">
-          <span id="diagnostic-badge" class="diagnostic-badge">TEMUAN AUDIT SKILL</span>
-          <strong id="diagnostic-title">Mode Before: Terlihat jalan di localhost, tapi rapuh untuk user nyata</strong>
-        </div>
-        <ul id="diagnostic-list" class="diagnostic-list"></ul>
-      </div>
-    </section>
-
-    <!-- PILAR 2, 3, 4 UNDER THE HOOD CODE & ARCHITECTURE DIFF -->
-    <section id="pilar-2" class="section-card" aria-labelledby="hood-heading">
-      <div class="section-header">
-        <div>
-          <span class="pillar-tag">Pilar 2, 3 &amp; 4 · Under The Hood</span>
-          <h2 id="hood-heading">Perbedaan Kode, Database &amp; Keamanan di Balik Layar</h2>
-          <p class="section-desc">
-            User tidak melihat kode backend, tapi dampak arsitektur, index database, N+1 query, dan keamanan langsung terasa saat traffic naik.
-          </p>
-        </div>
-      </div>
-
-      <div id="pilar-3" class="tab-bar" role="tablist" aria-label="Kategori perbandingan kode">
-        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="arch">
-          Pilar 2: Arsitektur, DB 3NF &amp; Clean Code
-        </button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="perf">
-          Pilar 3: Performa, Paginasi &amp; Anti N+1
-        </button>
-        <button type="button" id="pilar-4" class="tab-btn" role="tab" aria-selected="false" data-tab="sec">
-          Pilar 4: Keamanan, Validasi &amp; Ketahanan
-        </button>
-      </div>
-
-      <div class="diff-grid" id="code-diff-container">
-        <article class="diff-panel diff-panel-bad">
-          <header class="diff-panel-header">
-            <span class="diff-label diff-label-bad">BEFORE · Tanpa Skill</span>
-            <span id="diff-bad-subtitle" class="diff-subtitle"></span>
-          </header>
-          <pre class="code-block"><code id="diff-bad-code"></code></pre>
-          <ul id="diff-bad-notes" class="diff-notes"></ul>
         </article>
 
-        <article class="diff-panel diff-panel-good">
-          <header class="diff-panel-header">
-            <span class="diff-label diff-label-good">AFTER · Pakai app-quality-standard</span>
-            <span id="diff-good-subtitle" class="diff-subtitle"></span>
+        <article class="side-panel side-good">
+          <header class="side-header">
+            <span class="side-badge badge-good">✅ PAKAI SKILL</span>
+            <span class="side-tag">1 kolom rapi, kontras tajam &amp; pas di jempol</span>
           </header>
-          <pre class="code-block"><code id="diff-good-code"></code></pre>
-          <ul id="diff-good-notes" class="diff-notes"></ul>
+          <div class="phone-stage">
+            <div class="phone-frame phone-frame-good">
+              <div class="phone-notch" aria-hidden="true"></div>
+              <div class="phone-screen phone-screen-good">
+                <p class="phone-title-good">Katalog Produk Toko</p>
+                <div class="phone-card-item">
+                  <div>
+                    <strong class="phone-item-name">Kopi Arabika Gayo</strong>
+                    <span class="phone-item-meta">Minuman · Stok 12 · Rp 85.000</span>
+                  </div>
+                  <button type="button" class="thumb-good-btn">Beli Sekarang</button>
+                </div>
+                <div class="phone-card-item">
+                  <div>
+                    <strong class="phone-item-name">Matcha Ceremonial 100g</strong>
+                    <span class="phone-item-meta">Minuman · Stok 8 · Rp 120.000</span>
+                  </div>
+                  <button type="button" class="thumb-good-btn">Beli Sekarang</button>
+                </div>
+              </div>
+            </div>
+            <div id="d3-good-callouts" class="callout-row">
+              <span class="callout-chip callout-good">1. Pas 100% di layar HP</span>
+              <span class="callout-chip callout-good">2. Kontras tajam (WCAG AA)</span>
+              <span class="callout-chip callout-good">3. Tombol nyaman (44px)</span>
+            </div>
+          </div>
         </article>
       </div>
+
+      <p class="takeaway">
+        <strong>Kenapa penting?</strong> AI biasanya mendesain untuk layar lebar dulu. Skill ini otomatis memaksa layout 1 kolom di HP, kontras jelas, dan tombol minimal <code>44x44px</code>.
+      </p>
     </section>
 
-    <!-- PILAR 5: QA TEST RUNNER, OPS & 15-POINT GO-LIVE CHECKLIST -->
-    <section id="pilar-5" class="section-card" aria-labelledby="qa-heading">
-      <div class="section-header qa-header-row">
+    <!-- DEMO 4: INTERNET PUTUS / SERVER ERROR -->
+    <section id="demo-4" class="demo-card" aria-labelledby="demo4-title">
+      <div class="demo-head">
         <div>
-          <span class="pillar-tag">Pilar 5 · QA Testing, Ops &amp; Go-Live Readiness</span>
-          <h2 id="qa-heading">Simulasi Uji QA &amp; 15-Poin Checklist Sebelum Deploy</h2>
-          <p class="section-desc">
-            Skill ini mewajibkan pengujian <em>Happy Path</em> + <em>Negative Testing</em>, kesiapan operasional (backup &amp; error monitoring), dan audit 15 poin sebelum rilis.
-          </p>
+          <span class="demo-step">Demo 4 dari 5</span>
+          <h2 id="demo4-title">Internet Tiba-Tiba Putus / Server Error</h2>
+          <p class="demo-lead">Lihat apa yang dilihat user saat sinyal mendadak hilang atau server sedang gangguan.</p>
         </div>
-        <button type="button" id="btn-run-qa" class="btn btn-primary">
-          Jalankan Audit QA (6 Skenario)
-        </button>
+        <div class="demo-actions">
+          <button type="button" id="btn-demo4-run" class="btn btn-primary">
+            ▶ Simulasikan Internet Putus
+          </button>
+          <button type="button" id="btn-demo4-reset" class="btn btn-secondary">
+            Reset
+          </button>
+        </div>
       </div>
 
-      <!-- QA Runner Results -->
-      <div class="qa-grid">
-        <div class="qa-results-panel">
-          <div class="qa-summary-bar">
-            <strong>Hasil Pengujian Happy Path &amp; Negative Testing</strong>
-            <span id="qa-summary-badge" class="score-value is-bad">Belum dijalankan</span>
+      <div class="compare-grid">
+        <article class="side-panel side-bad">
+          <header class="side-header">
+            <span class="side-badge badge-bad">❌ TANPA SKILL</span>
+            <span class="side-tag">Crash teks error seram &amp; buntu</span>
+          </header>
+          <div id="d4-bad-stage" class="mini-app" aria-live="polite"></div>
+        </article>
+
+        <article class="side-panel side-good">
+          <header class="side-header">
+            <span class="side-badge badge-good">✅ PAKAI SKILL</span>
+            <span class="side-tag">Pesan ramah + tombol "Coba Lagi"</span>
+          </header>
+          <div id="d4-good-stage" class="mini-app" aria-live="polite"></div>
+        </article>
+      </div>
+
+      <p class="takeaway">
+        <strong>Kenapa penting?</strong> Pesan error teknis mentah bikin user awam panik dan langsung tutup tab. Tampilan ramah + tombol coba lagi menjaga user tetap bertahan.
+      </p>
+    </section>
+
+    <!-- DEMO 5: INPUT HARGA MINUS & SCRIPT JAHAT -->
+    <section id="demo-5" class="demo-card" aria-labelledby="demo5-title">
+      <div class="demo-head">
+        <div>
+          <span class="demo-step">Demo 5 dari 5</span>
+          <h2 id="demo5-title">User Iseng Input Harga Minus &amp; Script Jahat</h2>
+          <p class="demo-lead">Coba kirim nama produk berisi kode script dan harga <code>-50.000</code> — lihat mana yang kebobolan dan mana yang memblokir.</p>
+        </div>
+        <div class="demo-actions">
+          <button type="button" id="btn-demo5-run" class="btn btn-primary">
+            ▶ Simulasikan Kirim Harga -50.000 &amp; Script
+          </button>
+          <button type="button" id="btn-demo5-reset" class="btn btn-secondary">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div class="compare-grid">
+        <article class="side-panel side-bad">
+          <header class="side-header">
+            <span class="side-badge badge-bad">❌ TANPA SKILL</span>
+            <span class="side-tag">Input ngawur lolos &amp; sesi rawan dicuri</span>
+          </header>
+          <div class="mini-app">
+            <div class="mini-form-grid">
+              <div class="mini-field">
+                <label for="d5-bad-name">Nama Produk</label>
+                <input id="d5-bad-name" type="text" class="mini-input" value="Kopi Gayo 250g" readonly>
+              </div>
+              <div class="mini-field">
+                <label for="d5-bad-price">Harga (Rp)</label>
+                <input id="d5-bad-price" type="text" class="mini-input" value="85000" readonly>
+              </div>
+            </div>
+            <div id="d5-bad-result" class="mini-result" aria-live="polite"></div>
           </div>
-          <ul id="qa-test-list" class="qa-test-list"></ul>
-        </div>
+        </article>
 
-        <div class="ops-panel">
-          <h3>Kesiapan Operasional (Ops)</h3>
-          <div id="ops-cards" class="ops-cards"></div>
-        </div>
+        <article class="side-panel side-good">
+          <header class="side-header">
+            <span class="side-badge badge-good">✅ PAKAI SKILL</span>
+            <span class="side-tag">Diblokir otomatis &amp; cookie aman</span>
+          </header>
+          <div class="mini-app">
+            <div class="mini-form-grid">
+              <div class="mini-field">
+                <label for="d5-good-name">Nama Produk</label>
+                <input id="d5-good-name" type="text" class="mini-input" value="Kopi Gayo 250g" readonly>
+                <p id="d5-good-name-err" class="field-err" hidden></p>
+              </div>
+              <div class="mini-field">
+                <label for="d5-good-price">Harga (Rp)</label>
+                <input id="d5-good-price" type="text" class="mini-input" value="85000" readonly>
+                <p id="d5-good-price-err" class="field-err" hidden></p>
+              </div>
+            </div>
+            <div id="d5-good-result" class="mini-result" aria-live="polite"></div>
+          </div>
+        </article>
       </div>
 
-      <!-- 15-Point Go-Live Checklist -->
-      <div class="checklist-wrapper">
-        <div class="checklist-header">
-          <h3>15-Poin Go-Live Readiness Checklist</h3>
-          <span id="checklist-status-summary" class="checklist-summary"></span>
-        </div>
+      <p class="takeaway">
+        <strong>Kenapa penting?</strong> AI standar sering lupa validasi backend dan menyimpan token login di <code>localStorage</code>. Skill ini langsung memblokir dan memberi peringatan proaktif sebelum rilis.
+      </p>
+    </section>
+
+    <!-- LIPATAN OPSIONAL KHUSUS DEVELOPER -->
+    <details class="dev-details">
+      <summary class="dev-summary">
+        🔧 Khusus Developer: Lihat Ringkasan Bukti Kode Backend &amp; 15-Poin Go-Live Checklist
+      </summary>
+      <div class="dev-body">
+        <h3>Perbedaan di Balik Layar (Backend, Database &amp; Performa)</h3>
         <div class="table-scroll">
-          <table class="checklist-table">
+          <table class="dev-table">
+            <thead>
+              <tr>
+                <th scope="col">Pilar</th>
+                <th scope="col">Tanpa Skill (❌)</th>
+                <th scope="col">Pakai app-quality-standard (✅)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Arsitektur &amp; DB</strong></td>
+                <td>SQL dicampur di file UI, tanpa index FK, ada <code>console.log</code>, tanpa <code>.env.example</code>.</td>
+                <td>Terpisah rapi (<code>UI → Service → Repository</code>), skema 3NF <code>snake_case</code> + <code>INDEX</code> wajib, 0 <code>console.log</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Performa &amp; API</strong></td>
+                <td><code>SELECT *</code> tanpa limit, N+1 query di dalam loop, gambar PNG berat tanpa lazy load.</td>
+                <td>Paginasi wajib (&gt; 20 item), 1 <code>JOIN</code> query, WebP + <code>loading="lazy"</code>, target Web Vitals hijau.</td>
+              </tr>
+              <tr>
+                <td><strong>Keamanan</strong></td>
+                <td>API Key hardcoded, token di <code>localStorage</code>, string SQL ditempel langsung.</td>
+                <td><code>process.env</code>, cookie <code>HttpOnly/Secure/SameSite</code>, parameterized query, RBAC/RLS, timeout &amp; retry.</td>
+              </tr>
+              <tr>
+                <td><strong>QA &amp; Ops</strong></td>
+                <td>Cuma tes happy path di laptop, tanpa backup dan error monitoring.</td>
+                <td>Happy Path + Negative Testing, uji mobile &amp; 2 browser, auto-backup DB + Sentry monitoring.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="dev-subhead">15-Poin Go-Live Readiness Checklist (Skor Sebelum 1/15 → Sesudah 15/15)</h3>
+        <div class="table-scroll">
+          <table class="dev-table">
             <thead>
               <tr>
                 <th scope="col">No</th>
                 <th scope="col">Kategori</th>
                 <th scope="col">Kriteria Standar Kualitas</th>
-                <th scope="col">Status</th>
-                <th scope="col">Catatan Audit</th>
+                <th scope="col">Tanpa Skill</th>
+                <th scope="col">Pakai Skill</th>
               </tr>
             </thead>
-            <tbody id="checklist-tbody"></tbody>
+            <tbody id="dev-checklist-tbody"></tbody>
           </table>
         </div>
       </div>
-    </section>
+    </details>
 
-    <!-- INSTALL CTA -->
-    <section class="cta-card" aria-labelledby="cta-heading">
-      <div class="cta-content">
-        <h2 id="cta-heading">Siap Bikin Hasil Vibe Coding Kamu Naik Kelas?</h2>
-        <p>
-          Pasang sekali di Antigravity, Claude Code, Gemini Web, atau ChatGPT. Tidak perlu ulangi prompt panjang setiap bikin fitur baru.
-        </p>
-        <div class="copy-box">
-          <code id="install-cmd">npx skills add hudagraph/app-quality</code>
-          <button type="button" id="btn-copy-cmd" class="btn btn-primary">Salin Perintah</button>
-        </div>
-        <div class="cta-links">
-          <a class="btn btn-secondary" href="https://github.com/hudagraph/app-quality/blob/main/docs/INSTALL.md" target="_blank" rel="noopener noreferrer">
-            Buka Panduan Install 4 Platform (Windows, Mac &amp; Web)
-          </a>
-          <a class="btn btn-secondary" href="https://github.com/hudagraph/app-quality" target="_blank" rel="noopener noreferrer">
-            Lihat Repositori di GitHub
-          </a>
-        </div>
+    <!-- CTA INSTALL -->
+    <section class="cta-card" aria-labelledby="cta-title">
+      <h2 id="cta-title">Mau Hasil AI Coding Kamu Otomatis Kayak Kanan?</h2>
+      <p>
+        Pasang 1x saja di <strong>Antigravity</strong>, <strong>Claude Code</strong>, <strong>Gemini Web</strong>, atau <strong>ChatGPT</strong> — gratis &amp; open-source.
+      </p>
+      <div class="copy-box">
+        <code id="install-cmd">npx skills add hudagraph/app-quality</code>
+        <button type="button" id="btn-copy-cmd" class="btn btn-primary">Salin Perintah</button>
+      </div>
+      <div class="cta-links">
+        <a class="btn btn-secondary" href="https://github.com/hudagraph/app-quality/blob/main/docs/INSTALL.md" target="_blank" rel="noopener noreferrer">
+          Buka Panduan Install (Termasuk Gemini Web &amp; ChatGPT Tanpa Terminal)
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/hudagraph/app-quality" target="_blank" rel="noopener noreferrer">
+          Lihat Repo di GitHub
+        </a>
       </div>
     </section>
 
@@ -320,10 +447,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>
-        Dibuat untuk komunitas builder &amp; vibe coding Indonesia oleh <a href="https://github.com/hudagraph" target="_blank" rel="noopener noreferrer">hudagraph</a> · Lisensi MIT.
-      </p>
-      <p class="footer-note">
-        Halaman demo ini sendiri dibangun mematuhi <code>app-quality-standard</code> (WCAG 2.1 AA, spasi 4/8px, zero console.log, anti-XSS, responsif mobile 375px).
+        Dibuat oleh <a href="https://github.com/hudagraph" target="_blank" rel="noopener noreferrer">hudagraph</a> untuk komunitas builder &amp; vibe coding Indonesia · Lisensi MIT.
       </p>
     </div>
   </footer>

@@ -11,7 +11,7 @@
 
 Kumpulan standar & SOP pengembangan web/app (**UI/UX, Arsitektur, Performa, Keamanan & QA**) dalam format **Agent Skill (`SKILL.md`)** untuk **vibe coders**, **indie hackers**, dan **developer Indonesia**.
 
-[**▶ Live Demo Before vs After (5 Pilar)**](https://hudagraph.github.io/app-quality/demo/) · [Panduan Install (4 AI)](./docs/INSTALL.md) · [Coba dalam 30 Detik](#-coba-dalam-30-detik) · [Go-Live Checklist](./skills/app-quality-standard/references/go-live-checklist.md) · [Contoh Prompt](./skills/app-quality-standard/examples/prompt-examples.md)
+[**▶ Live Demo Before vs After**](https://hudagraph.github.io/app-quality/demo/) · [Panduan Install (4 AI)](./docs/INSTALL.md) · [Coba dalam 30 Detik](#-coba-dalam-30-detik) · [Go-Live Checklist](./skills/app-quality-standard/references/go-live-checklist.md) · [Contoh Prompt](./skills/app-quality-standard/examples/prompt-examples.md)
 
 </div>
 
@@ -45,7 +45,7 @@ Lihat berapa banyak potensi bug produksi yang langsung tertangkap sebelum user k
 
 ## Before vs After
 
-> **Ingin lihat bedanya langsung tanpa install?** Buka [**Interactive Demo: Before vs After (5 Pilar Lengkap)**](https://hudagraph.github.io/app-quality/demo/) — coba langsung simulasi double-submit, offline error, 45 item pagination, uji XSS, tampilan mobile `375px`, dan 15-poin Go-Live Checklist di browser!
+> **Ingin lihat bedanya langsung tanpa install?** Buka [**Interactive Demo: Before vs After (Kiri vs Kanan)**](https://hudagraph.github.io/app-quality/demo/) — coba 5 simulasi 1-klik yang paling sering kejadian: **Double Order**, **4 Feedback States**, **Tampilan Pecah di HP**, **Internet Putus**, dan **Input Harga Minus & Script Jahat**!
 
 | Aspek | Tanpa Skill (Default AI Output) | Pakai `app-quality-standard` |
 |---|---|---|

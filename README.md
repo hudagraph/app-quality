@@ -5,13 +5,13 @@
 **Biar aplikasi hasil AI Coding nggak cuma jalan di `localhost`, tapi benar-benar siap produksi.**
 
 [![MIT License](https://img.shields.io/badge/License-MIT-22c55e.svg?style=flat-square)](./LICENSE)
-[![Agent Skill](https://img.shields.io/badge/Format-SKILL.md-0ea5e9.svg?style=flat-square)](./skills/app-quality-standard/SKILL.md)
+[![Agent Skills](https://img.shields.io/badge/Skills-Web%20%26%20Game-0ea5e9.svg?style=flat-square)](#-2-skill-tersedia-di-repositori-ini)
 [![GitHub Stars](https://img.shields.io/github/stars/hudagraph/app-quality?style=flat-square&color=eab308)](https://github.com/hudagraph/app-quality/stargazers)
 [![Compatible](https://img.shields.io/badge/Works%20With-Antigravity%20%7C%20Claude%20Code%20%7C%20Gemini%20Web%20%7C%20ChatGPT-6366f1.svg?style=flat-square)](./docs/INSTALL.md)
 
-Kumpulan standar & SOP pengembangan web/app (**UI/UX, Arsitektur, Performa, Keamanan & QA**) dalam format **Agent Skill (`SKILL.md`)** untuk **vibe coders**, **indie hackers**, dan **developer Indonesia**.
+Kumpulan standar & SOP pengembangan aplikasi dan game dalam format **Agent Skill (`SKILL.md`)** untuk **vibe coders**, **indie hackers**, dan **developer Indonesia** — mencakup **Web/App** (`app-quality-standard`) & **Game Mobile/Desktop** (`game-quality-standard`).
 
-[**▶ Live Demo Before vs After**](https://hudagraph.github.io/app-quality/demo/) · [Panduan Install (4 AI)](./docs/INSTALL.md) · [Coba dalam 30 Detik](#-coba-dalam-30-detik) · [Go-Live Checklist](./skills/app-quality-standard/references/go-live-checklist.md) · [Contoh Prompt](./skills/app-quality-standard/examples/prompt-examples.md)
+[**▶ Live Demo Web/App**](https://hudagraph.github.io/app-quality/demo/) · [**🎮 Live Demo Game**](https://hudagraph.github.io/app-quality/demo/game.html) · [Panduan Install (4 AI)](./docs/INSTALL.md) · [Coba dalam 30 Detik](#-coba-dalam-30-detik)
 
 </div>
 
@@ -21,7 +21,16 @@ Kumpulan standar & SOP pengembangan web/app (**UI/UX, Arsitektur, Performa, Keam
 
 Masalah paling sering saat *vibe coding* dengan AI: fitur memang cepat jadi, tapi pas mau deploy ke user nyata ternyata masih banyak bolongnya — tombol tanpa loading state, query database N+1 tanpa index, `console.log` bertebaran, input nggak divalidasi di backend, sampai API key lupa dipindah ke `.env`.
 
-Dengan **`app-quality-standard`**, kamu nggak perlu nulis ulang aturan panjang di setiap prompt. Cukup pasang sekali, AI Agent otomatis menerapkan guardrail standar industri dan memberi peringatan proaktif kalau ada pola kode yang berisiko.
+Dengan **`app-quality-standard`** dan **`game-quality-standard`**, kamu nggak perlu nulis ulang aturan panjang di setiap prompt. Cukup pasang sekali, AI Agent otomatis menerapkan guardrail standar industri dan memberi peringatan proaktif kalau ada pola kode yang berisiko.
+
+---
+
+## 2 Skill Tersedia di Repositori Ini
+
+| Skill | Fokus Utama | Live Demo | Checklist & Contoh |
+|---|---|---|---|
+| **`app-quality-standard`** | **Web & Mobile App** (UI/UX, 4 Feedback States, Arsitektur 3NF, Performa, Keamanan & QA) | [**▶ Demo Web/App**](https://hudagraph.github.io/app-quality/demo/) | [`SKILL.md`](./skills/app-quality-standard/SKILL.md) · [Checklist](./skills/app-quality-standard/references/go-live-checklist.md) · [Prompt](./skills/app-quality-standard/examples/prompt-examples.md) |
+| **`game-quality-standard`** | **Game Mobile & Desktop** (`deltaTime` 60–144Hz, Touch 48px + WASD, Object Pooling, Auto-Pause, Save Aman & Anti-Cheat) | [**🎮 Demo Game**](https://hudagraph.github.io/app-quality/demo/game.html) | [`SKILL.md`](./skills/game-quality-standard/SKILL.md) · [Checklist](./skills/game-quality-standard/references/game-go-live-checklist.md) · [Prompt](./skills/game-quality-standard/examples/prompt-examples.md) |
 
 ---
 
@@ -45,7 +54,9 @@ Lihat berapa banyak potensi bug produksi yang langsung tertangkap sebelum user k
 
 ## Before vs After
 
-> **Ingin lihat bedanya langsung tanpa install?** Buka [**Interactive Demo: Before vs After (Kiri vs Kanan)**](https://hudagraph.github.io/app-quality/demo/) — coba 5 simulasi 1-klik yang paling sering kejadian: **Double Order**, **4 Feedback States**, **Tampilan Pecah di HP**, **Internet Putus**, dan **Input Harga Minus & Script Jahat**!
+> **Ingin lihat bedanya langsung tanpa install?**
+> - **Untuk Web & App:** Buka [**Interactive Demo Web/App (Kiri vs Kanan)**](https://hudagraph.github.io/app-quality/demo/) — coba 5 simulasi 1-klik: **Double Order**, **4 Feedback States**, **Tampilan Pecah di HP**, **Internet Putus**, dan **Input Harga Minus & Script Jahat**!
+> - **Untuk Game Mobile & Desktop:** Buka [**Interactive Demo Game (Live Canvas)**](https://hudagraph.github.io/app-quality/demo/game.html) — uji langsung bug **60Hz vs 144Hz**, **Kontrol Touch 48px + WASD**, **Lag / Memory Leak vs Object Pooling**, dan **Auto-Pause + Save Data Rusak**!
 
 | Aspek | Tanpa Skill (Default AI Output) | Pakai `app-quality-standard` |
 |---|---|---|
@@ -106,23 +117,31 @@ Setelah `git clone https://github.com/hudagraph/app-quality.git`:
 
 ```text
 app-quality/
-├── README.md                                          # Dokumentasi utama & ringkasan instalasi
+├── README.md                                          # Dokumentasi utama & ringkasan 2 skill
 ├── docs/
 │   └── INSTALL.md                                     # Panduan install detail: Antigravity, Claude Code, Gemini Web, ChatGPT
 ├── demo/                                              # Prototype interaktif Before vs After (GitHub Pages ready)
-│   ├── index.html
+│   ├── index.html                                     # Live Demo Web & App (5 simulasi 1-klik)
+│   ├── game.html                                      # Live Demo Game Mobile & Desktop (4 simulasi Canvas)
 │   ├── styles.css
-│   └── app.js
+│   ├── app.js
+│   └── game.js
 ├── CONTRIBUTING.md                                    # Panduan kontribusi & request standar baru
 ├── LICENSE                                            # Lisensi open-source MIT
 ├── .gitignore                                         # Pengecualian file sistem & sementara
 └── skills/
-    └── app-quality-standard/
-        ├── SKILL.md                                   # Instruksi inti AI Agent (6 pilar standar + protokol)
+    ├── app-quality-standard/                          # Skill #1: Web & Mobile App
+    │   ├── SKILL.md                                   # Instruksi inti AI Agent (5 pilar + protokol)
+    │   ├── references/
+    │   │   └── go-live-checklist.md                   # Daftar periksa 15 poin sebelum deploy Web/App
+    │   └── examples/
+    │       └── prompt-examples.md                     # 4 skenario prompt siap pakai
+    └── game-quality-standard/                         # Skill #2: Game Mobile & Desktop
+        ├── SKILL.md                                   # Instruksi inti Game Dev (5 pilar + protokol)
         ├── references/
-        │   └── go-live-checklist.md                   # Daftar periksa 15 poin sebelum deploy ke produksi
+        │   └── game-go-live-checklist.md              # Daftar periksa 15 poin sebelum rilis Game
         └── examples/
-            └── prompt-examples.md                     # 4 skenario prompt siap pakai untuk uji skill
+            └── prompt-examples.md                     # 4 skenario prompt siap pakai untuk Game
 ```
 
 ---
@@ -133,8 +152,8 @@ Repositori ini dirancang modular supaya bisa terus berkembang mengikuti kebutuha
 
 - [x] **v1.0** — `app-quality-standard`: Standar inti web/app siap produksi + 15-poin Go-Live Checklist.
 - [x] **v1.1** — Prototype interaktif *Before vs After* (`demo/`) & panduan instalasi 4 platform AI (`docs/INSTALL.md`).
-- [ ] **v1.2** — Skill tambahan khusus **Security Deep Audit** (OWASP & RLS checklist untuk Supabase/Firebase).
-- [ ] **v1.3** — Skill khusus **Mobile App Readiness** (Play Store & App Store pre-submission checklist).
+- [x] **v1.2** — `game-quality-standard`: Standar kualitas Game Mobile & Desktop + Live Canvas Demo (`demo/game.html`).
+- [ ] **v1.3** — Skill tambahan khusus **Security Deep Audit** (OWASP & RLS checklist untuk Supabase/Firebase).
 
 Punya ide skill atau standar tambahan? Buka [Issue](https://github.com/hudagraph/app-quality/issues) atau baca [CONTRIBUTING.md](./CONTRIBUTING.md).
 

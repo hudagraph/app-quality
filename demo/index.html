@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Demo Before vs After — App Quality Standard</title>
-  <meta name="description" content="5 simulasi 1-klik yang memperlihatkan langsung perbedaan aplikasi vibe coding biasa vs aplikasi dengan skill app-quality-standard.">
+  <title>Demo Web &amp; App: Before vs After</title>
+  <meta name="description" content="5 simulasi 1-klik yang memperlihatkan perbedaan vibe coding biasa vs memakai app-quality-standard.">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -13,22 +13,21 @@
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand-group">
-        <span class="brand-badge">Demo Interaktif · Paham dalam 30 Detik</span>
-        <h1 class="site-title">Bedanya Vibe Coding Biasa vs Pakai <code>app-quality-standard</code></h1>
+        <h1 class="site-title">Vibe Coding Biasa vs Pakai Skill</h1>
         <p class="site-subtitle">
-          Nggak perlu ngerti coding. Klik tombol aksi di tiap kotak, lalu lihat bedanya langsung di <strong>kiri vs kanan</strong>.
+          Klik tombol di tiap kotak. Lihat bedanya di kiri dan kanan.
         </p>
         <div class="demo-switcher" role="navigation" aria-label="Pilih jenis demo">
-          <a href="./index.html" class="switch-tab is-active" aria-current="page">🌐 Demo Web &amp; App</a>
-          <a href="./game.html" class="switch-tab">🎮 Demo Game (Mobile &amp; Desktop)</a>
+          <a href="./index.html" class="switch-tab is-active" aria-current="page">🌐 Web &amp; App</a>
+          <a href="./game.html" class="switch-tab">🎮 Game</a>
         </div>
       </div>
       <div class="header-actions">
         <a class="btn btn-secondary" href="https://github.com/hudagraph/app-quality/blob/main/docs/INSTALL.md" target="_blank" rel="noopener noreferrer">
-          Cara Install (4 AI)
+          Cara Install
         </a>
         <a class="btn btn-primary" href="https://github.com/hudagraph/app-quality" target="_blank" rel="noopener noreferrer">
-          Star di GitHub
+          GitHub
         </a>
       </div>
     </div>
@@ -36,13 +35,12 @@
 
   <nav class="sticky-nav" aria-label="Lompat ke demo">
     <div class="container sticky-nav-inner">
-      <span class="nav-hint">Pilih demo:</span>
       <div class="nav-pills">
         <a href="#demo-1" class="nav-pill">1. Double Order</a>
-        <a href="#demo-2" class="nav-pill">2. 4 Feedback States</a>
-        <a href="#demo-3" class="nav-pill">3. Tampilan di HP</a>
-        <a href="#demo-4" class="nav-pill">4. Internet Putus</a>
-        <a href="#demo-5" class="nav-pill">5. Input Jahat</a>
+        <a href="#demo-2" class="nav-pill">2. 4 Status</a>
+        <a href="#demo-3" class="nav-pill">3. Layar HP</a>
+        <a href="#demo-4" class="nav-pill">4. Offline</a>
+        <a href="#demo-5" class="nav-pill">5. Input Ngawur</a>
       </div>
     </div>
   </nav>
@@ -53,13 +51,13 @@
     <section id="demo-1" class="demo-card" aria-labelledby="demo1-title">
       <div class="demo-head">
         <div>
-          <span class="demo-step">Demo 1 dari 5</span>
-          <h2 id="demo1-title">Tombol Lemot Diklik 2x Cepat (Double Order)</h2>
-          <p class="demo-lead">Apa yang terjadi kalau user tidak sabar lalu menekan tombol "Bayar" dua kali berturut-turut?</p>
+          <span class="demo-step">1 / 5</span>
+          <h2 id="demo1-title">Tombol Lemot Diklik 2x</h2>
+          <p class="demo-lead">User tidak sabar lalu klik Bayar dua kali.</p>
         </div>
         <div class="demo-actions">
           <button type="button" id="btn-demo1-run" class="btn btn-primary">
-            ▶ Simulasikan Klik "Bayar" 2x Cepat
+            ▶ Klik Bayar 2x
           </button>
           <button type="button" id="btn-demo1-reset" class="btn btn-secondary">
             Reset
@@ -70,14 +68,13 @@
       <div class="compare-grid">
         <article class="side-panel side-bad">
           <header class="side-header">
-            <span class="side-badge badge-bad">❌ TANPA SKILL</span>
-            <span class="side-tag">Tidak ada loading &amp; tombol tidak dikunci</span>
+            <span class="side-badge badge-bad">❌ Tanpa Skill</span>
           </header>
           <div class="mini-app">
             <div class="mini-checkout">
               <div>
-                <strong>Kopi Arabika Gayo 250g</strong>
-                <p class="mini-sub">Harga: Rp 85.000</p>
+                <strong>Kopi Arabika Gayo</strong>
+                <p class="mini-sub">Rp 85.000</p>
               </div>
               <button type="button" id="d1-bad-btn" class="mini-btn mini-btn-bad">
                 Bayar Rp 85.000
@@ -89,14 +86,13 @@
 
         <article class="side-panel side-good">
           <header class="side-header">
-            <span class="side-badge badge-good">✅ PAKAI SKILL</span>
-            <span class="side-tag">Loading aktif + anti double-submit</span>
+            <span class="side-badge badge-good">✅ Pakai Skill</span>
           </header>
           <div class="mini-app">
             <div class="mini-checkout">
               <div>
-                <strong>Kopi Arabika Gayo 250g</strong>
-                <p class="mini-sub">Harga: Rp 85.000</p>
+                <strong>Kopi Arabika Gayo</strong>
+                <p class="mini-sub">Rp 85.000</p>
               </div>
               <button type="button" id="d1-good-btn" class="mini-btn mini-btn-good">
                 <span id="d1-good-spinner" class="spinner" hidden aria-hidden="true"></span>
@@ -107,63 +103,55 @@
           </div>
         </article>
       </div>
-
-      <p class="takeaway">
-        <strong>Kenapa penting?</strong> Tanpa skill, user sering tidak sadar klik 2x karena tombol diam saja — akibatnya saldo terpotong dua kali atau data masuk kembar.
-      </p>
     </section>
 
     <!-- DEMO 2: 4 FEEDBACK STATES -->
     <section id="demo-2" class="demo-card" aria-labelledby="demo2-title">
       <div class="demo-head">
         <div>
-          <span class="demo-step">Demo 2 dari 5</span>
-          <h2 id="demo2-title">Kelengkapan 4 Feedback States (Loading, Sukses, Error, Kosong)</h2>
-          <p class="demo-lead">Klik 4 kondisi di bawah ini untuk melihat seberapa jelas aplikasi memberi kabar ke user.</p>
+          <span class="demo-step">2 / 5</span>
+          <h2 id="demo2-title">4 Status Penting Aplikasi</h2>
+          <p class="demo-lead">Coba 4 kondisi ini. Lihat mana yang bikin user bingung.</p>
         </div>
       </div>
 
-      <div class="state-pills" role="group" aria-label="Pilih kondisi feedback state">
-        <button type="button" class="pill-btn" data-d2-state="loading">1. Saat Loading</button>
-        <button type="button" class="pill-btn" data-d2-state="success">2. Saat Sukses</button>
-        <button type="button" class="pill-btn" data-d2-state="error">3. Saat Error</button>
-        <button type="button" class="pill-btn is-active" data-d2-state="empty">4. Saat Data Kosong</button>
+      <div class="state-pills" role="group" aria-label="Pilih kondisi aplikasi">
+        <button type="button" class="pill-btn" data-d2-state="loading">Loading</button>
+        <button type="button" class="pill-btn" data-d2-state="success">Sukses</button>
+        <button type="button" class="pill-btn" data-d2-state="error">Error</button>
+        <button type="button" class="pill-btn is-active" data-d2-state="empty">Data Kosong</button>
       </div>
 
       <div class="compare-grid">
         <article class="side-panel side-bad">
           <header class="side-header">
-            <span class="side-badge badge-bad">❌ TANPA SKILL</span>
-            <span class="side-tag" id="d2-bad-tag">Layar kosong melompong</span>
+            <span class="side-badge badge-bad">❌ Tanpa Skill</span>
+            <span class="side-tag" id="d2-bad-tag">Layar kosong</span>
           </header>
           <div id="d2-bad-stage" class="mini-app d2-stage" aria-live="polite"></div>
         </article>
 
         <article class="side-panel side-good">
           <header class="side-header">
-            <span class="side-badge badge-good">✅ PAKAI SKILL</span>
-            <span class="side-tag" id="d2-good-tag">Selalu ada panduan &amp; tombol aksi</span>
+            <span class="side-badge badge-good">✅ Pakai Skill</span>
+            <span class="side-tag" id="d2-good-tag">Ada panduan + tombol</span>
           </header>
           <div id="d2-good-stage" class="mini-app d2-stage" aria-live="polite"></div>
         </article>
       </div>
-
-      <p class="takeaway">
-        <strong>Kenapa penting?</strong> Aplikasi yang baik tidak pernah bikin user menebak-nebak <em>"ini lagi loading, rusak, atau memang belum ada data?"</em>.
-      </p>
     </section>
 
     <!-- DEMO 3: TAMPILAN DI LAYAR HP -->
     <section id="demo-3" class="demo-card" aria-labelledby="demo3-title">
       <div class="demo-head">
         <div>
-          <span class="demo-step">Demo 3 dari 5</span>
-          <h2 id="demo3-title">Tampilan di Layar HP (Pecah &amp; Susah Diklik vs Rapi &amp; Nyaman)</h2>
-          <p class="demo-lead">Mayoritas pengunjung datang dari HP. Begini bedanya tampilan yang cuma dites di laptop vs yang sudah lolos standar mobile.</p>
+          <span class="demo-step">3 / 5</span>
+          <h2 id="demo3-title">Tampilan di Layar HP</h2>
+          <p class="demo-lead">Bandingkan tampilan saat dibuka dari HP.</p>
         </div>
         <div class="demo-actions">
           <button type="button" id="btn-demo3-highlight" class="btn btn-primary" aria-pressed="true">
-            Sembunyikan Sorotan Masalah
+            Sembunyikan Catatan
           </button>
         </div>
       </div>
@@ -171,14 +159,13 @@
       <div class="compare-grid">
         <article class="side-panel side-bad">
           <header class="side-header">
-            <span class="side-badge badge-bad">❌ TANPA SKILL</span>
-            <span class="side-tag">Kepotong, pucat &amp; tombol kekecilan</span>
+            <span class="side-badge badge-bad">❌ Tanpa Skill</span>
           </header>
           <div class="phone-stage">
             <div class="phone-frame">
               <div class="phone-notch" aria-hidden="true"></div>
               <div class="phone-screen phone-screen-bad">
-                <p class="phone-title-bad">Katalog Produk Toko</p>
+                <p class="phone-title-bad">Katalog Toko</p>
                 <div class="phone-table-clip">
                   <table class="phone-legacy-table">
                     <thead>
@@ -208,68 +195,63 @@
                     </tbody>
                   </table>
                 </div>
-                <p class="phone-hint-bad">→ Geser ke kanan untuk lihat harga &amp; tombol</p>
+                <p class="phone-hint-bad">→ Kepotong, harus geser samping</p>
               </div>
             </div>
             <div id="d3-bad-callouts" class="callout-row">
-              <span class="callout-chip callout-bad">1. Tabel kepotong di kanan</span>
-              <span class="callout-chip callout-bad">2. Teks pucat susah dibaca</span>
-              <span class="callout-chip callout-bad">3. Tombol kekecilan (22px)</span>
+              <span class="callout-chip callout-bad">Tabel kepotong</span>
+              <span class="callout-chip callout-bad">Teks pucat</span>
+              <span class="callout-chip callout-bad">Tombol 22px</span>
             </div>
           </div>
         </article>
 
         <article class="side-panel side-good">
           <header class="side-header">
-            <span class="side-badge badge-good">✅ PAKAI SKILL</span>
-            <span class="side-tag">1 kolom rapi, kontras tajam &amp; pas di jempol</span>
+            <span class="side-badge badge-good">✅ Pakai Skill</span>
           </header>
           <div class="phone-stage">
             <div class="phone-frame phone-frame-good">
               <div class="phone-notch" aria-hidden="true"></div>
               <div class="phone-screen phone-screen-good">
-                <p class="phone-title-good">Katalog Produk Toko</p>
+                <p class="phone-title-good">Katalog Toko</p>
                 <div class="phone-card-item">
                   <div>
                     <strong class="phone-item-name">Kopi Arabika Gayo</strong>
                     <span class="phone-item-meta">Minuman · Stok 12 · Rp 85.000</span>
                   </div>
-                  <button type="button" class="thumb-good-btn">Beli Sekarang</button>
+                  <button type="button" class="thumb-good-btn">Beli</button>
                 </div>
                 <div class="phone-card-item">
                   <div>
                     <strong class="phone-item-name">Matcha Ceremonial 100g</strong>
                     <span class="phone-item-meta">Minuman · Stok 8 · Rp 120.000</span>
                   </div>
-                  <button type="button" class="thumb-good-btn">Beli Sekarang</button>
+                  <button type="button" class="thumb-good-btn">Beli</button>
                 </div>
               </div>
             </div>
             <div id="d3-good-callouts" class="callout-row">
-              <span class="callout-chip callout-good">1. Pas 100% di layar HP</span>
-              <span class="callout-chip callout-good">2. Kontras tajam (WCAG AA)</span>
-              <span class="callout-chip callout-good">3. Tombol nyaman (44px)</span>
+              <span class="callout-chip callout-good">Pas di layar</span>
+              <span class="callout-chip callout-good">Teks jelas</span>
+              <span class="callout-chip callout-good">Tombol 44px</span>
             </div>
           </div>
         </article>
       </div>
-
-      <p class="takeaway">
-        <strong>Kenapa penting?</strong> AI biasanya mendesain untuk layar lebar dulu. Skill ini otomatis memaksa layout 1 kolom di HP, kontras jelas, dan tombol minimal <code>44x44px</code>.
-      </p>
     </section>
 
-    <!-- DEMO 4: INTERNET PUTUS / SERVER ERROR -->
+    <!-- DEMO 4: INTERNET PUTUS -->
     <section id="demo-4" class="demo-card" aria-labelledby="demo4-title">
       <div class="demo-head">
         <div>
-          <span class="demo-step">Demo 4 dari 5</span>
-          <h2 id="demo4-title">Internet Tiba-Tiba Putus / Server Error</h2>
-          <p class="demo-lead">Lihat apa yang dilihat user saat sinyal mendadak hilang atau server sedang gangguan.</p>
+          <span class="demo-step">4 / 5</span>
+          <h2 id="demo4-title">Internet Tiba-Tiba Putus</h2>
+          <p class="demo-lead">Lihat reaksi aplikasi saat sinyal hilang.</p>
         </div>
         <div class="demo-actions">
           <button type="button" id="btn-demo4-run" class="btn btn-primary">
-            ▶ Simulasikan Internet Putus
+            ▶ Putuskan Internet
           </button>
           <button type="button" id="btn-demo4-reset" class="btn btn-secondary">
             Reset
@@ -280,37 +262,31 @@
       <div class="compare-grid">
         <article class="side-panel side-bad">
           <header class="side-header">
-            <span class="side-badge badge-bad">❌ TANPA SKILL</span>
-            <span class="side-tag">Crash teks error seram &amp; buntu</span>
+            <span class="side-badge badge-bad">❌ Tanpa Skill</span>
           </header>
           <div id="d4-bad-stage" class="mini-app" aria-live="polite"></div>
         </article>
 
         <article class="side-panel side-good">
           <header class="side-header">
-            <span class="side-badge badge-good">✅ PAKAI SKILL</span>
-            <span class="side-tag">Pesan ramah + tombol "Coba Lagi"</span>
+            <span class="side-badge badge-good">✅ Pakai Skill</span>
           </header>
           <div id="d4-good-stage" class="mini-app" aria-live="polite"></div>
         </article>
       </div>
-
-      <p class="takeaway">
-        <strong>Kenapa penting?</strong> Pesan error teknis mentah bikin user awam panik dan langsung tutup tab. Tampilan ramah + tombol coba lagi menjaga user tetap bertahan.
-      </p>
     </section>
 
     <!-- DEMO 5: INPUT HARGA MINUS & SCRIPT JAHAT -->
     <section id="demo-5" class="demo-card" aria-labelledby="demo5-title">
       <div class="demo-head">
         <div>
-          <span class="demo-step">Demo 5 dari 5</span>
-          <h2 id="demo5-title">User Iseng Input Harga Minus &amp; Script Jahat</h2>
-          <p class="demo-lead">Coba kirim nama produk berisi kode script dan harga <code>-50.000</code> — lihat mana yang kebobolan dan mana yang memblokir.</p>
+          <span class="demo-step">5 / 5</span>
+          <h2 id="demo5-title">Input Harga Minus &amp; Script Jahat</h2>
+          <p class="demo-lead">Coba kirim harga <code>-50.000</code> dan kode script.</p>
         </div>
         <div class="demo-actions">
           <button type="button" id="btn-demo5-run" class="btn btn-primary">
-            ▶ Simulasikan Kirim Harga -50.000 &amp; Script
+            ▶ Kirim Input Ngawur
           </button>
           <button type="button" id="btn-demo5-reset" class="btn btn-secondary">
             Reset
@@ -321,8 +297,7 @@
       <div class="compare-grid">
         <article class="side-panel side-bad">
           <header class="side-header">
-            <span class="side-badge badge-bad">❌ TANPA SKILL</span>
-            <span class="side-tag">Input ngawur lolos &amp; sesi rawan dicuri</span>
+            <span class="side-badge badge-bad">❌ Tanpa Skill</span>
           </header>
           <div class="mini-app">
             <div class="mini-form-grid">
@@ -341,8 +316,7 @@
 
         <article class="side-panel side-good">
           <header class="side-header">
-            <span class="side-badge badge-good">✅ PAKAI SKILL</span>
-            <span class="side-tag">Diblokir otomatis &amp; cookie aman</span>
+            <span class="side-badge badge-good">✅ Pakai Skill</span>
           </header>
           <div class="mini-app">
             <div class="mini-form-grid">
@@ -361,19 +335,15 @@
           </div>
         </article>
       </div>
-
-      <p class="takeaway">
-        <strong>Kenapa penting?</strong> AI standar sering lupa validasi backend dan menyimpan token login di <code>localStorage</code>. Skill ini langsung memblokir dan memberi peringatan proaktif sebelum rilis.
-      </p>
     </section>
 
     <!-- LIPATAN OPSIONAL KHUSUS DEVELOPER -->
     <details class="dev-details">
       <summary class="dev-summary">
-        🔧 Khusus Developer: Lihat Ringkasan Bukti Kode Backend &amp; 15-Poin Go-Live Checklist
+        Khusus Developer: Ringkasan Backend &amp; 15 Checklist
       </summary>
       <div class="dev-body">
-        <h3>Perbedaan di Balik Layar (Backend, Database &amp; Performa)</h3>
+        <h3>Perbedaan Backend, Database &amp; Performa</h3>
         <div class="table-scroll">
           <table class="dev-table">
             <thead>
@@ -386,36 +356,36 @@
             <tbody>
               <tr>
                 <td><strong>Arsitektur &amp; DB</strong></td>
-                <td>SQL dicampur di file UI, tanpa index FK, ada <code>console.log</code>, tanpa <code>.env.example</code>.</td>
-                <td>Terpisah rapi (<code>UI → Service → Repository</code>), skema 3NF <code>snake_case</code> + <code>INDEX</code> wajib, 0 <code>console.log</code>.</td>
+                <td>SQL di file UI, tanpa index FK, ada <code>console.log</code>, tanpa <code>.env.example</code>.</td>
+                <td>Pisah <code>UI → Service → Repository</code>, 3NF <code>snake_case</code> + <code>INDEX</code>, 0 <code>console.log</code>.</td>
               </tr>
               <tr>
                 <td><strong>Performa &amp; API</strong></td>
-                <td><code>SELECT *</code> tanpa limit, N+1 query di dalam loop, gambar PNG berat tanpa lazy load.</td>
-                <td>Paginasi wajib (&gt; 20 item), 1 <code>JOIN</code> query, WebP + <code>loading="lazy"</code>, target Web Vitals hijau.</td>
+                <td><code>SELECT *</code> tanpa limit, N+1 query di loop, gambar PNG berat.</td>
+                <td>Paginasi (&gt; 20 item), 1 <code>JOIN</code> query, WebP + <code>loading="lazy"</code>.</td>
               </tr>
               <tr>
                 <td><strong>Keamanan</strong></td>
-                <td>API Key hardcoded, token di <code>localStorage</code>, string SQL ditempel langsung.</td>
-                <td><code>process.env</code>, cookie <code>HttpOnly/Secure/SameSite</code>, parameterized query, RBAC/RLS, timeout &amp; retry.</td>
+                <td>API Key hardcoded, token di <code>localStorage</code>, SQL concat.</td>
+                <td><code>process.env</code>, cookie <code>HttpOnly/Secure/SameSite</code>, parameterized query, RBAC/RLS.</td>
               </tr>
               <tr>
                 <td><strong>QA &amp; Ops</strong></td>
-                <td>Cuma tes happy path di laptop, tanpa backup dan error monitoring.</td>
-                <td>Happy Path + Negative Testing, uji mobile &amp; 2 browser, auto-backup DB + Sentry monitoring.</td>
+                <td>Tes happy path saja, tanpa backup dan error monitoring.</td>
+                <td>Happy Path + Negative Testing, auto-backup DB + Sentry.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h3 class="dev-subhead">15-Poin Go-Live Readiness Checklist (Skor Sebelum 1/15 → Sesudah 15/15)</h3>
+        <h3 class="dev-subhead">15-Poin Go-Live Checklist (1/15 → 15/15)</h3>
         <div class="table-scroll">
           <table class="dev-table">
             <thead>
               <tr>
                 <th scope="col">No</th>
                 <th scope="col">Kategori</th>
-                <th scope="col">Kriteria Standar Kualitas</th>
+                <th scope="col">Kriteria</th>
                 <th scope="col">Tanpa Skill</th>
                 <th scope="col">Pakai Skill</th>
               </tr>
@@ -428,20 +398,20 @@
 
     <!-- CTA INSTALL -->
     <section class="cta-card" aria-labelledby="cta-title">
-      <h2 id="cta-title">Mau Hasil AI Coding Kamu Otomatis Kayak Kanan?</h2>
+      <h2 id="cta-title">Pasang di AI Kamu Sekarang</h2>
       <p>
-        Pasang 1x saja di <strong>Antigravity</strong>, <strong>Claude Code</strong>, <strong>Gemini Web</strong>, atau <strong>ChatGPT</strong> — gratis &amp; open-source.
+        Jalan di Antigravity, Claude Code, Gemini Web, dan ChatGPT.
       </p>
       <div class="copy-box">
         <code id="install-cmd">npx skills add hudagraph/app-quality</code>
-        <button type="button" id="btn-copy-cmd" class="btn btn-primary">Salin Perintah</button>
+        <button type="button" id="btn-copy-cmd" class="btn btn-primary">Salin</button>
       </div>
       <div class="cta-links">
         <a class="btn btn-secondary" href="https://github.com/hudagraph/app-quality/blob/main/docs/INSTALL.md" target="_blank" rel="noopener noreferrer">
-          Buka Panduan Install (Termasuk Gemini Web &amp; ChatGPT Tanpa Terminal)
+          Panduan Install
         </a>
         <a class="btn btn-secondary" href="https://github.com/hudagraph/app-quality" target="_blank" rel="noopener noreferrer">
-          Lihat Repo di GitHub
+          GitHub
         </a>
       </div>
     </section>
@@ -451,7 +421,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>
-        Dibuat oleh <a href="https://github.com/hudagraph" target="_blank" rel="noopener noreferrer">hudagraph</a> untuk komunitas builder &amp; vibe coding Indonesia · Lisensi MIT.
+        Dibuat oleh <a href="https://github.com/hudagraph" target="_blank" rel="noopener noreferrer">hudagraph</a> · Lisensi MIT.
       </p>
     </div>
   </footer>

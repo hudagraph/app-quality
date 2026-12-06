@@ -76,7 +76,6 @@
     ctx.fillStyle = "#0f172a";
     ctx.fillRect(0, 0, 440, 110);
 
-    // Track lane
     ctx.strokeStyle = "#334155";
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -84,7 +83,6 @@
     ctx.lineTo(420, 76);
     ctx.stroke();
 
-    // Finish line
     ctx.strokeStyle = "#facc15";
     ctx.setLineDash([5, 5]);
     ctx.beginPath();
@@ -99,7 +97,6 @@
     ctx.fillStyle = "#facc15";
     ctx.fillText("FINIS", gd1.finishX - 14, 22);
 
-    // Runner block
     ctx.fillStyle = overshot ? "#ef4444" : (isBad ? "#f97316" : "#22c55e");
     ctx.fillRect(runnerX, 42, 28, 28);
 
@@ -109,7 +106,7 @@
   }
 
   function updateGd1Labels() {
-    const label = "Simulasi: " + gd1.hz + " Hz";
+    const label = gd1.hz + " Hz";
     gd1.badHz.textContent = label;
     gd1.goodHz.textContent = label;
 
@@ -119,13 +116,13 @@
     gd1.btn144.setAttribute("aria-pressed", String(gd1.hz === 144));
 
     if (gd1.hz === 144) {
-      gd1.badSpeed.textContent = "Kecepatan: 2.4x kelewat cepat!";
+      gd1.badSpeed.textContent = "2.4x Terlalu Cepat";
       gd1.badSpeed.className = "hud-chip hud-chip-bad";
     } else {
-      gd1.badSpeed.textContent = "Kecepatan: 1.0x (kebetulan normal)";
+      gd1.badSpeed.textContent = "1.0x Normal";
       gd1.badSpeed.className = "hud-chip";
     }
-    gd1.goodSpeed.textContent = "Kecepatan: 1.0x Stabil";
+    gd1.goodSpeed.textContent = "1.0x Stabil";
   }
 
   function resetGd1() {
@@ -141,9 +138,9 @@
     updateGd1Labels();
 
     gd1.badStatus.className = "alert-box alert-warn";
-    gd1.badStatus.textContent = "Klik \"Mulai Balapan\" untuk melihat efeknya di " + gd1.hz + " Hz.";
+    gd1.badStatus.textContent = "Klik Mulai Balapan untuk uji di " + gd1.hz + " Hz.";
     gd1.goodStatus.className = "alert-box alert-good";
-    gd1.goodStatus.textContent = "Kecepatan selalu konsisten mau di HP 60Hz maupun monitor 144Hz.";
+    gd1.goodStatus.textContent = "Kecepatan selalu sama di 60 Hz dan 144 Hz.";
 
     drawRaceTrack(gd1BadCtx, gd1.badX, true, false);
     drawRaceTrack(gd1GoodCtx, gd1.goodX, false, false);
@@ -158,30 +155,28 @@
 
     const hzFactor = gd1.hz === 144 ? 2.4 : 1.0;
 
-    // Bad side simulates frame-based movement affected by refresh rate
     if (!gd1.badFinished) {
       gd1.badX += 140 * dt * hzFactor;
       if (gd1.hz === 144 && gd1.badX >= 412) {
         gd1.badX = 412;
         gd1.badFinished = true;
         gd1.badStatus.className = "alert-box alert-bad";
-        gd1.badStatus.textContent = "Kebablasan! Di 144Hz karakter melesat 2.4x lebih cepat dan tembus garis batas.";
+        gd1.badStatus.textContent = "Kebablasan! Di 144 Hz karakter 2.4x terlalu cepat.";
       } else if (gd1.hz === 60 && gd1.badX >= gd1.finishX - 28) {
         gd1.badX = gd1.finishX - 28;
         gd1.badFinished = true;
         gd1.badStatus.className = "alert-box alert-warn";
-        gd1.badStatus.textContent = "Sampai finis — tapi coba pindah ke 144 Hz, langsung rusak kecepatannya!";
+        gd1.badStatus.textContent = "Normal di 60 Hz, tapi coba ganti ke 144 Hz.";
       }
     }
 
-    // Good side uses clamped deltaTime: identical speed regardless of Hz
     if (!gd1.goodFinished) {
       gd1.goodX += 140 * dt;
       if (gd1.goodX >= gd1.finishX - 28) {
         gd1.goodX = gd1.finishX - 28;
         gd1.goodFinished = true;
         gd1.goodStatus.className = "alert-box alert-good";
-        gd1.goodStatus.textContent = "Tepat waktu! Di " + gd1.hz + "Hz kecepatan tetap akurat berkat deltaTime.";
+        gd1.goodStatus.textContent = "Pas di garis finis. Kecepatan konsisten di " + gd1.hz + " Hz.";
       }
     }
 
@@ -260,7 +255,7 @@
       osc.start();
       osc.stop(gd2.audioCtx.currentTime + 0.12);
     } catch (_) {
-      // Safe fallback if browser blocks Web Audio
+      // Safe fallback
     }
   }
 
@@ -272,7 +267,7 @@
     gd2BadCtx.fillRect(42, 74, 28, 28);
     gd2BadCtx.fillStyle = "#cbd5e1";
     gd2BadCtx.font = "13px sans-serif";
-    gd2BadCtx.fillText("Cuma respon tombol Panah (kosong di HP)", 84, 92);
+    gd2BadCtx.fillText("Cuma Panah keyboard (buntu di HP)", 84, 92);
   }
 
   function drawGd2Good() {
@@ -280,7 +275,6 @@
     gd2GoodCtx.fillStyle = "#0f172a";
     gd2GoodCtx.fillRect(0, 0, 440, 180);
 
-    // Coin (diamond + circle for colorblind-safe shape)
     gd2GoodCtx.fillStyle = "#facc15";
     gd2GoodCtx.beginPath();
     gd2GoodCtx.arc(gd2.coinX, gd2.coinY, 11, 0, Math.PI * 2);
@@ -289,7 +283,6 @@
     gd2GoodCtx.font = "bold 11px sans-serif";
     gd2GoodCtx.fillText("$", gd2.coinX - 3, gd2.coinY + 4);
 
-    // Player ship/box
     gd2GoodCtx.fillStyle = "#38bdf8";
     gd2GoodCtx.fillRect(gd2.playerX, gd2.playerY, 28, 28);
     gd2GoodCtx.strokeStyle = "#ffffff";
@@ -367,7 +360,6 @@
     btn.addEventListener("pointercancel", release);
     btn.addEventListener("pointerleave", release);
     btn.addEventListener("click", function () {
-      // Accessibility fallback for single click / keyboard activation
       const step = 22;
       if (!gd2.paused) {
         if (dir === "up") gd2.playerY = Math.max(8, gd2.playerY - step);
@@ -408,7 +400,7 @@
     badCanvas: document.getElementById("gd3-bad-canvas"),
     goodCanvas: document.getElementById("gd3-good-canvas"),
     badBullets: [],
-    goodPool: Array.from({ length: 24 }, function () { return { active: false, x: 0, y: 0, vx: 0, vy: 0 }; }),
+    goodPool: Array.from({ length: 24 }, function () { return { active: false, x: 0, y: 0, vx: 0 }; }),
     badRenderTick: 0,
     lastTs: 0
   };
@@ -437,9 +429,9 @@
     }
 
     gd3.badStatus.className = "alert-box alert-bad";
-    gd3.badStatus.textContent = "Bocor! " + gd3.badBullets.length + " objek terus dihitung meski sudah keluar layar (FPS anjlok).";
+    gd3.badStatus.textContent = "Bocor! " + gd3.badBullets.length + " objek menumpuk. Game jadi patah-patah.";
     gd3.goodStatus.className = "alert-box alert-good";
-    gd3.goodStatus.textContent = "Pool mendaur ulang peluru — jumlah objek tetap <= 24 & FPS mulus!";
+    gd3.goodStatus.textContent = "Stabil maks 24 objek. FPS tetap mulus.";
   }
 
   function resetGd3() {
@@ -449,12 +441,12 @@
     gd3.badFps.textContent = "FPS: 60";
     gd3.badFps.className = "hud-chip";
     gd3.badStatus.className = "alert-box alert-warn";
-    gd3.badStatus.textContent = "Klik \"Tembak 150 Peluru\" untuk melihat penumpukan memori.";
+    gd3.badStatus.textContent = "Klik Tembak 150 Peluru untuk lihat memori menumpuk.";
 
-    gd3.goodCount.textContent = "Pool Stabil: 0 / 24";
-    gd3.goodFps.textContent = "FPS: 60 (Mulus)";
+    gd3.goodCount.textContent = "Pool: 0 / 24";
+    gd3.goodFps.textContent = "FPS: 60";
     gd3.goodStatus.className = "alert-box alert-good";
-    gd3.goodStatus.textContent = "Peluru di luar layar otomatis didaur ulang — memori rata & HP tidak panas.";
+    gd3.goodStatus.textContent = "Peluru keluar layar langsung didaur ulang.";
   }
 
   function stepGd3(ts) {
@@ -462,7 +454,6 @@
     const dt = Math.min((ts - gd3.lastTs) / 1000, 0.05);
     gd3.lastTs = ts;
 
-    // Bad: moves all bullets including off-screen forever & throttles draw when > 100
     gd3.badBullets.forEach(function (b) {
       b.x += b.vx * dt;
     });
@@ -478,10 +469,9 @@
       });
     }
     gd3.badCount.textContent = "Objek Aktif: " + gd3.badBullets.length + (isLagging ? " (Bocor!)" : "");
-    gd3.badFps.textContent = isLagging ? "FPS: 18 (Patah-patah!)" : "FPS: 60";
+    gd3.badFps.textContent = isLagging ? "FPS: 18 (Lag!)" : "FPS: 60";
     gd3.badFps.className = isLagging ? "hud-chip hud-chip-bad" : "hud-chip";
 
-    // Good: fixed object pool, culls when offscreen
     let activePoolCount = 0;
     gd3GoodCtx.clearRect(0, 0, 440, 150);
     gd3GoodCtx.fillStyle = "#0f172a";
@@ -497,7 +487,7 @@
         gd3GoodCtx.fillRect(b.x, b.y, 12, 4);
       }
     });
-    gd3.goodCount.textContent = "Pool Stabil: " + activePoolCount + " / 24";
+    gd3.goodCount.textContent = "Pool: " + activePoolCount + " / 24";
 
     requestAnimationFrame(stepGd3);
   }
@@ -516,7 +506,7 @@
     btnReset: document.getElementById("btn-gd4-reset"),
     badStage: document.getElementById("gd4-bad-stage"),
     goodStage: document.getElementById("gd4-good-stage"),
-    state: "playing" // "playing" | "tab" | "save" | "restored"
+    state: "playing"
   };
 
   function renderGd4() {
@@ -525,35 +515,35 @@
 
     if (gd4.state === "playing" || gd4.state === "restored") {
       const badCard = makeEl("div", "empty-card");
-      badCard.appendChild(makeEl("h3", "", "Status: Sedang Bermain (Skor: 450)"));
-      badCard.appendChild(makeEl("p", "", "Game berjalan tanpa listener pindah tab & tanpa backup save."));
+      badCard.appendChild(makeEl("h3", "", "Sedang Main (Skor: 450)"));
+      badCard.appendChild(makeEl("p", "", "Tanpa auto-pause dan tanpa proteksi save."));
       gd4.badStage.appendChild(badCard);
 
       if (gd4.state === "restored") {
         gd4.goodStage.appendChild(
-          makeEl("div", "alert-box alert-good", "Game dilanjutkan / dimulai ulang dengan aman (Skor: 450).")
+          makeEl("div", "alert-box alert-good", "Game lanjut dengan aman (Skor: 450).")
         );
       }
       const goodCard = makeEl("div", "empty-card");
-      goodCard.appendChild(makeEl("h3", "", "Status: Aktif & Terlindungi (Skor: 450)"));
-      goodCard.appendChild(makeEl("p", "", "Auto-Pause aktif saat pindah tab & save data memakai schemaVersion."));
+      goodCard.appendChild(makeEl("h3", "", "Sedang Main (Skor: 450)"));
+      goodCard.appendChild(makeEl("p", "", "Auto-pause dan proteksi save aktif."));
       gd4.goodStage.appendChild(goodCard);
       return;
     }
 
     if (gd4.state === "tab") {
       gd4.badStage.appendChild(
-        makeEl("div", "alert-box alert-bad", "GAME OVER! Musuh menabrak saat kamu buka WhatsApp / pindah tab.")
+        makeEl("div", "alert-box alert-bad", "Langsung Game Over! Musuh menabrak saat kamu pindah tab.")
       );
-      gd4.badStage.appendChild(makeEl("p", "mini-sub", "Skor 450 hilang sia-sia karena game tetap berjalan di background."));
+      gd4.badStage.appendChild(makeEl("p", "mini-sub", "Skor 450 langsung hilang."));
 
       gd4.goodStage.appendChild(
-        makeEl("div", "alert-box alert-warn", "Game Dijeda Otomatis saat kamu pindah tab atau menerima telepon.")
+        makeEl("div", "alert-box alert-warn", "Game otomatis dijeda saat kamu pindah tab.")
       );
       const pauseBox = makeEl("div", "empty-card");
-      pauseBox.appendChild(makeEl("h3", "", "Skor Kamu Aman (450)"));
-      pauseBox.appendChild(makeEl("p", "", "Siap main lagi tepat dari posisi terakhir?"));
-      const resumeBtn = makeEl("button", "btn btn-primary", "Lanjutkan Main");
+      pauseBox.appendChild(makeEl("h3", "", "Skor Aman (450)"));
+      pauseBox.appendChild(makeEl("p", "", "Lanjut dari posisi terakhir."));
+      const resumeBtn = makeEl("button", "btn btn-primary", "Lanjutkan");
       resumeBtn.type = "button";
       resumeBtn.addEventListener("click", function () {
         gd4.state = "restored";
@@ -564,21 +554,20 @@
       return;
     }
 
-    // Corrupt Save Data
     const crash = makeEl(
       "pre",
       "raw-crash",
-      "Uncaught SyntaxError: Unexpected token '}' in JSON at position 14\n    at JSON.parse (<anonymous>)\n    at loadSaveData (save.js:9:22)\n    [LAYAR HITAM — GAME TIDAK BISA DIBUKA]"
+      "Uncaught SyntaxError: Unexpected token '}' in JSON at position 14\n    at loadSaveData (save.js:9)\n    [LAYAR HITAM: GAME TIDAK BISA DIBUKA]"
     );
     gd4.badStage.appendChild(crash);
 
     gd4.goodStage.appendChild(
-      makeEl("div", "alert-box alert-warn", "Data save lama terdeteksi rusak — dipulihkan aman ke profil default tanpa crash!")
+      makeEl("div", "alert-box alert-warn", "Save rusak terdeteksi. Otomatis dipulihkan tanpa crash.")
     );
     const recoverBox = makeEl("div", "empty-card");
-    recoverBox.appendChild(makeEl("h3", "", "Game Tetap Siap Dimainkan"));
-    recoverBox.appendChild(makeEl("p", "", "Sistem try/catch + schemaVersion mencegah layar hitam permanen."));
-    const restartBtn = makeEl("button", "btn btn-primary", "Main Lagi (1 Klik)");
+    recoverBox.appendChild(makeEl("h3", "", "Game Tetap Bisa Jalan"));
+    recoverBox.appendChild(makeEl("p", "", "Data rusak tidak bikin layar hitam."));
+    const restartBtn = makeEl("button", "btn btn-primary", "Main Lagi");
     restartBtn.type = "button";
     restartBtn.addEventListener("click", function () {
       gd4.state = "restored";
@@ -623,7 +612,7 @@
       navigator.clipboard.writeText(installCmd.textContent).then(function () {
         copyBtn.textContent = "Tersalin!";
         setTimeout(function () {
-          copyBtn.textContent = "Salin Perintah";
+          copyBtn.textContent = "Salin";
         }, 2000);
       });
     }

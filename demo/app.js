@@ -71,8 +71,8 @@
         "div",
         d1.badOrders > 1 ? "alert-box alert-bad" : "alert-box alert-warn",
         d1.badOrders > 1
-          ? "Bahaya! Masuk " + d1.badOrders + " pesanan kembar — saldo terpotong " + total + "!"
-          : "1 pesanan masuk (tanpa notifikasi konfirmasi)."
+          ? "Pesanan dobel (" + d1.badOrders + "x). Saldo terpotong " + total + "."
+          : "1 pesanan masuk tanpa notifikasi."
       );
       d1.badResult.appendChild(banner);
 
@@ -86,7 +86,7 @@
 
     if (d1.goodOrders > 0) {
       d1.goodResult.appendChild(
-        makeEl("div", "alert-box alert-good", "Pembayaran berhasil! Cuma 1 transaksi masuk (klik ke-2 otomatis ditahan).")
+        makeEl("div", "alert-box alert-good", "Berhasil. Cuma 1 transaksi masuk (Rp 85.000).")
       );
       const row = makeEl("div", "order-row");
       row.appendChild(makeEl("span", "", "Order #101 · Kopi Arabika Gayo"));
@@ -166,10 +166,10 @@
     clearEl(d2.goodStage);
 
     if (stateName === "loading") {
-      d2.badTag.textContent = "Layar diam saja (user kira nge-hang)";
-      d2.goodTag.textContent = "Skeleton loading tampil otomatis (> 300ms)";
+      d2.badTag.textContent = "Layar diam saja";
+      d2.goodTag.textContent = "Ada skeleton loading";
 
-      d2.badStage.appendChild(makeEl("div", "blank-box", "(Diam membeku tanpa indikator memuat...)"));
+      d2.badStage.appendChild(makeEl("div", "blank-box", "(Diam tanpa tanda memuat)"));
 
       const skel = makeEl("div", "skeleton-stack");
       skel.appendChild(makeEl("div", "skeleton-line"));
@@ -180,32 +180,32 @@
     }
 
     if (stateName === "success") {
-      d2.badTag.textContent = "Tidak ada konfirmasi berhasil";
-      d2.goodTag.textContent = "Notifikasi sukses muncul jelas";
+      d2.badTag.textContent = "Tanpa notifikasi";
+      d2.goodTag.textContent = "Ada notif sukses";
 
       const badRow = makeEl("div", "order-row");
-      badRow.appendChild(makeEl("span", "", "Produk tersimpan (tapi tanpa pesan apa-apa)"));
+      badRow.appendChild(makeEl("span", "", "Produk tersimpan"));
       d2.badStage.appendChild(badRow);
-      d2.badStage.appendChild(makeEl("p", "mini-sub", "User bingung: \"Tadi tombolnya kepencet nggak ya?\""));
+      d2.badStage.appendChild(makeEl("p", "mini-sub", "User bingung: sudah tersimpan belum?"));
 
-      d2.goodStage.appendChild(makeEl("div", "alert-box alert-good", "Berhasil! Produk \"Kopi Gayo\" sudah ditambahkan ke katalog."));
+      d2.goodStage.appendChild(makeEl("div", "alert-box alert-good", "Produk berhasil disimpan."));
       const goodRow = makeEl("div", "order-row");
-      goodRow.appendChild(makeEl("span", "", "Kopi Arabika Gayo 250g"));
+      goodRow.appendChild(makeEl("span", "", "Kopi Arabika Gayo"));
       goodRow.appendChild(makeEl("strong", "", "Rp 85.000"));
       d2.goodStage.appendChild(goodRow);
       return;
     }
 
     if (stateName === "error") {
-      d2.badTag.textContent = "Kode error membingungkan";
-      d2.goodTag.textContent = "Pesan sopan + tombol solusi";
+      d2.badTag.textContent = "Kode error mentah";
+      d2.goodTag.textContent = "Pesan jelas + tombol ulang";
 
       d2.badStage.appendChild(makeEl("div", "alert-box alert-bad", "ERROR 500: ECONNREFUSED 127.0.0.1:5432"));
 
       const errCard = makeEl("div", "empty-card");
-      errCard.appendChild(makeEl("h3", "", "Gagal Menyimpan Perubahan"));
-      errCard.appendChild(makeEl("p", "", "Server sedang sibuk. Periksa internet kamu lalu coba simpan ulang."));
-      const retry = makeEl("button", "btn btn-primary", "Coba Simpan Lagi");
+      errCard.appendChild(makeEl("h3", "", "Gagal Menyimpan"));
+      errCard.appendChild(makeEl("p", "", "Periksa internet lalu coba lagi."));
+      const retry = makeEl("button", "btn btn-primary", "Coba Lagi");
       retry.type = "button";
       retry.addEventListener("click", function () { renderDemo2("success"); });
       errCard.appendChild(retry);
@@ -213,16 +213,15 @@
       return;
     }
 
-    // Default: empty
-    d2.badTag.textContent = "Layar kosong melompong";
-    d2.goodTag.textContent = "Panduan jelas + tombol mulai";
+    d2.badTag.textContent = "Layar kosong";
+    d2.goodTag.textContent = "Ada panduan + tombol";
 
     d2.badStage.appendChild(makeEl("div", "blank-box", ""));
 
     const emptyCard = makeEl("div", "empty-card");
-    emptyCard.appendChild(makeEl("h3", "", "Belum Ada Produk di Tokomu"));
-    emptyCard.appendChild(makeEl("p", "", "Tambahkan produk pertama kamu supaya pelanggan bisa mulai belanja."));
-    const cta = makeEl("button", "btn btn-primary", "+ Tambah Produk Pertama");
+    emptyCard.appendChild(makeEl("h3", "", "Belum Ada Produk"));
+    emptyCard.appendChild(makeEl("p", "", "Tambahkan produk pertamamu sekarang."));
+    const cta = makeEl("button", "btn btn-primary", "+ Tambah Produk");
     cta.type = "button";
     cta.addEventListener("click", function () { renderDemo2("success"); });
     emptyCard.appendChild(cta);
@@ -252,8 +251,8 @@
     d3.goodCallouts.hidden = !d3.visible;
     d3.toggleBtn.setAttribute("aria-pressed", String(d3.visible));
     d3.toggleBtn.textContent = d3.visible
-      ? "Sembunyikan Sorotan Masalah"
-      : "▶ Sorot 3 Masalah di Layar HP";
+      ? "Sembunyikan Catatan"
+      : "Tampilkan Catatan";
   });
 
   /* =========================
@@ -298,16 +297,16 @@
     d4.badStage.appendChild(crash);
 
     d4.goodStage.appendChild(
-      makeEl("div", "alert-box alert-warn", "Koneksi internet terputus. Tenang, data kamu tetap aman.")
+      makeEl("div", "alert-box alert-warn", "Internet putus. Data kamu tetap aman.")
     );
     const recoverBox = makeEl("div", "empty-card");
-    recoverBox.appendChild(makeEl("h3", "", "Tidak Dapat Memuat Katalog"));
-    recoverBox.appendChild(makeEl("p", "", "Pastikan Wi-Fi atau data seluler aktif, lalu tekan tombol di bawah."));
+    recoverBox.appendChild(makeEl("h3", "", "Gagal Memuat Data"));
+    recoverBox.appendChild(makeEl("p", "", "Cek sinyal lalu tekan Coba Lagi."));
     const retryBtn = makeEl("button", "btn btn-primary", "Coba Lagi");
     retryBtn.type = "button";
     retryBtn.addEventListener("click", function () {
       d4.broken = false;
-      d4.recoveredMsg = "Koneksi kembali normal! Katalog produk berhasil dimuat.";
+      d4.recoveredMsg = "Koneksi kembali normal.";
       renderDemo4();
     });
     recoverBox.appendChild(retryBtn);
@@ -352,7 +351,7 @@
     clearEl(d5.badResult);
     clearEl(d5.goodResult);
     d5.goodResult.appendChild(
-      makeEl("div", "alert-box alert-good", "Siap memvalidasi input di browser & server.")
+      makeEl("div", "alert-box alert-good", "Siap mengecek input sebelum disimpan.")
     );
   }
 
@@ -370,7 +369,7 @@
       makeEl(
         "div",
         "alert-box alert-bad",
-        "SIMULASI KEBOBOLAN: Script jahat lolos masuk! Token login di localStorage bisa dicuri hacker."
+        "Lolos masuk! Harga jadi minus dan script jahat tidak diblokir."
       )
     );
     const leakedRow = makeEl("div", "order-row");
@@ -378,9 +377,9 @@
     leakedRow.appendChild(makeEl("strong", "", "-Rp 50.000"));
     d5.badResult.appendChild(leakedRow);
 
-    d5.goodNameErr.textContent = "Diblokir: Karakter berbahaya (<, >) tidak diizinkan.";
+    d5.goodNameErr.textContent = "Karakter berbahaya (<, >) diblokir.";
     d5.goodNameErr.hidden = false;
-    d5.goodPriceErr.textContent = "Diblokir: Harga wajib lebih dari Rp 0.";
+    d5.goodPriceErr.textContent = "Harga harus lebih dari Rp 0.";
     d5.goodPriceErr.hidden = false;
 
     clearEl(d5.goodResult);
@@ -388,7 +387,7 @@
       makeEl(
         "div",
         "alert-box alert-good",
-        "Aman! Serangan ditolak validasi berlapis, plus sesi login dilindungi cookie HttpOnly."
+        "Ditolak otomatis. Input berbahaya tidak bisa masuk."
       )
     );
   });
@@ -417,7 +416,7 @@
       navigator.clipboard.writeText(installCmd.textContent).then(function () {
         copyBtn.textContent = "Tersalin!";
         setTimeout(function () {
-          copyBtn.textContent = "Salin Perintah";
+          copyBtn.textContent = "Salin";
         }, 2000);
       });
     }

@@ -36,11 +36,15 @@ Dengan **`app-quality-standard`** dan **`game-quality-standard`**, kamu nggak pe
 
 ## Coba dalam 30 Detik
 
-### 1. Install dengan 1 Perintah
+### 1. Pilih Cara Pasang Termudah
 
-```bash
-npx skills add hudagraph/app-quality
-```
+- **Cara Paling Gampang (Tanpa Ketik Perintah):** Buka **Antigravity** / **Claude Code**, lalu kirim pesan:
+  > *"Tolong pasangkan skill dari `https://github.com/hudagraph/app-quality` ke project ini."*
+- **Atau via Terminal (1 Perintah):**
+  ```bash
+  npx skills add hudagraph/app-quality
+  ```
+- **Pengguna Gemini Web / ChatGPT (Browser)?** Nggak perlu terminal, ikuti panduan copy-paste di [docs/INSTALL.md](./docs/INSTALL.md).
 
 ### 2. Langsung Uji di Project Kamu Sekarang
 
@@ -89,6 +93,12 @@ Pilih platform AI yang kamu pakai. Untuk panduan lengkap step-by-step (**Windows
 | **3. Gemini Web** (`gemini.google.com`) | Tanpa terminal: buat **Gem** baru → copy-paste isi [Raw `SKILL.md`](https://raw.githubusercontent.com/hudagraph/app-quality/main/skills/app-quality-standard/SKILL.md) | [Panduan Gemini Web](./docs/INSTALL.md#3-gemini-web-geminigooglecom) |
 | **4. ChatGPT** (`chatgpt.com`) | Tanpa terminal: pakai **Projects** / **Custom GPT** atau paste [Raw `SKILL.md`](https://raw.githubusercontent.com/hudagraph/app-quality/main/skills/app-quality-standard/SKILL.md) di awal chat | [Panduan ChatGPT](./docs/INSTALL.md#4-chatgpt-chatgptcom) |
 
+### FAQ Cepat
+
+- **Aman nggak?** **100% aman.** Isinya cuma file teks aturan Markdown (`SKILL.md`) buat dibaca AI, bukan aplikasi/virus, dan open-source (lisensi MIT) sehingga bisa dicek langsung di GitHub.
+- **Harus akun Pro atau Gratis juga bisa?** **Bisa di akun GRATIS** (ChatGPT Free, Gemini Free, maupun Antigravity).
+- **Ramah pemula?** Ya, tersedia [panduan step-by-step tanpa terminal](./docs/INSTALL.md) dan [Live Demo interaktif](https://hudagraph.github.io/app-quality/demo/).
+
 <details>
 <summary><strong>Platform IDE Lainnya (Cursor, Windsurf, GitHub Copilot)</strong></summary>
 
@@ -125,7 +135,9 @@ app-quality/
 │   ├── game.html                                      # Live Demo Game Mobile & Desktop (4 simulasi Canvas)
 │   ├── styles.css
 │   ├── app.js
-│   └── game.js
+│   ├── game.js
+│   ├── og-web.png                                     # Thumbnail preview link Demo Web/App
+│   └── og-game.png                                    # Thumbnail preview link Demo Game
 ├── CONTRIBUTING.md                                    # Panduan kontribusi & request standar baru
 ├── LICENSE                                            # Lisensi open-source MIT
 ├── .gitignore                                         # Pengecualian file sistem & sementara

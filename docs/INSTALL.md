@@ -21,11 +21,26 @@ Panduan langkah demi langkah untuk 4 platform AI utama:
 > [!TIP]
 > **Pengguna Gemini Web atau ChatGPT lewat browser?** Kamu **tidak perlu** buka terminal atau menjalankan `npx`. Langsung lompat ke bagian [Gemini Web](#3-gemini-web-geminigooglecom) atau [ChatGPT](#4-chatgpt-chatgptcom).
 
+### Pertanyaan Cepat Sebelum Pasang
+
+- **Apakah ini aman untuk laptop & project saya?** **100% aman.** Repositori ini isinya murni file teks aturan Markdown (`SKILL.md`), **bukan aplikasi atau script yang dieksekusi**, tidak membaca data pribadi, dan open-source (lisensi MIT) sehingga seluruh isinya bisa kamu baca langsung di GitHub.
+- **Harus pakai akun AI Pro atau akun Gratis juga bisa?** **100% bisa di akun GRATIS!** Pengguna ChatGPT Free & Gemini Free tinggal copy-paste isi `SKILL.md` di awal chat (atau via Gems), dan Antigravity / Claude Code juga bisa langsung memakainya.
+
 ---
 
 ## 1. Antigravity
 
 Antigravity membaca seluruh skill di folder `.agents/skills/` (per project) atau `~/.gemini/config/skills/` (global).
+
+### Cara 0: Paling Gampang — Suruh AI Pasangin (Tanpa Terminal!)
+
+Buka chat **Antigravity** di dalam folder project kamu, lalu cukup kirim pesan ini:
+
+> *"Tolong pasangkan skill `app-quality-standard` (dan/atau `game-quality-standard`) dari repo `https://github.com/hudagraph/app-quality` ke project ini."*
+
+Antigravity akan otomatis menyalin folder skill ke tempat yang benar.
+
+---
 
 ### Cara 1: Tercepat — 1 Perintah (Otomatis Deteksi Kedua Skill)
 
@@ -94,6 +109,14 @@ rm -rf _tmp-app-quality
 ## 2. Claude Code
 
 Claude Code membaca skill dari `~/.claude/skills/` (global) atau `.claude/skills/` (per-project).
+
+### Cara 0: Paling Gampang — Suruh AI Pasangin
+
+Buka sesi `claude` di folder project kamu, lalu kirim:
+
+> *"Tolong pasangkan skill `app-quality-standard` (dan/atau `game-quality-standard`) dari repo `https://github.com/hudagraph/app-quality` ke `.claude/skills/`."*
+
+---
 
 ### Cara 1: Tercepat — 1 Perintah
 

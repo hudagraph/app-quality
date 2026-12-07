@@ -421,4 +421,44 @@
       });
     }
   });
+
+  /* =========================
+   * STICKY NAV ACTIVE STATE
+   * ========================= */
+  function initStickyNavHighlight() {
+    const pills = Array.from(document.querySelectorAll(".nav-pill[href^='#']"));
+    const sections = pills
+      .map(function (p) { return document.getElementById(p.getAttribute("href").slice(1)); })
+      .filter(Boolean);
+
+    function setActive(id) {
+      pills.forEach(function (pill) {
+        const match = pill.getAttribute("href") === "#" + id;
+        pill.classList.toggle("is-active", match);
+        if (match && pill.scrollIntoView) {
+          pill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
+      });
+    }
+
+    pills.forEach(function (pill) {
+      pill.addEventListener("click", function () {
+        setActive(pill.getAttribute("href").slice(1));
+      });
+    });
+
+    if ("IntersectionObserver" in window && sections.length > 0) {
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id);
+          }
+        });
+      }, { rootMargin: "-25% 0px -60% 0px", threshold: 0.01 });
+
+      sections.forEach(function (sec) { observer.observe(sec); });
+    }
+  }
+
+  initStickyNavHighlight();
 })();

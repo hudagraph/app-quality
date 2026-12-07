@@ -68,41 +68,41 @@
     goodFinished: false
   };
 
-  const gd1BadCtx = setupCrispCanvas(gd1.badCanvas, 440, 110);
-  const gd1GoodCtx = setupCrispCanvas(gd1.goodCanvas, 440, 110);
+  const gd1BadCtx = setupCrispCanvas(gd1.badCanvas, 440, 76);
+  const gd1GoodCtx = setupCrispCanvas(gd1.goodCanvas, 440, 76);
 
   function drawRaceTrack(ctx, runnerX, isBad, overshot) {
-    ctx.clearRect(0, 0, 440, 110);
+    ctx.clearRect(0, 0, 440, 76);
     ctx.fillStyle = "#0f172a";
-    ctx.fillRect(0, 0, 440, 110);
+    ctx.fillRect(0, 0, 440, 76);
 
     ctx.strokeStyle = "#334155";
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(20, 76);
-    ctx.lineTo(420, 76);
+    ctx.moveTo(20, 56);
+    ctx.lineTo(420, 56);
     ctx.stroke();
 
     ctx.strokeStyle = "#facc15";
     ctx.setLineDash([5, 5]);
     ctx.beginPath();
-    ctx.moveTo(gd1.finishX, 18);
-    ctx.lineTo(gd1.finishX, 92);
+    ctx.moveTo(gd1.finishX, 12);
+    ctx.lineTo(gd1.finishX, 66);
     ctx.stroke();
     ctx.setLineDash([]);
 
     ctx.fillStyle = "#e2e8f0";
     ctx.font = "bold 11px sans-serif";
-    ctx.fillText("START", 18, 22);
+    ctx.fillText("START", 18, 16);
     ctx.fillStyle = "#facc15";
-    ctx.fillText("FINIS", gd1.finishX - 14, 22);
+    ctx.fillText("FINIS", gd1.finishX - 14, 16);
 
     ctx.fillStyle = overshot ? "#ef4444" : (isBad ? "#f97316" : "#22c55e");
-    ctx.fillRect(runnerX, 42, 28, 28);
+    ctx.fillRect(runnerX, 26, 24, 24);
 
     ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 12px sans-serif";
-    ctx.fillText(isBad ? "!" : "OK", runnerX + (isBad ? 12 : 5), 60);
+    ctx.font = "bold 11px sans-serif";
+    ctx.fillText(isBad ? "!" : "OK", runnerX + (isBad ? 10 : 4), 42);
   }
 
   function updateGd1Labels() {
@@ -138,9 +138,9 @@
     updateGd1Labels();
 
     gd1.badStatus.className = "alert-box alert-warn";
-    gd1.badStatus.textContent = "Klik Mulai Balapan untuk uji di " + gd1.hz + " Hz.";
+    gd1.badStatus.textContent = "Klik Mulai untuk uji di " + gd1.hz + " Hz.";
     gd1.goodStatus.className = "alert-box alert-good";
-    gd1.goodStatus.textContent = "Kecepatan selalu sama di 60 Hz dan 144 Hz.";
+    gd1.goodStatus.textContent = "Kecepatan sama di 60 Hz dan 144 Hz.";
 
     drawRaceTrack(gd1BadCtx, gd1.badX, true, false);
     drawRaceTrack(gd1GoodCtx, gd1.goodX, false, false);
@@ -222,9 +222,9 @@
     pauseOverlay: document.getElementById("gd2-pause-overlay"),
     dpadBtns: Array.from(document.querySelectorAll(".dpad-btn[data-dir]")),
     playerX: 50,
-    playerY: 76,
+    playerY: 38,
     coinX: 320,
-    coinY: 90,
+    coinY: 52,
     score: 0,
     paused: false,
     muted: false,
@@ -234,8 +234,8 @@
     lastTs: 0
   };
 
-  const gd2BadCtx = setupCrispCanvas(gd2.badCanvas, 440, 180);
-  const gd2GoodCtx = setupCrispCanvas(gd2.goodCanvas, 440, 180);
+  const gd2BadCtx = setupCrispCanvas(gd2.badCanvas, 440, 104);
+  const gd2GoodCtx = setupCrispCanvas(gd2.goodCanvas, 440, 104);
 
   function playPickupSound() {
     if (gd2.muted) return;
@@ -260,39 +260,39 @@
   }
 
   function drawGd2Bad() {
-    gd2BadCtx.clearRect(0, 0, 440, 180);
+    gd2BadCtx.clearRect(0, 0, 440, 104);
     gd2BadCtx.fillStyle = "#1e293b";
-    gd2BadCtx.fillRect(0, 0, 440, 180);
+    gd2BadCtx.fillRect(0, 0, 440, 104);
     gd2BadCtx.fillStyle = "#94a3b8";
-    gd2BadCtx.fillRect(42, 74, 28, 28);
+    gd2BadCtx.fillRect(42, 38, 26, 26);
     gd2BadCtx.fillStyle = "#cbd5e1";
     gd2BadCtx.font = "13px sans-serif";
-    gd2BadCtx.fillText("Cuma Panah keyboard (buntu di HP)", 84, 92);
+    gd2BadCtx.fillText("Cuma Panah keyboard (buntu di HP)", 82, 56);
   }
 
   function drawGd2Good() {
-    gd2GoodCtx.clearRect(0, 0, 440, 180);
+    gd2GoodCtx.clearRect(0, 0, 440, 104);
     gd2GoodCtx.fillStyle = "#0f172a";
-    gd2GoodCtx.fillRect(0, 0, 440, 180);
+    gd2GoodCtx.fillRect(0, 0, 440, 104);
 
     gd2GoodCtx.fillStyle = "#facc15";
     gd2GoodCtx.beginPath();
-    gd2GoodCtx.arc(gd2.coinX, gd2.coinY, 11, 0, Math.PI * 2);
+    gd2GoodCtx.arc(gd2.coinX, gd2.coinY, 10, 0, Math.PI * 2);
     gd2GoodCtx.fill();
     gd2GoodCtx.fillStyle = "#0f172a";
     gd2GoodCtx.font = "bold 11px sans-serif";
     gd2GoodCtx.fillText("$", gd2.coinX - 3, gd2.coinY + 4);
 
     gd2GoodCtx.fillStyle = "#38bdf8";
-    gd2GoodCtx.fillRect(gd2.playerX, gd2.playerY, 28, 28);
+    gd2GoodCtx.fillRect(gd2.playerX, gd2.playerY, 26, 26);
     gd2GoodCtx.strokeStyle = "#ffffff";
     gd2GoodCtx.lineWidth = 2;
-    gd2GoodCtx.strokeRect(gd2.playerX, gd2.playerY, 28, 28);
+    gd2GoodCtx.strokeRect(gd2.playerX, gd2.playerY, 26, 26);
   }
 
   function respawnCoin() {
     gd2.coinX = 60 + Math.floor(Math.random() * 320);
-    gd2.coinY = 30 + Math.floor(Math.random() * 120);
+    gd2.coinY = 20 + Math.floor(Math.random() * 64);
   }
 
   function stepGd2(ts) {
@@ -315,10 +315,10 @@
 
       const speed = 190;
       gd2.playerX = Math.max(8, Math.min(404, gd2.playerX + vx * speed * dt));
-      gd2.playerY = Math.max(8, Math.min(144, gd2.playerY + vy * speed * dt));
+      gd2.playerY = Math.max(8, Math.min(70, gd2.playerY + vy * speed * dt));
 
-      const dx = (gd2.playerX + 14) - gd2.coinX;
-      const dy = (gd2.playerY + 14) - gd2.coinY;
+      const dx = (gd2.playerX + 13) - gd2.coinX;
+      const dy = (gd2.playerY + 13) - gd2.coinY;
       if (Math.hypot(dx, dy) < 25) {
         gd2.score += 1;
         gd2.scoreChip.textContent = "Koin: " + gd2.score;
@@ -363,7 +363,7 @@
       const step = 22;
       if (!gd2.paused) {
         if (dir === "up") gd2.playerY = Math.max(8, gd2.playerY - step);
-        if (dir === "down") gd2.playerY = Math.min(144, gd2.playerY + step);
+        if (dir === "down") gd2.playerY = Math.min(70, gd2.playerY + step);
         if (dir === "left") gd2.playerX = Math.max(8, gd2.playerX - step);
         if (dir === "right") gd2.playerX = Math.min(404, gd2.playerX + step);
       }
@@ -405,14 +405,14 @@
     lastTs: 0
   };
 
-  const gd3BadCtx = setupCrispCanvas(gd3.badCanvas, 440, 150);
-  const gd3GoodCtx = setupCrispCanvas(gd3.goodCanvas, 440, 150);
+  const gd3BadCtx = setupCrispCanvas(gd3.badCanvas, 440, 96);
+  const gd3GoodCtx = setupCrispCanvas(gd3.goodCanvas, 440, 96);
 
   function spawnBurst() {
     for (let i = 0; i < 150; i += 1) {
       gd3.badBullets.push({
         x: 24,
-        y: 25 + (i % 10) * 10,
+        y: 12 + (i % 10) * 7,
         vx: 150 + (i % 5) * 35
       });
     }
@@ -422,7 +422,7 @@
       if (!gd3.goodPool[j].active) {
         gd3.goodPool[j].active = true;
         gd3.goodPool[j].x = 24 + (spawned % 4) * 18;
-        gd3.goodPool[j].y = 22 + (spawned % 6) * 18;
+        gd3.goodPool[j].y = 12 + (spawned % 6) * 12;
         gd3.goodPool[j].vx = 240;
         spawned += 1;
       }
@@ -460,9 +460,9 @@
     const isLagging = gd3.badBullets.length > 100;
     gd3.badRenderTick += 1;
     if (!isLagging || gd3.badRenderTick % 4 === 0) {
-      gd3BadCtx.clearRect(0, 0, 440, 150);
+      gd3BadCtx.clearRect(0, 0, 440, 96);
       gd3BadCtx.fillStyle = "#0f172a";
-      gd3BadCtx.fillRect(0, 0, 440, 150);
+      gd3BadCtx.fillRect(0, 0, 440, 96);
       gd3BadCtx.fillStyle = "#f97316";
       gd3.badBullets.forEach(function (b) {
         if (b.x <= 445) gd3BadCtx.fillRect(b.x, b.y, 10, 4);
@@ -473,9 +473,9 @@
     gd3.badFps.className = isLagging ? "hud-chip hud-chip-bad" : "hud-chip";
 
     let activePoolCount = 0;
-    gd3GoodCtx.clearRect(0, 0, 440, 150);
+    gd3GoodCtx.clearRect(0, 0, 440, 96);
     gd3GoodCtx.fillStyle = "#0f172a";
-    gd3GoodCtx.fillRect(0, 0, 440, 150);
+    gd3GoodCtx.fillRect(0, 0, 440, 96);
     gd3GoodCtx.fillStyle = "#4ade80";
     gd3.goodPool.forEach(function (b) {
       if (!b.active) return;
@@ -617,4 +617,41 @@
       });
     }
   });
+
+  function initStickyNavHighlight() {
+    const pills = Array.from(document.querySelectorAll(".nav-pill[href^='#']"));
+    const sections = pills
+      .map(function (p) { return document.getElementById(p.getAttribute("href").slice(1)); })
+      .filter(Boolean);
+
+    function setActive(id) {
+      pills.forEach(function (pill) {
+        const match = pill.getAttribute("href") === "#" + id;
+        pill.classList.toggle("is-active", match);
+        if (match && pill.scrollIntoView) {
+          pill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
+      });
+    }
+
+    pills.forEach(function (pill) {
+      pill.addEventListener("click", function () {
+        setActive(pill.getAttribute("href").slice(1));
+      });
+    });
+
+    if ("IntersectionObserver" in window && sections.length > 0) {
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id);
+          }
+        });
+      }, { rootMargin: "-25% 0px -60% 0px", threshold: 0.01 });
+
+      sections.forEach(function (sec) { observer.observe(sec); });
+    }
+  }
+
+  initStickyNavHighlight();
 })();

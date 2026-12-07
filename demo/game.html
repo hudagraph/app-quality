@@ -25,22 +25,14 @@
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand-group">
-        <h1 class="site-title">Game Vibe Coding Biasa vs Pakai Skill</h1>
-        <p class="site-subtitle">
-          Coba 4 demo di bawah. Lihat bedanya di HP dan laptop.
-        </p>
-        <div class="demo-switcher" role="navigation" aria-label="Pilih jenis demo">
-          <a href="./index.html" class="switch-tab">🌐 Web &amp; App</a>
-          <a href="./game.html" class="switch-tab is-active" aria-current="page">🎮 Game</a>
-        </div>
+        <h1 class="site-title">Before vs After: Game</h1>
+        <p class="site-subtitle">Coba 4 demo di HP dan laptop.</p>
       </div>
-      <div class="header-actions">
-        <a class="btn btn-secondary" href="https://github.com/hudagraph/app-quality/blob/main/docs/INSTALL.md" target="_blank" rel="noopener noreferrer">
-          Cara Install
-        </a>
-        <a class="btn btn-primary" href="https://github.com/hudagraph/app-quality" target="_blank" rel="noopener noreferrer">
-          GitHub
-        </a>
+      <div class="header-toolbar" role="navigation" aria-label="Menu utama">
+        <a href="./index.html" class="toolbar-btn">Web/App</a>
+        <a href="./game.html" class="toolbar-btn is-active" aria-current="page">Game</a>
+        <a href="https://github.com/hudagraph/app-quality/blob/main/docs/INSTALL.md" class="toolbar-btn" target="_blank" rel="noopener noreferrer">Install</a>
+        <a href="https://github.com/hudagraph/app-quality" class="toolbar-btn toolbar-btn-primary" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
   </header>
@@ -48,7 +40,7 @@
   <nav class="sticky-nav" aria-label="Lompat ke demo game">
     <div class="container sticky-nav-inner">
       <div class="nav-pills">
-        <a href="#gdemo-1" class="nav-pill">1. 60Hz vs 144Hz</a>
+        <a href="#gdemo-1" class="nav-pill is-active">1. 60Hz vs 144Hz</a>
         <a href="#gdemo-2" class="nav-pill">2. Kontrol HP &amp; PC</a>
         <a href="#gdemo-3" class="nav-pill">3. Lag &amp; Memori</a>
         <a href="#gdemo-4" class="nav-pill">4. Auto-Pause &amp; Save</a>
@@ -63,18 +55,16 @@
       <div class="demo-head">
         <div>
           <span class="demo-step">1 / 4</span>
-          <h2 id="gdemo1-title">Beda Kecepatan di HP vs Monitor Gaming</h2>
-          <p class="demo-lead">Pilih jenis layar, lalu mulai balapan.</p>
-        </div>
-        <div class="demo-actions">
-          <button type="button" id="btn-gd1-run" class="btn btn-primary">▶ Mulai Balapan</button>
-          <button type="button" id="btn-gd1-reset" class="btn btn-secondary">Reset</button>
+          <h2 id="gdemo1-title">Kecepatan 60Hz vs 144Hz</h2>
+          <p class="demo-lead">Pilih layar lalu mulai balapan.</p>
         </div>
       </div>
 
-      <div class="state-pills state-pills-2col" role="group" aria-label="Pilih refresh rate layar">
-        <button type="button" id="btn-hz-60" class="pill-btn" aria-pressed="false">HP 60 Hz</button>
-        <button type="button" id="btn-hz-144" class="pill-btn is-active" aria-pressed="true">Monitor 144 Hz</button>
+      <div class="control-row-4" role="group" aria-label="Kontrol balapan dan refresh rate">
+        <button type="button" id="btn-gd1-run" class="ctrl-btn ctrl-btn-primary">▶ Mulai</button>
+        <button type="button" id="btn-gd1-reset" class="ctrl-btn">Reset</button>
+        <button type="button" id="btn-hz-60" class="ctrl-btn" aria-pressed="false">60 Hz</button>
+        <button type="button" id="btn-hz-144" class="ctrl-btn is-active" aria-pressed="true">144 Hz</button>
       </div>
 
       <div class="compare-grid">
@@ -87,9 +77,9 @@
               <span id="gd1-bad-hz" class="hud-chip">144 Hz</span>
               <span id="gd1-bad-speed" class="hud-chip hud-chip-bad">2.4x Terlalu Cepat</span>
             </div>
-            <canvas id="gd1-bad-canvas" class="game-canvas" width="440" height="110" aria-label="Arena balapan tanpa deltaTime"></canvas>
+            <canvas id="gd1-bad-canvas" class="game-canvas" width="440" height="76" aria-label="Arena balapan tanpa deltaTime"></canvas>
             <div id="gd1-bad-status" class="alert-box alert-warn" aria-live="polite">
-              Klik Mulai Balapan untuk uji di 144 Hz.
+              Klik Mulai untuk uji di 144 Hz.
             </div>
           </div>
         </article>
@@ -103,9 +93,9 @@
               <span id="gd1-good-hz" class="hud-chip">144 Hz</span>
               <span id="gd1-good-speed" class="hud-chip hud-chip-good">1.0x Stabil</span>
             </div>
-            <canvas id="gd1-good-canvas" class="game-canvas" width="440" height="110" aria-label="Arena balapan dengan deltaTime"></canvas>
+            <canvas id="gd1-good-canvas" class="game-canvas" width="440" height="76" aria-label="Arena balapan dengan deltaTime"></canvas>
             <div id="gd1-good-status" class="alert-box alert-good" aria-live="polite">
-              Kecepatan selalu sama di 60 Hz dan 144 Hz.
+              Kecepatan sama di 60 Hz dan 144 Hz.
             </div>
           </div>
         </article>
@@ -118,7 +108,7 @@
         <div>
           <span class="demo-step">2 / 4</span>
           <h2 id="gdemo2-title">Kontrol HP vs Laptop</h2>
-          <p class="demo-lead">Gerakkan kotak kanan pakai tombol layar atau keyboard WASD / Panah.</p>
+          <p class="demo-lead">Gerakkan kotak kanan pakai tombol layar atau keyboard.</p>
         </div>
       </div>
 
@@ -132,7 +122,7 @@
               <span class="hud-chip">Panah saja</span>
               <span class="hud-chip hud-chip-bad">Tanpa Pause</span>
             </div>
-            <canvas id="gd2-bad-canvas" class="game-canvas" width="440" height="180" tabindex="0" aria-label="Arena kontrol tanpa dukungan mobile"></canvas>
+            <canvas id="gd2-bad-canvas" class="game-canvas" width="440" height="104" tabindex="0" aria-label="Arena kontrol tanpa dukungan mobile"></canvas>
             <div class="alert-box alert-bad">
               Tidak ada tombol sentuh untuk main di HP.
             </div>
@@ -152,7 +142,7 @@
               </div>
             </div>
             <div class="arena-wrap">
-              <canvas id="gd2-good-canvas" class="game-canvas" width="440" height="180" tabindex="0" aria-label="Arena interaktif dengan kontrol mobile dan desktop"></canvas>
+              <canvas id="gd2-good-canvas" class="game-canvas" width="440" height="104" tabindex="0" aria-label="Arena interaktif dengan kontrol mobile dan desktop"></canvas>
               <div id="gd2-pause-overlay" class="game-overlay" hidden>
                 <strong>Game Dijeda</strong>
                 <button type="button" id="btn-gd2-resume" class="btn btn-primary">Lanjutkan</button>
@@ -167,9 +157,7 @@
                 <button type="button" class="dpad-btn" data-dir="down" aria-label="Gerak Bawah">▼</button>
                 <button type="button" class="dpad-btn" data-dir="right" aria-label="Gerak Kanan">►</button>
               </div>
-              <p class="dpad-hint">
-                Tombol sentuh 48px anti-scroll. Di laptop bisa pakai WASD / Panah.
-              </p>
+              <p class="dpad-hint">Sentuh 48px · Keyboard WASD / Panah</p>
             </div>
           </div>
         </article>
@@ -182,12 +170,13 @@
         <div>
           <span class="demo-step">3 / 4</span>
           <h2 id="gdemo3-title">Game Makin Lama Makin Lag</h2>
-          <p class="demo-lead">Tembak peluru dan bandingkan jumlah objek serta FPS.</p>
+          <p class="demo-lead">Tembak peluru lalu cek jumlah objek dan FPS.</p>
         </div>
-        <div class="demo-actions">
-          <button type="button" id="btn-gd3-fire" class="btn btn-primary">▶ Tembak 150 Peluru</button>
-          <button type="button" id="btn-gd3-reset" class="btn btn-secondary">Reset</button>
-        </div>
+      </div>
+
+      <div class="control-row-2" role="group" aria-label="Kontrol tembak peluru">
+        <button type="button" id="btn-gd3-fire" class="ctrl-btn ctrl-btn-primary">▶ Tembak 150 Peluru</button>
+        <button type="button" id="btn-gd3-reset" class="ctrl-btn">Reset</button>
       </div>
 
       <div class="compare-grid">
@@ -200,7 +189,7 @@
               <span id="gd3-bad-count" class="hud-chip hud-chip-bad">Objek Aktif: 0</span>
               <span id="gd3-bad-fps" class="hud-chip hud-chip-bad">FPS: 60</span>
             </div>
-            <canvas id="gd3-bad-canvas" class="game-canvas" width="440" height="150" aria-label="Simulasi memory leak"></canvas>
+            <canvas id="gd3-bad-canvas" class="game-canvas" width="440" height="96" aria-label="Simulasi memory leak"></canvas>
             <div id="gd3-bad-status" class="alert-box alert-warn" aria-live="polite">
               Klik Tembak 150 Peluru untuk lihat memori menumpuk.
             </div>
@@ -216,7 +205,7 @@
               <span id="gd3-good-count" class="hud-chip hud-chip-good">Pool: 0 / 24</span>
               <span id="gd3-good-fps" class="hud-chip hud-chip-good">FPS: 60</span>
             </div>
-            <canvas id="gd3-good-canvas" class="game-canvas" width="440" height="150" aria-label="Simulasi object pooling stabil"></canvas>
+            <canvas id="gd3-good-canvas" class="game-canvas" width="440" height="96" aria-label="Simulasi object pooling stabil"></canvas>
             <div id="gd3-good-status" class="alert-box alert-good" aria-live="polite">
               Peluru keluar layar langsung didaur ulang.
             </div>
@@ -233,11 +222,12 @@
           <h2 id="gdemo4-title">Pindah Tab &amp; Data Save Rusak</h2>
           <p class="demo-lead">Coba tinggal game sebentar atau rusak data save.</p>
         </div>
-        <div class="demo-actions">
-          <button type="button" id="btn-gd4-tab" class="btn btn-primary">▶ Pindah Tab</button>
-          <button type="button" id="btn-gd4-save" class="btn btn-secondary">▶ Rusak Save</button>
-          <button type="button" id="btn-gd4-reset" class="btn btn-secondary">Reset</button>
-        </div>
+      </div>
+
+      <div class="control-row-3" role="group" aria-label="Simulasi pindah tab dan save rusak">
+        <button type="button" id="btn-gd4-tab" class="ctrl-btn ctrl-btn-primary">▶ Pindah Tab</button>
+        <button type="button" id="btn-gd4-save" class="ctrl-btn">▶ Rusak Save</button>
+        <button type="button" id="btn-gd4-reset" class="ctrl-btn">Reset</button>
       </div>
 
       <div class="compare-grid">

@@ -25,22 +25,14 @@
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand-group">
-        <h1 class="site-title">Vibe Coding Biasa vs Pakai Skill</h1>
-        <p class="site-subtitle">
-          Klik tombol di tiap kotak. Lihat bedanya di kiri dan kanan.
-        </p>
-        <div class="demo-switcher" role="navigation" aria-label="Pilih jenis demo">
-          <a href="./index.html" class="switch-tab is-active" aria-current="page">🌐 Web &amp; App</a>
-          <a href="./game.html" class="switch-tab">🎮 Game</a>
-        </div>
+        <h1 class="site-title">Before vs After: Web &amp; App</h1>
+        <p class="site-subtitle">Klik tombolnya, lihat kiri vs kanan.</p>
       </div>
-      <div class="header-actions">
-        <a class="btn btn-secondary" href="https://github.com/hudagraph/app-quality/blob/main/docs/INSTALL.md" target="_blank" rel="noopener noreferrer">
-          Cara Install
-        </a>
-        <a class="btn btn-primary" href="https://github.com/hudagraph/app-quality" target="_blank" rel="noopener noreferrer">
-          GitHub
-        </a>
+      <div class="header-toolbar" role="navigation" aria-label="Menu utama">
+        <a href="./index.html" class="toolbar-btn is-active" aria-current="page">Web/App</a>
+        <a href="./game.html" class="toolbar-btn">Game</a>
+        <a href="https://github.com/hudagraph/app-quality/blob/main/docs/INSTALL.md" class="toolbar-btn" target="_blank" rel="noopener noreferrer">Install</a>
+        <a href="https://github.com/hudagraph/app-quality" class="toolbar-btn toolbar-btn-primary" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
   </header>
@@ -48,7 +40,7 @@
   <nav class="sticky-nav" aria-label="Lompat ke demo">
     <div class="container sticky-nav-inner">
       <div class="nav-pills">
-        <a href="#demo-1" class="nav-pill">1. Double Order</a>
+        <a href="#demo-1" class="nav-pill is-active">1. Double Order</a>
         <a href="#demo-2" class="nav-pill">2. 4 Status</a>
         <a href="#demo-3" class="nav-pill">3. Layar HP</a>
         <a href="#demo-4" class="nav-pill">4. Offline</a>
@@ -131,7 +123,7 @@
         <button type="button" class="pill-btn" data-d2-state="loading">Loading</button>
         <button type="button" class="pill-btn" data-d2-state="success">Sukses</button>
         <button type="button" class="pill-btn" data-d2-state="error">Error</button>
-        <button type="button" class="pill-btn is-active" data-d2-state="empty">Data Kosong</button>
+        <button type="button" class="pill-btn is-active" data-d2-state="empty">Kosong</button>
       </div>
 
       <div class="compare-grid">
@@ -155,17 +147,14 @@
 
     <!-- DEMO 3: TAMPILAN DI LAYAR HP -->
     <section id="demo-3" class="demo-card" aria-labelledby="demo3-title">
-      <div class="demo-head">
+      <div class="demo-head demo-head-inline">
         <div>
           <span class="demo-step">3 / 5</span>
           <h2 id="demo3-title">Tampilan di Layar HP</h2>
-          <p class="demo-lead">Bandingkan tampilan saat dibuka dari HP.</p>
         </div>
-        <div class="demo-actions">
-          <button type="button" id="btn-demo3-highlight" class="btn btn-primary" aria-pressed="true">
-            Sembunyikan Catatan
-          </button>
-        </div>
+        <button type="button" id="btn-demo3-highlight" class="ctrl-btn ctrl-btn-primary" aria-pressed="true">
+          Sembunyikan Catatan
+        </button>
       </div>
 
       <div class="compare-grid">

@@ -113,6 +113,17 @@ body {
   background: var(--surface-subtle);
 }
 
+.btn-star {
+  background: #facc15;
+  color: #0f172a;
+  border-color: #eab308;
+}
+
+.btn-star:hover {
+  background: #fde047;
+  border-color: #facc15;
+}
+
 /* Header */
 .site-header {
   background: var(--surface);
@@ -1168,6 +1179,38 @@ body {
   color: #93c5fd;
   flex: 1;
   word-break: break-all;
+}
+
+.cta-star-note {
+  margin: 0 0 18px 0;
+  font-size: 14px;
+  color: #e2e8f0;
+  max-width: 60ch;
+}
+
+.cta-star-note strong {
+  color: #fde047;
+}
+
+.copy-nudge {
+  margin: -4px 0 16px 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(250, 204, 21, 0.12);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  color: #fef9c3;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.copy-nudge[hidden] {
+  display: none;
+}
+
+.copy-nudge a {
+  color: #fde047;
+  font-weight: 700;
+  text-decoration: underline;
 }
 
 .cta-links {

@@ -2,6 +2,8 @@
 
 # App Quality Standard Skill
 
+🇮🇩 **Bahasa Indonesia** · [🇬🇧 **English Version**](./README.en.md)
+
 **Biar aplikasi hasil AI Coding nggak cuma jalan di `localhost`, tapi benar-benar siap produksi.**
 
 [![MIT License](https://img.shields.io/badge/License-MIT-22c55e.svg?style=flat-square)](./LICENSE)
@@ -190,7 +192,7 @@ Aturan teknis di dalam skill ini disusun dengan mengacu pada standar global teru
 
 Kalau skill ini membantu project kamu jadi lebih rapi, aman, dan siap rilis:
 
-1. **Kasih ⭐ Star** di repositori ini supaya makin banyak builder Indonesia yang terbantu (dan gampang kamu cari lagi saat butuh).
+1. **Kasih ⭐ Star** di repositori ini supaya gampang kamu cari lagi saat mau deploy — sekaligus bantu tembus target **100 Star** untuk rilis **v1.3 Security Deep Audit (Supabase & Firebase)**.
 2. **Bagikan** ke teman tim atau komunitas *vibe coding* kamu.
 3. **Kontribusi** ide standar baru lewat [Issues](https://github.com/hudagraph/app-quality/issues) atau Pull Request.
 

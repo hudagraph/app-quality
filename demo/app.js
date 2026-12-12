@@ -409,48 +409,6 @@
     checklistBody.appendChild(tr);
   });
 
-  const copyBtn = document.getElementById("btn-copy-cmd");
-  const installCmd = document.getElementById("install-cmd");
-  const copyNudge = document.getElementById("copy-star-nudge");
-
-  function onCopied() {
-    copyBtn.textContent = "Tersalin!";
-    if (copyNudge) {
-      copyNudge.hidden = false;
-    }
-    setTimeout(function () {
-      copyBtn.textContent = "Salin";
-    }, 2000);
-  }
-
-  function fallbackCopy(text) {
-    const textarea = document.createElement("textarea");
-    textarea.value = text;
-    textarea.setAttribute("readonly", "");
-    textarea.style.position = "fixed";
-    textarea.style.left = "-9999px";
-    document.body.appendChild(textarea);
-    textarea.select();
-    try {
-      if (document.execCommand("copy")) {
-        onCopied();
-      }
-    } finally {
-      document.body.removeChild(textarea);
-    }
-  }
-
-  copyBtn.addEventListener("click", function () {
-    const text = installCmd.textContent;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(onCopied).catch(function () {
-        fallbackCopy(text);
-      });
-    } else {
-      fallbackCopy(text);
-    }
-  });
-
   /* =========================
    * STICKY NAV ACTIVE STATE
    * ========================= */

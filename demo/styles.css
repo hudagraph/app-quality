@@ -246,14 +246,50 @@ body {
 .sticky-nav-inner {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
+}
+
+.nav-pills-scroll {
+  flex: 1 1 auto;
+  min-width: 0;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 }
 
-.sticky-nav-inner::-webkit-scrollbar {
+.nav-pills-scroll::-webkit-scrollbar {
   display: none;
+}
+
+.sticky-star-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #facc15;
+  border: 1px solid #eab308;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sticky-star-pill:hover {
+  background: #fde047;
+}
+
+.sticky-star-extra {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .sticky-star-extra {
+    display: inline;
+  }
 }
 
 .nav-hint {
@@ -1217,6 +1253,146 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+/* Star Goal Progress & 2-Mode Install Switcher */
+.star-goal-box {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+
+.star-goal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 10px;
+}
+
+.star-goal-fraction {
+  color: #fde047;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.star-goal-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.star-goal-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #facc15 0%, #fde047 100%);
+  transition: width 0.35s ease;
+}
+
+.star-goal-meta {
+  margin: 0 !important;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.star-goal-meta a {
+  color: #93c5fd;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.install-mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+@media (min-width: 640px) {
+  .install-mode-tabs {
+    display: inline-grid;
+    grid-template-columns: auto auto;
+  }
+}
+
+.install-mode-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid #475569;
+  background: #1e293b;
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.install-mode-tab:hover {
+  background: #334155;
+}
+
+.install-mode-tab.is-active {
+  background: #f8fafc;
+  border-color: #f8fafc;
+  color: #0f172a;
+}
+
+.install-panel[hidden] {
+  display: none;
+}
+
+.install-panel-hint {
+  margin: 0 0 12px 0 !important;
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+.web-copy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.web-copy-actions .btn-primary:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+.web-copy-error {
+  margin: 0 0 16px 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(248, 113, 113, 0.55);
+  color: #fecaca;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.web-copy-error[hidden] {
+  display: none;
+}
+
+.web-copy-error a {
+  color: #fde047;
+  font-weight: 700;
+  text-decoration: underline;
 }
 
 .site-footer {

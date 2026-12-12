@@ -32,20 +32,31 @@
         <a href="./index.html" class="toolbar-btn is-active" aria-current="page">Web/App</a>
         <a href="./game.html" class="toolbar-btn">Game</a>
         <a href="https://github.com/hudagraph/app-quality/blob/main/docs/INSTALL.md" class="toolbar-btn" target="_blank" rel="noopener noreferrer">Install</a>
-        <a href="https://github.com/hudagraph/app-quality" class="toolbar-btn toolbar-btn-primary" target="_blank" rel="noopener noreferrer" aria-label="Kasih Star repo app-quality di GitHub">★ Star</a>
+        <a href="https://github.com/hudagraph/app-quality" class="toolbar-btn toolbar-btn-primary" target="_blank" rel="noopener noreferrer" aria-label="Kasih Star repo app-quality di GitHub">★ <span data-star-count>44</span></a>
       </div>
     </div>
   </header>
 
   <nav class="sticky-nav" aria-label="Lompat ke demo">
     <div class="container sticky-nav-inner">
-      <div class="nav-pills">
-        <a href="#demo-1" class="nav-pill is-active">1. Double Order</a>
-        <a href="#demo-2" class="nav-pill">2. 4 Status</a>
-        <a href="#demo-3" class="nav-pill">3. Layar HP</a>
-        <a href="#demo-4" class="nav-pill">4. Offline</a>
-        <a href="#demo-5" class="nav-pill">5. Input Ngawur</a>
+      <div class="nav-pills-scroll">
+        <div class="nav-pills">
+          <a href="#demo-1" class="nav-pill is-active">1. Double Order</a>
+          <a href="#demo-2" class="nav-pill">2. 4 Status</a>
+          <a href="#demo-3" class="nav-pill">3. Layar HP</a>
+          <a href="#demo-4" class="nav-pill">4. Offline</a>
+          <a href="#demo-5" class="nav-pill">5. Input Ngawur</a>
+        </div>
       </div>
+      <a
+        href="https://github.com/hudagraph/app-quality"
+        class="sticky-star-pill"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Star repo app-quality di GitHub untuk membuka rilis v1.3"
+      >
+        ★ <span data-star-count>44</span>/100<span class="sticky-star-extra"> · v1.3</span>
+      </a>
     </div>
   </nav>
 
@@ -398,24 +409,82 @@
     </details>
 
     <!-- CTA INSTALL -->
-    <section class="cta-card" aria-labelledby="cta-title">
+    <section class="cta-card" data-skill="app-quality-standard" aria-labelledby="cta-title">
+      <div class="star-goal-box">
+        <div class="star-goal-head">
+          <span>🎯 Target v1.3 Security Audit (Supabase &amp; Firebase)</span>
+          <strong class="star-goal-fraction"><span data-star-count>44</span> / 100 ⭐</strong>
+        </div>
+        <div
+          class="star-goal-track"
+          role="progressbar"
+          aria-label="Progress Star GitHub menuju rilis v1.3"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="44"
+          data-star-progressbar
+        >
+          <div class="star-goal-fill" data-star-bar style="width: 44%"></div>
+        </div>
+        <p class="star-goal-meta">
+          <span data-star-remaining>Kurang 56 ⭐ lagi untuk unlock v1.3</span>
+          ·
+          <a href="https://github.com/hudagraph/app-quality/issues/1" target="_blank" rel="noopener noreferrer">Lihat Roadmap v1.3 →</a>
+        </p>
+      </div>
+
       <h2 id="cta-title">Pasang di AI Kamu Sekarang</h2>
       <p>
-        Jalan di Antigravity, Claude Code, Gemini Web, dan ChatGPT.
+        Jalan di Gemini Web, ChatGPT, Claude Web (HP/Browser tanpa terminal), Antigravity, dan Claude Code.
       </p>
-      <div class="copy-box">
-        <code id="install-cmd">npx skills add hudagraph/app-quality</code>
-        <button type="button" id="btn-copy-cmd" class="btn btn-primary">Salin</button>
+
+      <div class="install-mode-tabs" role="tablist" aria-label="Pilih cara pakai">
+        <button type="button" class="install-mode-tab" role="tab" aria-selected="false" data-install-tab="web">
+          HP / Browser AI (Tanpa Terminal)
+        </button>
+        <button type="button" class="install-mode-tab is-active" role="tab" aria-selected="true" data-install-tab="cli">
+          Terminal / AI IDE
+        </button>
       </div>
+
+      <div id="panel-install-web" class="install-panel" role="tabpanel" hidden>
+        <p class="install-panel-hint">
+          Pakai <strong>Gemini Web</strong>, <strong>ChatGPT</strong>, atau <strong>Claude Web</strong> (gratis)? Klik tombol di bawah lalu paste di awal chat baru:
+        </p>
+        <div class="web-copy-actions">
+          <button type="button" id="btn-copy-web-skill" class="btn btn-primary">
+            📋 Salin Prompt + SKILL.md (Siap Paste)
+          </button>
+          <a
+            class="btn btn-secondary"
+            href="https://raw.githubusercontent.com/hudagraph/app-quality/main/skills/app-quality-standard/SKILL.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Buka Raw
+          </a>
+        </div>
+        <div id="web-copy-error" class="web-copy-error" role="alert" hidden>
+          Gagal menyalin otomatis. Buka <a href="https://raw.githubusercontent.com/hudagraph/app-quality/main/skills/app-quality-standard/SKILL.md" target="_blank" rel="noopener noreferrer">Raw SKILL.md</a> lalu tekan Select All &amp; Copy.
+        </div>
+      </div>
+
+      <div id="panel-install-cli" class="install-panel" role="tabpanel">
+        <div class="copy-box">
+          <code id="install-cmd">npx skills add hudagraph/app-quality</code>
+          <button type="button" id="btn-copy-cmd" class="btn btn-primary">Salin</button>
+        </div>
+      </div>
+
       <div id="copy-star-nudge" class="copy-nudge" role="status" aria-live="polite" hidden>
-        Perintah tersalin! Kalau skill ini kepakai, bantu
+        <span id="copy-nudge-text">Perintah tersalin!</span> Kalau skill ini kepakai, bantu
         <a href="https://github.com/hudagraph/app-quality" target="_blank" rel="noopener noreferrer">⭐ Star di GitHub</a>
         biar gampang dicari lagi saat deploy &amp; bantu tembus 100 Star untuk rilis v1.3.
       </div>
       <p class="cta-star-note">Gratis &amp; open-source (MIT). Bantu <strong>⭐ Star di GitHub</strong> untuk bookmark gratis dan ikut buka target <strong>100 Star → rilis v1.3 Security Deep Audit (Supabase &amp; Firebase)</strong>.</p>
       <div class="cta-links">
         <a class="btn btn-star" href="https://github.com/hudagraph/app-quality" target="_blank" rel="noopener noreferrer">
-          ⭐ Star di GitHub
+          ⭐ Star di GitHub (<span data-star-count>44</span>)
         </a>
         <a class="btn btn-secondary" href="https://github.com/hudagraph/app-quality/blob/main/docs/INSTALL.md" target="_blank" rel="noopener noreferrer">
           Panduan Install
@@ -434,5 +503,6 @@
   </footer>
 
   <script src="./app.js"></script>
+  <script src="./funnel.js"></script>
 </body>
 </html>

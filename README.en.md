@@ -7,13 +7,13 @@
 **Stop shipping AI-coded apps that only work on `localhost`.**
 
 [![MIT License](https://img.shields.io/badge/License-MIT-22c55e.svg?style=flat-square)](./LICENSE)
-[![Agent Skills](https://img.shields.io/badge/Skills-Web%20%26%20Game-0ea5e9.svg?style=flat-square)](#-2-skills-included)
+[![Agent Skills](https://img.shields.io/badge/Skills-Web%20%26%20Game-0ea5e9.svg?style=flat-square)](#2-skills-included)
 [![GitHub Stars](https://img.shields.io/github/stars/hudagraph/app-quality?style=flat-square&color=eab308)](https://github.com/hudagraph/app-quality/stargazers)
-[![Compatible](https://img.shields.io/badge/Works%20With-Antigravity%20%7C%20Claude%20Code%20%7C%20Gemini%20Web%20%7C%20ChatGPT-6366f1.svg?style=flat-square)](./docs/INSTALL.md)
+[![Compatible](https://img.shields.io/badge/Works%20With-Antigravity%20%7C%20Claude%20Code%20%7C%20Gemini%20%7C%20ChatGPT%20%7C%20Claude%20Web-6366f1.svg?style=flat-square)](./docs/INSTALL.md)
 
 Production-grade **Agent Skills (`SKILL.md`)** for **vibe coders**, **indie hackers**, and **AI-assisted developers** — covering **Web & Mobile Apps** (`app-quality-standard`) and **Mobile & Desktop Games** (`game-quality-standard`).
 
-[**▶ Live Web/App Demo**](https://hudagraph.github.io/app-quality/demo/) · [**🎮 Live Game Demo**](https://hudagraph.github.io/app-quality/demo/game.html) · [Install Guide](./docs/INSTALL.md) · [Try in 30 Seconds](#-try-in-30-seconds)
+[**▶ Live Web/App Demo**](https://hudagraph.github.io/app-quality/demo/) · [**🎮 Live Game Demo**](https://hudagraph.github.io/app-quality/demo/game.html) · [Install Guide](./docs/INSTALL.md) · [Try in 30 Seconds](#try-in-30-seconds)
 
 </div>
 
@@ -40,7 +40,16 @@ With **`app-quality-standard`** and **`game-quality-standard`**, you install the
 
 ## Try in 30 Seconds
 
-### 1. Fastest Ways to Install
+### 1A. Browser / Mobile (No Terminal — Gemini Web, ChatGPT, Claude Web)
+
+No laptop or CLI needed—works on **free tiers** of Gemini Web, ChatGPT, and Claude Web:
+
+1. Open the raw [`app-quality-standard/SKILL.md`](https://raw.githubusercontent.com/hudagraph/app-quality/main/skills/app-quality-standard/SKILL.md) (or [`game-quality-standard/SKILL.md`](https://raw.githubusercontent.com/hudagraph/app-quality/main/skills/game-quality-standard/SKILL.md) for games) → **Select All & Copy** *(or use the 1-click copy button in the [Live Demo](https://hudagraph.github.io/app-quality/demo/#cta-title))*.
+2. Paste into a **Gemini Gem**, **ChatGPT Project**, **Claude Project**, or the first message of a new chat with:
+   > *"Before we start coding, treat the following rules as mandatory standards for this entire chat. Reply 'Ready' once understood, then wait for my prompt:"*
+3. Build or audit your app straight from your browser or phone!
+
+### 1B. AI IDE / Terminal (Antigravity, Claude Code, Cursor)
 
 - **Zero-CLI (Antigravity / Claude Code):** Paste this into your AI chat:
   > *"Install the skills from `https://github.com/hudagraph/app-quality` into this project."*
@@ -48,7 +57,7 @@ With **`app-quality-standard`** and **`game-quality-standard`**, you install the
   ```bash
   npx skills add hudagraph/app-quality
   ```
-- **Gemini Web (`gemini.google.com`) or ChatGPT (`chatgpt.com`):** Copy-paste the raw [`app-quality-standard/SKILL.md`](https://raw.githubusercontent.com/hudagraph/app-quality/main/skills/app-quality-standard/SKILL.md) into a **Gem**, **Project**, or **Custom GPT** (works on free tiers too). Full details in [docs/INSTALL.md](./docs/INSTALL.md).
+- Full step-by-step guide for all 5 platforms in [docs/INSTALL.md](./docs/INSTALL.md).
 
 <details>
 <summary><strong>Other IDEs (Cursor, Windsurf, GitHub Copilot)</strong></summary>
@@ -107,7 +116,7 @@ Once installed, run this prompt on an existing repo:
 - [x] **v1.0** — `app-quality-standard`: Core Web/App production rules + 15-point Go-Live Checklist.
 - [x] **v1.1** — Interactive Before vs After demos (`demo/`) & 4-platform install guide (`docs/INSTALL.md`).
 - [x] **v1.2** — `game-quality-standard`: Mobile & Desktop game rules + Live Canvas Demo (`demo/game.html`).
-- [ ] **v1.3** — **Security Deep Audit** skill (OWASP & RLS checklist for Supabase & Firebase).
+- [ ] **v1.3** — **Security Deep Audit** skill (OWASP & RLS checklist for Supabase & Firebase) → [**Roadmap & Vote on Issue #1**](https://github.com/hudagraph/app-quality/issues/1).
 
 ---
 
@@ -119,7 +128,7 @@ WCAG 2.1 AA · Nielsen Norman Group (10 Usability Heuristics) · OWASP Top 10 & 
 
 ## Support This Project
 
-Bookmark this repo with a **⭐ Star** for your next launch — hitting **100 Stars** unlocks **v1.3 Security Deep Audit (Supabase & Firebase)**!
+Bookmark this repo with a **⭐ Star** for your next launch — hitting **100 Stars** unlocks [**v1.3 Security Deep Audit (Supabase & Firebase)**](https://github.com/hudagraph/app-quality/issues/1)!
 
 Contributions and standard suggestions are welcome via [Issues](https://github.com/hudagraph/app-quality/issues) or [CONTRIBUTING.md](./CONTRIBUTING.md).
 

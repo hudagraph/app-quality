@@ -7,13 +7,13 @@
 **Biar aplikasi hasil AI Coding nggak cuma jalan di `localhost`, tapi benar-benar siap produksi.**
 
 [![MIT License](https://img.shields.io/badge/License-MIT-22c55e.svg?style=flat-square)](./LICENSE)
-[![Agent Skills](https://img.shields.io/badge/Skills-Web%20%26%20Game-0ea5e9.svg?style=flat-square)](#-2-skill-tersedia-di-repositori-ini)
+[![Agent Skills](https://img.shields.io/badge/Skills-Web%20%26%20Game-0ea5e9.svg?style=flat-square)](#2-skill-tersedia-di-repositori-ini)
 [![GitHub Stars](https://img.shields.io/github/stars/hudagraph/app-quality?style=flat-square&color=eab308)](https://github.com/hudagraph/app-quality/stargazers)
-[![Compatible](https://img.shields.io/badge/Works%20With-Antigravity%20%7C%20Claude%20Code%20%7C%20Gemini%20Web%20%7C%20ChatGPT-6366f1.svg?style=flat-square)](./docs/INSTALL.md)
+[![Compatible](https://img.shields.io/badge/Works%20With-Antigravity%20%7C%20Claude%20Code%20%7C%20Gemini%20%7C%20ChatGPT%20%7C%20Claude%20Web-6366f1.svg?style=flat-square)](./docs/INSTALL.md)
 
 Kumpulan standar & SOP pengembangan aplikasi dan game dalam format **Agent Skill (`SKILL.md`)** untuk **vibe coders**, **indie hackers**, dan **developer Indonesia** — mencakup **Web/App** (`app-quality-standard`) & **Game Mobile/Desktop** (`game-quality-standard`).
 
-[**▶ Live Demo Web/App**](https://hudagraph.github.io/app-quality/demo/) · [**🎮 Live Demo Game**](https://hudagraph.github.io/app-quality/demo/game.html) · [Panduan Install (4 AI)](./docs/INSTALL.md) · [Coba dalam 30 Detik](#-coba-dalam-30-detik)
+[**▶ Live Demo Web/App**](https://hudagraph.github.io/app-quality/demo/) · [**🎮 Live Demo Game**](https://hudagraph.github.io/app-quality/demo/game.html) · [Panduan Install (5 AI)](./docs/INSTALL.md) · [Coba dalam 30 Detik](#coba-dalam-30-detik)
 
 </div>
 
@@ -38,15 +38,23 @@ Dengan **`app-quality-standard`** dan **`game-quality-standard`**, kamu nggak pe
 
 ## Coba dalam 30 Detik
 
-### 1. Pilih Cara Pasang Termudah
+### 1A. Pakai Browser / HP (Tanpa Terminal — Gemini Web, ChatGPT, Claude Web)
 
-- **Cara Paling Gampang (Tanpa Ketik Perintah):** Buka **Antigravity** / **Claude Code**, lalu kirim pesan:
+Nggak perlu laptop atau terminal. Bisa dipakai gratis di **Gemini Web**, **ChatGPT**, atau **Claude Web**:
+
+1. Buka Raw [`app-quality-standard/SKILL.md`](https://raw.githubusercontent.com/hudagraph/app-quality/main/skills/app-quality-standard/SKILL.md) (atau [`game-quality-standard/SKILL.md`](https://raw.githubusercontent.com/hudagraph/app-quality/main/skills/game-quality-standard/SKILL.md) untuk game) → **Select All & Copy** *(atau klik tombol 1-klik salin di [Live Demo](https://hudagraph.github.io/app-quality/demo/#cta-title))*.
+2. Paste ke **Gemini Gems**, **ChatGPT Projects**, **Claude Projects**, atau langsung di pesan pertama chat baru dengan pembuka:
+   > *"Sebelum kita mulai ngoding, baca dan jadikan aturan berikut sebagai standar wajib untuk seluruh chat ini. Konfirmasi 'Siap' kalau sudah paham, lalu tunggu instruksi saya:"*
+3. Mulai minta AI bikin atau audit aplikasimu — beres, langsung dari HP atau browser!
+
+### 1B. Pakai AI IDE / Terminal (Antigravity, Claude Code, Cursor)
+
+- **Tanpa Ketik Perintah:** Buka **Antigravity** / **Claude Code** di folder project, lalu kirim pesan:
   > *"Tolong pasangkan skill dari `https://github.com/hudagraph/app-quality` ke project ini."*
 - **Atau via Terminal (1 Perintah):**
   ```bash
   npx skills add hudagraph/app-quality
   ```
-- **Pengguna Gemini Web / ChatGPT (Browser)?** Nggak perlu terminal, ikuti panduan copy-paste di [docs/INSTALL.md](./docs/INSTALL.md).
 
 ### 2. Langsung Uji di Project Kamu Sekarang
 
@@ -84,22 +92,23 @@ Lihat berapa banyak potensi bug produksi yang langsung tertangkap sebelum user k
 
 ---
 
-## Panduan Instalasi (4 Platform AI Utama)
+## Panduan Instalasi (5 Platform AI Utama)
 
-Pilih platform AI yang kamu pakai. Untuk panduan lengkap step-by-step (**Windows PowerShell**, **macOS/Linux**, **Download ZIP tanpa terminal**, dan **Tes Verifikasi 10 Detik**), buka **[docs/INSTALL.md](./docs/INSTALL.md)**.
+Pilih platform AI yang kamu pakai. Untuk panduan lengkap step-by-step (**Tanpa Terminal via HP/Browser**, **Windows PowerShell**, **macOS/Linux**, **Download ZIP**, dan **Tes Verifikasi 10 Detik**), buka **[docs/INSTALL.md](./docs/INSTALL.md)**.
 
 | Platform | Cara Tercepat Pasang | Panduan Lengkap |
 |---|---|---|
-| **1. Antigravity** | Jalankan `npx skills add hudagraph/app-quality` atau copy ke `.agents/skills/app-quality-standard/` | [Panduan Antigravity](./docs/INSTALL.md#1-antigravity) |
-| **2. Claude Code** | Jalankan `npx skills add hudagraph/app-quality` atau copy ke `~/.claude/skills/app-quality-standard/` | [Panduan Claude Code](./docs/INSTALL.md#2-claude-code) |
-| **3. Gemini Web** (`gemini.google.com`) | Tanpa terminal: buat **Gem** baru → copy-paste isi [Raw `SKILL.md`](https://raw.githubusercontent.com/hudagraph/app-quality/main/skills/app-quality-standard/SKILL.md) | [Panduan Gemini Web](./docs/INSTALL.md#3-gemini-web-geminigooglecom) |
-| **4. ChatGPT** (`chatgpt.com`) | Tanpa terminal: pakai **Projects** / **Custom GPT** atau paste [Raw `SKILL.md`](https://raw.githubusercontent.com/hudagraph/app-quality/main/skills/app-quality-standard/SKILL.md) di awal chat | [Panduan ChatGPT](./docs/INSTALL.md#4-chatgpt-chatgptcom) |
+| **1. Gemini Web** (`gemini.google.com`) | Tanpa terminal: buat **Gem** baru → copy-paste [Raw `SKILL.md`](https://raw.githubusercontent.com/hudagraph/app-quality/main/skills/app-quality-standard/SKILL.md) | [Panduan Gemini Web](./docs/INSTALL.md#1-gemini-web-geminigooglecom) |
+| **2. ChatGPT** (`chatgpt.com`) | Tanpa terminal: pakai **Projects** / **Custom GPT** atau paste [Raw `SKILL.md`](https://raw.githubusercontent.com/hudagraph/app-quality/main/skills/app-quality-standard/SKILL.md) di awal chat | [Panduan ChatGPT](./docs/INSTALL.md#2-chatgpt-chatgptcom) |
+| **3. Claude Web** (`claude.ai`) | Tanpa terminal: pakai **Claude Projects** atau paste [Raw `SKILL.md`](https://raw.githubusercontent.com/hudagraph/app-quality/main/skills/app-quality-standard/SKILL.md) di awal chat | [Panduan Claude Web](./docs/INSTALL.md#3-claude-web-claudeai) |
+| **4. Antigravity** | Jalankan `npx skills add hudagraph/app-quality` atau copy ke `.agents/skills/app-quality-standard/` | [Panduan Antigravity](./docs/INSTALL.md#4-antigravity) |
+| **5. Claude Code** | Jalankan `npx skills add hudagraph/app-quality` atau copy ke `~/.claude/skills/app-quality-standard/` | [Panduan Claude Code](./docs/INSTALL.md#5-claude-code) |
 
 ### FAQ Cepat
 
 - **Aman nggak?** **100% aman.** Isinya cuma file teks aturan Markdown (`SKILL.md`) buat dibaca AI, bukan aplikasi/virus, dan open-source (lisensi MIT) sehingga bisa dicek langsung di GitHub.
-- **Harus akun Pro atau Gratis juga bisa?** **Bisa di akun GRATIS** (ChatGPT Free, Gemini Free, maupun Antigravity).
-- **Ramah pemula?** Ya, tersedia [panduan step-by-step tanpa terminal](./docs/INSTALL.md) dan [Live Demo interaktif](https://hudagraph.github.io/app-quality/demo/).
+- **Harus akun Pro atau Gratis juga bisa?** **Bisa di akun GRATIS** (Gemini Free, ChatGPT Free, Claude Free, maupun Antigravity).
+- **Ramah pemula / pengguna HP?** Ya, tersedia [panduan step-by-step tanpa terminal](./docs/INSTALL.md) dan [Live Demo interaktif](https://hudagraph.github.io/app-quality/demo/).
 
 <details>
 <summary><strong>Platform IDE Lainnya (Cursor, Windsurf, GitHub Copilot)</strong></summary>
@@ -131,13 +140,14 @@ Setelah `git clone https://github.com/hudagraph/app-quality.git`:
 app-quality/
 ├── README.md                                          # Dokumentasi utama & ringkasan 2 skill
 ├── docs/
-│   └── INSTALL.md                                     # Panduan install detail: Antigravity, Claude Code, Gemini Web, ChatGPT
+│   └── INSTALL.md                                     # Panduan install detail: Gemini Web, ChatGPT, Claude Web, Antigravity, Claude Code
 ├── demo/                                              # Prototype interaktif Before vs After (GitHub Pages ready)
 │   ├── index.html                                     # Live Demo Web & App (5 simulasi 1-klik)
 │   ├── game.html                                      # Live Demo Game Mobile & Desktop (4 simulasi Canvas)
 │   ├── styles.css
 │   ├── app.js
 │   ├── game.js
+│   ├── funnel.js                                      # Live GitHub Star progress & tombol salin Web AI / CLI
 │   ├── og-web.png                                     # Thumbnail preview link Demo Web/App
 │   └── og-game.png                                    # Thumbnail preview link Demo Game
 ├── CONTRIBUTING.md                                    # Panduan kontribusi & request standar baru
@@ -167,7 +177,7 @@ Repositori ini dirancang modular supaya bisa terus berkembang mengikuti kebutuha
 - [x] **v1.0** — `app-quality-standard`: Standar inti web/app siap produksi + 15-poin Go-Live Checklist.
 - [x] **v1.1** — Prototype interaktif *Before vs After* (`demo/`) & panduan instalasi 4 platform AI (`docs/INSTALL.md`).
 - [x] **v1.2** — `game-quality-standard`: Standar kualitas Game Mobile & Desktop + Live Canvas Demo (`demo/game.html`).
-- [ ] **v1.3** — Skill tambahan khusus **Security Deep Audit** (OWASP & RLS checklist untuk Supabase/Firebase).
+- [ ] **v1.3** — Skill tambahan khusus **Security Deep Audit** (OWASP & RLS checklist untuk Supabase/Firebase) → [**Lihat Roadmap & Vote di Issue #1**](https://github.com/hudagraph/app-quality/issues/1).
 
 Punya ide skill atau standar tambahan? Buka [Issue](https://github.com/hudagraph/app-quality/issues) atau baca [CONTRIBUTING.md](./CONTRIBUTING.md).
 
@@ -192,7 +202,7 @@ Aturan teknis di dalam skill ini disusun dengan mengacu pada standar global teru
 
 Kalau skill ini membantu project kamu jadi lebih rapi, aman, dan siap rilis:
 
-1. **Kasih ⭐ Star** di repositori ini supaya gampang kamu cari lagi saat mau deploy — sekaligus bantu tembus target **100 Star** untuk rilis **v1.3 Security Deep Audit (Supabase & Firebase)**.
+1. **Kasih ⭐ Star** di repositori ini supaya gampang kamu cari lagi saat mau deploy — sekaligus bantu tembus target **100 Star** untuk rilis [**v1.3 Security Deep Audit (Supabase & Firebase)**](https://github.com/hudagraph/app-quality/issues/1).
 2. **Bagikan** ke teman tim atau komunitas *vibe coding* kamu.
 3. **Kontribusi** ide standar baru lewat [Issues](https://github.com/hudagraph/app-quality/issues) atau Pull Request.
 

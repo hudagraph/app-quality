@@ -331,12 +331,46 @@
     requestAnimationFrame(stepGd2);
   }
 
+  function clearInputGd2() {
+    gd2.keys = {};
+    gd2.activeDir.up = false;
+    gd2.activeDir.down = false;
+    gd2.activeDir.left = false;
+    gd2.activeDir.right = false;
+  }
+
   function setPausedGd2(nextPaused) {
     gd2.paused = nextPaused;
     gd2.pauseOverlay.hidden = !nextPaused;
     gd2.btnPause.setAttribute("aria-pressed", String(nextPaused));
     gd2.btnPause.textContent = nextPaused ? "▶ Lanjut" : "⏸ Pause";
+    if (nextPaused) {
+      clearInputGd2();
+      if (gd2.audioCtx && gd2.audioCtx.state === "running") {
+        gd2.audioCtx.suspend().catch(function () {});
+      }
+    } else if (gd2.audioCtx && gd2.audioCtx.state === "suspended" && !gd2.muted) {
+      gd2.audioCtx.resume().catch(function () {});
+    }
   }
+
+  function pauseOnInactive() {
+    clearInputGd2();
+    if (!gd2.paused) {
+      setPausedGd2(true);
+    }
+  }
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      pauseOnInactive();
+    } else {
+      gd1.lastTime = 0;
+      gd2.lastTs = 0;
+      gd3.lastTs = 0;
+    }
+  });
+  window.addEventListener("blur", pauseOnInactive);
 
   gd2.btnPause.addEventListener("click", function () { setPausedGd2(!gd2.paused); });
   gd2.btnResume.addEventListener("click", function () { setPausedGd2(false); });
@@ -372,8 +406,14 @@
 
   window.addEventListener("keydown", function (e) {
     const gameCodes = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "KeyW", "KeyA", "KeyS", "KeyD", "Space"];
-    if (document.activeElement === gd2.goodCanvas && gameCodes.indexOf(e.code) !== -1) {
-      e.preventDefault();
+    if (document.activeElement === gd2.goodCanvas) {
+      if (gameCodes.indexOf(e.code) !== -1) {
+        e.preventDefault();
+      }
+      if ((e.code === "Escape" || e.code === "KeyP") && !e.repeat) {
+        e.preventDefault();
+        setPausedGd2(!gd2.paused);
+      }
     }
     gd2.keys[e.code] = true;
   });

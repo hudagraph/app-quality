@@ -138,7 +138,7 @@ function manifestPaths() {
   for (const file of ['plugin.json', '.codex-plugin/plugin.json', '.cursor-plugin/plugin.json', '.claude-plugin/plugin.json']) {
     if (!exists(file)) continue
     const json = JSON.parse(read(file))
-    const paths = [json.skills, json.logo, json.interface?.logo, json.interface?.composerIcon].flat().filter(Boolean)
+    const paths = [json.skills, json.icon, json.logo, json.interface?.logo, json.interface?.composerIcon].flat().filter(Boolean)
     for (const p of paths) {
       if (typeof p === 'string' && !p.includes('${') && !exists(p)) errors.push(`${file}: path "${p}" tidak ada`)
     }

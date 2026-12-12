@@ -17,8 +17,8 @@
     "developerName": "hudagraph",
     "category": "Productivity",
     "brandColor": "#0EA5E9",
-    "composerIcon": "./demo/og-web.png",
-    "logo": "./demo/og-web.png",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png",
     "screenshots": ["./demo/og-web.png", "./demo/og-game.png"]
   }
 }

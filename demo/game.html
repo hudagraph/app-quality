@@ -6,6 +6,7 @@
   <title>Demo Game: Before vs After</title>
   <meta name="description" content="Coba 4 demo live canvas: Bug 60Hz vs 144Hz, Kontrol HP 48px + WASD, Lag vs Object Pooling, dan Auto-Pause + Save Rusak.">
   <link rel="canonical" href="https://hudagraph.github.io/app-quality/demo/game.html">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hudagraph.github.io/app-quality/demo/game.html">
   <meta property="og:title" content="Demo Game Mobile &amp; Desktop: Before vs After (game-quality-standard)">
@@ -28,12 +29,12 @@
         <h1 class="site-title">Before vs After: Game</h1>
         <p class="site-subtitle">Coba 4 demo di HP dan laptop.</p>
       </div>
-      <div class="header-toolbar" role="navigation" aria-label="Menu utama">
+      <nav class="header-toolbar" aria-label="Menu utama">
         <a href="./index.html" class="toolbar-btn">Web/App</a>
         <a href="./game.html" class="toolbar-btn is-active" aria-current="page">Game</a>
         <a href="https://github.com/hudagraph/app-quality/blob/main/docs/INSTALL.md" class="toolbar-btn" target="_blank" rel="noopener noreferrer">Install</a>
         <a href="https://github.com/hudagraph/app-quality" class="toolbar-btn toolbar-btn-primary" target="_blank" rel="noopener noreferrer" aria-label="Kasih Star repo app-quality di GitHub">★ <span data-star-count>44</span></a>
-      </div>
+      </nav>
     </div>
   </header>
 
@@ -314,6 +315,13 @@
             <tbody id="dev-game-checklist-tbody"></tbody>
           </table>
         </div>
+
+        <h3 class="dev-subhead">Delivery Gate Game (<code>PASS/FAIL</code>) &amp; Audit Otomatis</h3>
+        <p>
+          AI wajib menutup pekerjaan dengan laporan <strong>G1–G7</strong> berbukti:
+          <strong>G1</strong> <code>deltaTime</code> · <strong>G2</strong> Auto-Pause · <strong>G3</strong> Kontrol HP/PC · <strong>G4</strong> Pooling · <strong>G5</strong> Save aman · <strong>G6</strong> Server-authoritative · <strong>G7</strong> Terverifikasi.
+          Tersedia juga <code>scripts/audit.mjs --profile game</code> untuk cek <code>setInterval</code> loop, DPR tanpa batas, <code>touch-action: none</code>, dan secret.
+        </p>
       </div>
     </details>
 
@@ -344,7 +352,7 @@
 
       <h2 id="cta-title">Pasang Skill Web &amp; Game Sekaligus</h2>
       <p>
-        Jalan di Gemini Web, ChatGPT, Claude Web (HP/Browser tanpa terminal), Antigravity, dan Claude Code.
+        Jalan di Gemini Web, ChatGPT, Claude Web (tanpa terminal), serta plugin native untuk Antigravity, Claude Code, Codex, dan Cursor. Lengkap dengan Delivery Gate <code>PASS/FAIL</code> dan script <code>audit.mjs</code>.
       </p>
 
       <div class="install-mode-tabs" role="tablist" aria-label="Pilih cara pakai">
@@ -379,6 +387,12 @@
       </div>
 
       <div id="panel-install-cli" class="install-panel" role="tabpanel">
+        <div class="cmd-preset-row" role="group" aria-label="Pilih perintah CLI atau plugin">
+          <button type="button" class="cmd-preset-btn is-active" aria-pressed="true" data-cmd-preset="npx skills add hudagraph/app-quality">CLI (Semua Agent)</button>
+          <button type="button" class="cmd-preset-btn" aria-pressed="false" data-cmd-preset="agy plugin install https://github.com/hudagraph/app-quality">Antigravity Plugin</button>
+          <button type="button" class="cmd-preset-btn" aria-pressed="false" data-cmd-preset="/plugin marketplace add https://github.com/hudagraph/app-quality&#10;/plugin install app-quality@app-quality">Claude Code Plugin</button>
+          <button type="button" class="cmd-preset-btn" aria-pressed="false" data-cmd-preset="node .agents/skills/game-quality-standard/scripts/audit.mjs . --profile game">Audit Game</button>
+        </div>
         <div class="copy-box">
           <code id="install-cmd">npx skills add hudagraph/app-quality</code>
           <button type="button" id="btn-copy-cmd" class="btn btn-primary">Salin</button>

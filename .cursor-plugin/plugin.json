@@ -9,7 +9,7 @@
   "homepage": "https://hudagraph.github.io/app-quality/demo/",
   "repository": "https://github.com/hudagraph/app-quality",
   "license": "MIT",
-  "logo": "./demo/og-web.png",
+  "logo": "./assets/icon.png",
   "keywords": ["agent-skills", "production-ready", "security", "web-app", "game-dev", "indonesia"],
   "category": "productivity",
   "skills": "./skills/"

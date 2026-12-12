@@ -1211,10 +1211,42 @@ body {
 
 .copy-box code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 15px;
+  font-size: 14px;
+  line-height: 1.5;
   color: #93c5fd;
-  flex: 1;
-  word-break: break-all;
+  flex: 1 1 240px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.cmd-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.cmd-preset-btn {
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #475569;
+  background: #1e293b;
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.cmd-preset-btn:hover {
+  background: #334155;
+}
+
+.cmd-preset-btn.is-active {
+  background: #dbeafe;
+  border-color: #93c5fd;
+  color: #0f172a;
 }
 
 .cta-star-note {
@@ -1502,8 +1534,8 @@ body {
 }
 
 .hud-mini-btn {
-  min-height: 36px;
-  padding: 4px 10px;
+  min-height: 44px;
+  padding: 6px 12px;
   border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--surface);

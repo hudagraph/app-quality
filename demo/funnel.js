@@ -210,7 +210,23 @@
 
     const cliCopyBtn = document.getElementById("btn-copy-cmd");
     const installCmd = document.getElementById("install-cmd");
+    const cmdPresets = Array.from(ctaCard.querySelectorAll("[data-cmd-preset]"));
     let cliResetTimer = null;
+
+    if (installCmd && cmdPresets.length > 0) {
+      cmdPresets.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const nextCmd = btn.dataset.cmdPreset || "";
+          if (!nextCmd) return;
+          installCmd.textContent = nextCmd;
+          cmdPresets.forEach(function (other) {
+            const active = other === btn;
+            other.classList.toggle("is-active", active);
+            other.setAttribute("aria-pressed", String(active));
+          });
+        });
+      });
+    }
 
     if (cliCopyBtn && installCmd) {
       cliCopyBtn.addEventListener("click", function () {

@@ -6,6 +6,7 @@
   <title>Demo Web &amp; App: Before vs After</title>
   <meta name="description" content="Coba 5 simulasi 1-klik: Double Order, 4 Status UI, Layar HP, Offline, dan Input Ngawur. Lihat langsung bedanya vibe coding biasa vs pakai skill.">
   <link rel="canonical" href="https://hudagraph.github.io/app-quality/demo/">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hudagraph.github.io/app-quality/demo/">
   <meta property="og:title" content="Demo Web &amp; App: Before vs After (app-quality-standard)">
@@ -28,12 +29,12 @@
         <h1 class="site-title">Before vs After: Web &amp; App</h1>
         <p class="site-subtitle">Klik tombolnya, lihat kiri vs kanan.</p>
       </div>
-      <div class="header-toolbar" role="navigation" aria-label="Menu utama">
+      <nav class="header-toolbar" aria-label="Menu utama">
         <a href="./index.html" class="toolbar-btn is-active" aria-current="page">Web/App</a>
         <a href="./game.html" class="toolbar-btn">Game</a>
         <a href="https://github.com/hudagraph/app-quality/blob/main/docs/INSTALL.md" class="toolbar-btn" target="_blank" rel="noopener noreferrer">Install</a>
         <a href="https://github.com/hudagraph/app-quality" class="toolbar-btn toolbar-btn-primary" target="_blank" rel="noopener noreferrer" aria-label="Kasih Star repo app-quality di GitHub">★ <span data-star-count>44</span></a>
-      </div>
+      </nav>
     </div>
   </header>
 
@@ -405,6 +406,13 @@
             <tbody id="dev-checklist-tbody"></tbody>
           </table>
         </div>
+
+        <h3 class="dev-subhead">Delivery Gate (<code>PASS/FAIL</code>) &amp; Audit Otomatis</h3>
+        <p>
+          AI wajib menutup pekerjaan dengan laporan <strong>H1–H7</strong> berbukti (file + baris atau perintah yang benar-benar dijalankan):
+          <strong>H1</strong> Secret · <strong>H2</strong> Injeksi · <strong>H3</strong> Sesi/token · <strong>H4</strong> Otorisasi backend · <strong>H5</strong> Loading/Error + anti double-submit · <strong>H6</strong> Paginasi · <strong>H7</strong> Terverifikasi.
+          Tersedia juga <code>scripts/audit.mjs</code> (read-only, tanpa dependency) untuk memindai secret, token di <code>localStorage</code>, SQL concat, dan <code>console.log</code>.
+        </p>
       </div>
     </details>
 
@@ -435,7 +443,7 @@
 
       <h2 id="cta-title">Pasang di AI Kamu Sekarang</h2>
       <p>
-        Jalan di Gemini Web, ChatGPT, Claude Web (HP/Browser tanpa terminal), Antigravity, dan Claude Code.
+        Jalan di Gemini Web, ChatGPT, Claude Web (tanpa terminal), serta plugin native untuk Antigravity, Claude Code, Codex, dan Cursor. Lengkap dengan Delivery Gate <code>PASS/FAIL</code> dan script <code>audit.mjs</code>.
       </p>
 
       <div class="install-mode-tabs" role="tablist" aria-label="Pilih cara pakai">
@@ -470,6 +478,12 @@
       </div>
 
       <div id="panel-install-cli" class="install-panel" role="tabpanel">
+        <div class="cmd-preset-row" role="group" aria-label="Pilih perintah CLI atau plugin">
+          <button type="button" class="cmd-preset-btn is-active" aria-pressed="true" data-cmd-preset="npx skills add hudagraph/app-quality">CLI (Semua Agent)</button>
+          <button type="button" class="cmd-preset-btn" aria-pressed="false" data-cmd-preset="agy plugin install https://github.com/hudagraph/app-quality">Antigravity Plugin</button>
+          <button type="button" class="cmd-preset-btn" aria-pressed="false" data-cmd-preset="/plugin marketplace add https://github.com/hudagraph/app-quality&#10;/plugin install app-quality@app-quality">Claude Code Plugin</button>
+          <button type="button" class="cmd-preset-btn" aria-pressed="false" data-cmd-preset="node .agents/skills/app-quality-standard/scripts/audit.mjs .">Audit Script</button>
+        </div>
         <div class="copy-box">
           <code id="install-cmd">npx skills add hudagraph/app-quality</code>
           <button type="button" id="btn-copy-cmd" class="btn btn-primary">Salin</button>

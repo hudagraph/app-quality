@@ -8,6 +8,7 @@
   },
   "repository": "https://github.com/hudagraph/app-quality",
   "license": "MIT",
+  "icon": "./assets/icon.png",
   "keywords": ["agent-skills", "production-ready", "security", "web-app", "game-dev", "indonesia"],
   "skills": ["./skills/"]
 }

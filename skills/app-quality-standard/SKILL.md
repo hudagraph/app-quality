@@ -88,6 +88,30 @@ Panduan standar kualitas aplikasi siap produksi untuk memastikan setiap kode yan
 ## 6. Protokol Cara Kerja AI Agent
 
 1. **Analisis Awal:** Sebelum menghasilkan kode baru, periksa dampak arsitektur, potensi celah keamanan, serta implikasi performa.
-2. **Peringatan Proaktif:** Jika pengguna memberikan instruksi yang melanggar standar di atas (mis. menyarankan penyimpanan token di `localStorage` atau kueri tanpa parameterisasi), berikan peringatan proaktif beserta alternatif solusi yang aman.
-3. **Ringkasan Audit:** Pada akhir pengerjaan fitur utama atau saat audit rilis, berikan ringkasan singkat berupa checklist kualitas dari kode yang baru dibuat.
-4. **Checklist Go-Live:** Untuk audit kesiapan produksi secara menyeluruh, baca dan evaluasi menggunakan [references/go-live-checklist.md](./references/go-live-checklist.md). Lihat juga contoh skenario penggunaan di [examples/prompt-examples.md](./examples/prompt-examples.md).
+2. **Peringatan Proaktif:** Jika pengguna memberikan instruksi yang melanggar standar di atas (mis. menyarankan penyimpanan token di `localStorage` atau kueri tanpa parameterisasi), berikan peringatan proaktif beserta alternatif solusi yang aman. Jika pengguna tetap memaksa, kerjakan, tapi tandai item terkait sebagai `FAIL (disetujui user)` di Delivery Gate.
+3. **Audit Otomatis (Opsional):** Jika Node.js tersedia, jalankan `node <folder-skill-ini>/scripts/audit.mjs <root-project>` untuk pemindaian cepat (secret, token di `localStorage`, SQL rangkaian string, `console.log`, `.env`). Hasilnya **heuristik**: konfirmasi setiap temuan dengan membaca kodenya, jangan disalin mentah.
+4. **Delivery Gate:** Wajib dijalankan sebelum menyerahkan hasil (lihat bagian 7).
+5. **Checklist Go-Live:** Untuk audit kesiapan produksi secara menyeluruh, gunakan [references/go-live-checklist.md](./references/go-live-checklist.md). Contoh skenario ada di [examples/prompt-examples.md](./examples/prompt-examples.md).
+
+## 7. Delivery Gate (Wajib Sebelum Menyerahkan Hasil)
+
+Setiap item dilaporkan sebagai `PASS`, `FAIL`, atau `N/A`, dan **setiap `PASS` wajib disertai bukti konkret** (path file + baris, nama fungsi, atau hasil perintah yang benar-benar dijalankan). "Sudah aman" tanpa bukti dihitung `FAIL`.
+
+**Hard Gate (memblokir):** Jika ada satu saja `FAIL`, jangan nyatakan selesai. Perbaiki dulu, lalu jalankan ulang gate.
+
+- **H1 Secret:** Tidak ada API key, password, private key, atau token di kode/repo; `.env` tidak ter-commit.
+- **H2 Injeksi:** Semua query DB memakai parameter/ORM (bukan rangkaian string dari input user); input divalidasi di server.
+- **H3 Sesi:** Token autentikasi tidak disimpan di `localStorage`/`sessionStorage`; pakai cookie `HttpOnly` + `Secure` + `SameSite`.
+- **H4 Akses:** Endpoint/data yang dilindungi memeriksa otorisasi di backend (RBAC/RLS), bukan cuma menyembunyikan tombol di UI.
+- **H5 Feedback States:** Setiap aksi async yang disentuh punya Loading + Error state, dan aksi yang mengubah data tidak bisa dikirim ganda (tombol dinonaktifkan saat proses atau *idempotency key*).
+- **H6 Data Tak Terbatas:** Tidak ada endpoint list yang mengembalikan seluruh baris tanpa paginasi/limit.
+- **H7 Terverifikasi:** Kode benar-benar dijalankan/di-build/dites; sebutkan perintah dan hasilnya. Jika tidak bisa dijalankan di lingkungan ini, tulis `FAIL: belum diverifikasi` beserta langkah yang harus user jalankan.
+
+**Rekomendasi (tidak memblokir, tetap dilaporkan):** Empty + Success state, kontras WCAG AA, touch target `44px`, index FK, 3NF, anti N+1, WebP/AVIF + lazy load, caching, bebas `console.log`, `.env.example`, error monitoring, negative test.
+
+**Format laporan:**
+
+- **Full** (fitur baru, halaman/screen baru, endpoint baru, audit rilis): satu baris per item H1–H7, lalu daftar Rekomendasi yang belum terpenuhi.
+- **Scoped** (edit kecil: satu komponen, satu fungsi, perbaikan bug): hanya item yang disentuh perubahan, plus satu baris `Tidak tersentuh: H…`. Format ini **tidak boleh** dipakai untuk melewati item yang bisa rusak oleh perubahan (mis. ubah query tetap menyentuh H2 + H6, ubah form tetap menyentuh H5).
+
+Contoh baris yang benar: `H2 PASS: src/repo/order.ts:41 memakai db.query('... WHERE id = $1', [id])`.

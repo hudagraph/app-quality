@@ -75,5 +75,29 @@ Panduan standar kualitas pengembangan game lintas platform (**Mobile & Desktop**
 
 1. **Identifikasi Target & Engine:** Sebelum menulis kode game, pastikan target platform (**Mobile**, **Desktop**, atau **Cross-Platform**) dan engine/stack yang digunakan.
 2. **Peringatan Proaktif:** Jika pengguna meminta pola berbahaya — seperti menggerakkan karakter tanpa `deltaTime`, memakai `setInterval` untuk loop game, melupakan `touch-action: none` di mobile, membuat partikel/peluru baru tanpa pooling, atau mengirim skor leaderboard mentah ke backend — **berikan peringatan proaktif** beserta solusi yang sesuai standar.
-3. **Ringkasan Audit Kualitas:** Setelah fitur game selesai dibuat atau diaudit, berikan ringkasan singkat kepatuhan terhadap 5 pilar di atas.
-4. **Checklist Go-Live Game:** Untuk evaluasi menyeluruh sebelum rilis, gunakan [references/game-go-live-checklist.md](./references/game-go-live-checklist.md). Lihat contoh prompt pengujian di [examples/prompt-examples.md](./examples/prompt-examples.md).
+3. **Audit Otomatis (Opsional):** Jika Node.js tersedia, jalankan `node <folder-skill-ini>/scripts/audit.mjs <root-project> --profile game` untuk pemindaian cepat (`setInterval` loop, DPR tanpa batas, `touch-action`, secret, `console.log`). Hasilnya **heuristik**: konfirmasi setiap temuan dengan membaca kodenya.
+4. **Delivery Gate:** Wajib dijalankan sebelum menyerahkan hasil (lihat bagian 7).
+5. **Checklist Go-Live Game:** Untuk evaluasi menyeluruh sebelum rilis, gunakan [references/game-go-live-checklist.md](./references/game-go-live-checklist.md). Contoh prompt ada di [examples/prompt-examples.md](./examples/prompt-examples.md).
+
+## 7. Delivery Gate (Wajib Sebelum Menyerahkan Hasil)
+
+Setiap item dilaporkan sebagai `PASS`, `FAIL`, atau `N/A`, dan **setiap `PASS` wajib disertai bukti konkret** (path file + baris, nama fungsi, atau hasil perintah yang benar-benar dijalankan). "Sudah aman" tanpa bukti dihitung `FAIL`.
+
+**Hard Gate (memblokir):** Jika ada satu saja `FAIL`, jangan nyatakan selesai. Perbaiki dulu, lalu jalankan ulang gate.
+
+- **G1 Framerate-Independent:** Semua gerakan, timer, dan fisika memakai `deltaTime` ter-clamp atau *fixed timestep*; tidak ada `setInterval` sebagai game loop.
+- **G2 Auto-Pause:** Game berhenti + audio senyap saat `visibilitychange`/`blur`/background, dan kembali lewat overlay Pause.
+- **G3 Kontrol Sesuai Target:** Mobile: tombol `>= 48px` + `touch-action: none`. Desktop: WASD + Arrow, `Esc`/`P`, dan `Space`/panah tidak menggulir halaman.
+- **G4 Tanpa Leak:** Objek yang sering spawn (peluru, partikel, musuh) di-pool atau di-despawn saat keluar layar; tidak ada alokasi besar per frame.
+- **G5 Save Aman:** Save lokal punya `schemaVersion`, dibungkus `try/catch`, dan jatuh ke state awal saat data korup.
+- **G6 Server-Authoritative:** Skor/koin/leaderboard online divalidasi server; tidak ada secret di kode client. (`N/A` jika game murni offline.)
+- **G7 Terverifikasi:** Game benar-benar dijalankan; sebutkan cara uji (mis. tes pindah tab, spam tombol). Jika tidak bisa dijalankan di lingkungan ini, tulis `FAIL: belum diverifikasi` beserta langkah yang harus user jalankan.
+
+**Rekomendasi (tidak memblokir, tetap dilaporkan):** preload + progress bar, DPR maks `2`, Mute + Audio Unlock, safe area, restart `<= 2 klik`, *colorblind-safe*, opsi kurangi *screen shake*, bebas `console.log` di loop, error tracking.
+
+**Format laporan:**
+
+- **Full** (game baru, mode/level baru, audit rilis): satu baris per item G1–G7, lalu daftar Rekomendasi yang belum terpenuhi.
+- **Scoped** (edit kecil: satu mekanik, satu bug): hanya item yang disentuh perubahan, plus satu baris `Tidak tersentuh: G…`. Format ini **tidak boleh** dipakai untuk melewati item yang bisa rusak oleh perubahan (mis. ubah gerakan tetap menyentuh G1, ubah spawn musuh tetap menyentuh G4).
+
+Contoh baris yang benar: `G1 PASS: src/game/loop.js:22 dt = Math.min((now - last) / 1000, 0.05); player.x += speed * dt`.

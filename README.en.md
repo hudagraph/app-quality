@@ -57,6 +57,12 @@ No laptop or CLI needed—works on **free tiers** of Gemini Web, ChatGPT, and Cl
   ```bash
   npx skills add hudagraph/app-quality
   ```
+- **Native plugin (installs both skills):**
+  - Claude Code: `/plugin marketplace add https://github.com/hudagraph/app-quality` then `/plugin install app-quality@app-quality`
+  - Antigravity: `agy plugin install https://github.com/hudagraph/app-quality`
+  - Codex: `codex plugin marketplace add hudagraph/app-quality` then `codex plugin add app-quality@app-quality`
+  - Cursor: `agent plugin marketplace add https://github.com/hudagraph/app-quality`, then **Customize** → **app-quality** → **Install**
+  - Pick one route only (plugin, `npx skills add`, or manual copy) so the skills are not loaded twice.
 - Full step-by-step guide for all 5 platforms in [docs/INSTALL.md](./docs/INSTALL.md).
 
 <details>
@@ -89,6 +95,26 @@ Once installed, run this prompt on an existing repo:
 
 ---
 
+## Delivery Gate & Automated Audit
+
+The agent may not just claim "it's secure". Before handing over work, each skill requires a **`PASS` / `FAIL` / `N/A` report backed by evidence** (file path + line, or a command that was actually run). Any `FAIL` on a Hard Gate item blocks delivery:
+
+- **`app-quality-standard`:** H1 Secrets · H2 Injection · H3 Session tokens · H4 Backend authorization · H5 Loading/Error + no double-submit · H6 Pagination · H7 Actually run/tested
+- **`game-quality-standard`:** G1 `deltaTime` · G2 Auto-pause · G3 Touch/keyboard controls · G4 Pooling · G5 Safe saves · G6 Server-authoritative · G7 Actually played/tested
+
+Small edits may use a **scoped report** covering only the items they touch, never to skip an item the change could break.
+
+**Optional heuristic audit script** (Node.js 18+, read-only, zero dependencies, no network):
+
+```bash
+node .agents/skills/app-quality-standard/scripts/audit.mjs .
+node .agents/skills/game-quality-standard/scripts/audit.mjs . --profile game
+```
+
+It flags hardcoded secrets, tokens in `localStorage`, string-built SQL, committed `.env` files, `console.log`, `setInterval` game loops, and unclamped DPR, and exits `1` on any `FAIL` so it can run in CI. Findings are heuristic: confirm each one by reading the code.
+
+---
+
 ## Before vs After
 
 | Area | Default AI Output (Without Skill) | With `app-quality-standard` |
@@ -116,6 +142,7 @@ Once installed, run this prompt on an existing repo:
 - [x] **v1.0** — `app-quality-standard`: Core Web/App production rules + 15-point Go-Live Checklist.
 - [x] **v1.1** — Interactive Before vs After demos (`demo/`) & 4-platform install guide (`docs/INSTALL.md`).
 - [x] **v1.2** — `game-quality-standard`: Mobile & Desktop game rules + Live Canvas Demo (`demo/game.html`).
+- [x] **v1.2.1** — Evidence-backed `PASS/FAIL` Delivery Gate (H1–H7, G1–G7), read-only `audit.mjs`, native plugins for Claude Code / Antigravity / Codex / Cursor, and repo guardrail CI.
 - [ ] **v1.3** — **Security Deep Audit** skill (OWASP & RLS checklist for Supabase & Firebase) → [**Roadmap & Vote on Issue #1**](https://github.com/hudagraph/app-quality/issues/1).
 
 ---

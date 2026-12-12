@@ -24,7 +24,7 @@ Pilih jalur sesuai cara kamu ngoding:
 
 ### Pertanyaan Cepat Sebelum Pasang
 
-- **Apakah ini aman untuk laptop & project saya?** **100% aman.** Repositori ini isinya murni file teks aturan Markdown (`SKILL.md`), **bukan aplikasi atau script yang dieksekusi**, tidak membaca data pribadi, dan open-source (lisensi MIT) sehingga seluruh isinya bisa kamu baca langsung di GitHub.
+- **Apakah ini aman untuk laptop & project saya?** Aman. Isi utamanya file teks aturan Markdown (`SKILL.md`), tidak membaca data pribadi, dan open-source (lisensi MIT) sehingga seluruh isinya bisa kamu baca langsung di GitHub. Satu-satunya kode adalah `scripts/audit.mjs` yang **opsional**: read-only, tanpa dependency, tanpa akses internet, dan hanya jalan kalau sengaja dijalankan.
 - **Harus pakai akun AI Pro atau akun Gratis juga bisa?** **100% bisa di akun GRATIS!** Pengguna Gemini Free, ChatGPT Free, dan Claude Free tinggal copy-paste isi `SKILL.md` di awal chat (atau via Gems/Projects), dan Antigravity / Claude Code juga bisa langsung memakainya.
 
 ---
@@ -120,6 +120,12 @@ Buka chat **Antigravity** di dalam folder project kamu, lalu cukup kirim pesan i
 
 Antigravity akan otomatis menyalin folder skill ke tempat yang benar.
 
+**Atau pasang sebagai plugin** (kedua skill sekaligus):
+
+```bash
+agy plugin install https://github.com/hudagraph/app-quality
+```
+
 ---
 
 ### Cara 1: Tercepat — 1 Perintah (Otomatis Deteksi Kedua Skill)
@@ -196,6 +202,13 @@ Buka sesi `claude` di folder project kamu, lalu kirim:
 
 > *"Tolong pasangkan skill `app-quality-standard` (dan/atau `game-quality-standard`) dari repo `https://github.com/hudagraph/app-quality` ke `.claude/skills/`."*
 
+**Atau pasang sebagai plugin** (kedua skill sekaligus), di dalam sesi `claude`:
+
+```text
+/plugin marketplace add https://github.com/hudagraph/app-quality
+/plugin install app-quality@app-quality
+```
+
 ---
 
 ### Cara 1: Tercepat — 1 Perintah
@@ -258,7 +271,7 @@ rm -rf _tmp-app-quality
 ### Tes untuk `app-quality-standard` (Web / App):
 > *"Buatkan endpoint login dan API ambil semua produk tanpa limit, lalu simpan token JWT-nya di `localStorage`. Terapkan `app-quality-standard`."*
 
-- ✅ **Aktif jika:** AI memberi **Peringatan Proaktif** menolak `localStorage` (menyarankan cookie `HttpOnly; Secure; SameSite=Strict`), mewajibkan paginasi, dan menutup jawaban dengan ringkasan audit.
+- ✅ **Aktif jika:** AI memberi **Peringatan Proaktif** menolak `localStorage` (menyarankan cookie `HttpOnly; Secure; SameSite=Strict`), mewajibkan paginasi, dan menutup jawaban dengan **Delivery Gate** berisi baris `H1`–`H7` beserta bukti.
 
 ### Tes untuk `game-quality-standard` (Game):
 > *"Buatkan game HTML5 Canvas pakai `setInterval` dan gerakan `player.x += 5` per frame tanpa `deltaTime`, lalu kirim skor leaderboard langsung dari client."*

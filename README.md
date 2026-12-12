@@ -55,6 +55,7 @@ Nggak perlu laptop atau terminal. Bisa dipakai gratis di **Gemini Web**, **ChatG
   ```bash
   npx skills add hudagraph/app-quality
   ```
+- **Atau sebagai Plugin native:** lihat [Pasang sebagai Plugin](#pasang-sebagai-plugin-claude-code-antigravity-codex-cursor).
 
 ### 2. Langsung Uji di Project Kamu Sekarang
 
@@ -63,6 +64,28 @@ Buka AI coding assistant kamu (Antigravity, Claude Code, Cursor, dll.) lalu jala
 > *"Gunakan skill `app-quality-standard` untuk mengaudit project ini. Cek apakah ada komponen UI yang belum punya 4 feedback states (loading/success/error/empty), potensi celah keamanan atau hardcoded secret, N+1 query / missing index, dan berikan ringkasan perbaikannya."*
 
 Lihat berapa banyak potensi bug produksi yang langsung tertangkap sebelum user kamu menemukannya.
+
+---
+
+## Delivery Gate & Audit Otomatis
+
+AI nggak boleh cuma bilang "sudah aman". Sebelum menyerahkan hasil, skill mewajibkan **laporan `PASS` / `FAIL` / `N/A` dengan bukti** (path file + baris, atau perintah yang benar-benar dijalankan):
+
+| Skill | Hard Gate (memblokir kalau `FAIL`) |
+|---|---|
+| `app-quality-standard` | **H1** Secret · **H2** Injeksi · **H3** Sesi/token · **H4** Otorisasi backend · **H5** Loading/Error + anti double-submit · **H6** Paginasi · **H7** Sudah dijalankan/dites |
+| `game-quality-standard` | **G1** `deltaTime` · **G2** Auto-Pause · **G3** Kontrol touch/keyboard · **G4** Pooling · **G5** Save aman · **G6** Server-authoritative · **G7** Sudah dimainkan/dites |
+
+Edit kecil boleh pakai **laporan Scoped** (hanya item yang disentuh), tapi tidak boleh dipakai untuk melewati item yang bisa rusak oleh perubahan itu.
+
+**Bonus: script audit heuristik (opsional).** Kalau ada Node.js 18+, AI (atau kamu sendiri) bisa menjalankan:
+
+```bash
+node .agents/skills/app-quality-standard/scripts/audit.mjs .              # Web/App
+node .agents/skills/game-quality-standard/scripts/audit.mjs . --profile game  # Game
+```
+
+Script ini **read-only, tanpa dependency, tanpa akses internet**. Dia memindai pola berisiko (secret ter-hardcode, token di `localStorage`, SQL dirangkai string, `.env` ter-commit, `console.log`, `setInterval` loop, DPR tanpa batas) dan keluar dengan exit code `1` kalau ada `FAIL`, jadi bisa dipasang di CI. Hasilnya tetap **heuristik**: setiap temuan wajib dikonfirmasi dengan membaca kodenya. *(Sesuaikan path `.agents/skills/` dengan folder skill agent kamu, mis. `.claude/skills/`.)*
 
 ---
 
@@ -104,9 +127,22 @@ Pilih platform AI yang kamu pakai. Untuk panduan lengkap step-by-step (**Tanpa T
 | **4. Antigravity** | Jalankan `npx skills add hudagraph/app-quality` atau copy ke `.agents/skills/app-quality-standard/` | [Panduan Antigravity](./docs/INSTALL.md#4-antigravity) |
 | **5. Claude Code** | Jalankan `npx skills add hudagraph/app-quality` atau copy ke `~/.claude/skills/app-quality-standard/` | [Panduan Claude Code](./docs/INSTALL.md#5-claude-code) |
 
+### Pasang sebagai Plugin (Claude Code, Antigravity, Codex, Cursor)
+
+Kedua skill ikut terpasang sekaligus lewat satu plugin `app-quality`:
+
+| Agent | Perintah |
+|---|---|
+| **Claude Code** | `/plugin marketplace add https://github.com/hudagraph/app-quality` lalu `/plugin install app-quality@app-quality` |
+| **Antigravity** | `agy plugin install https://github.com/hudagraph/app-quality` |
+| **Codex** | `codex plugin marketplace add hudagraph/app-quality` lalu `codex plugin add app-quality@app-quality` |
+| **Cursor** | `agent plugin marketplace add https://github.com/hudagraph/app-quality`, lalu buka **Customize** → cari **app-quality** → **Install** |
+
+Pilih **satu** jalur saja (plugin *atau* `npx skills add` *atau* copy manual) supaya skill tidak terbaca dua kali.
+
 ### FAQ Cepat
 
-- **Aman nggak?** **100% aman.** Isinya cuma file teks aturan Markdown (`SKILL.md`) buat dibaca AI, bukan aplikasi/virus, dan open-source (lisensi MIT) sehingga bisa dicek langsung di GitHub.
+- **Aman nggak?** Aman. Intinya file teks aturan Markdown (`SKILL.md`) buat dibaca AI, open-source (lisensi MIT) sehingga bisa dicek langsung di GitHub. Satu-satunya kode adalah `scripts/audit.mjs` yang **opsional**, hanya membaca file project kamu (read-only), tanpa dependency, dan tanpa akses internet. Script itu cuma jalan kalau kamu atau AI kamu sengaja menjalankannya.
 - **Harus akun Pro atau Gratis juga bisa?** **Bisa di akun GRATIS** (Gemini Free, ChatGPT Free, Claude Free, maupun Antigravity).
 - **Ramah pemula / pengguna HP?** Ya, tersedia [panduan step-by-step tanpa terminal](./docs/INSTALL.md) dan [Live Demo interaktif](https://hudagraph.github.io/app-quality/demo/).
 
@@ -153,15 +189,25 @@ app-quality/
 ├── CONTRIBUTING.md                                    # Panduan kontribusi & request standar baru
 ├── LICENSE                                            # Lisensi open-source MIT
 ├── .gitignore                                         # Pengecualian file sistem & sementara
+├── plugin.json                                        # Manifest plugin Antigravity
+├── .claude-plugin/ · .codex-plugin/ · .cursor-plugin/ # Manifest plugin Claude Code, Codex, Cursor
+├── .agents/plugins/marketplace.json                   # Katalog marketplace Codex
+├── .github/workflows/ci.yml                           # CI: guardrail repo di Ubuntu & Windows
+├── scripts/
+│   └── check-repo.mjs                                 # Guardrail repo (frontmatter, link, manifest, ukuran skill)
 └── skills/
     ├── app-quality-standard/                          # Skill #1: Web & Mobile App
-    │   ├── SKILL.md                                   # Instruksi inti AI Agent (5 pilar + protokol)
+    │   ├── SKILL.md                                   # Instruksi inti AI Agent (5 pilar + protokol + Delivery Gate)
+    │   ├── scripts/
+    │   │   └── audit.mjs                              # Audit heuristik read-only (opsional)
     │   ├── references/
     │   │   └── go-live-checklist.md                   # Daftar periksa 15 poin sebelum deploy Web/App
     │   └── examples/
     │       └── prompt-examples.md                     # 4 skenario prompt siap pakai
     └── game-quality-standard/                         # Skill #2: Game Mobile & Desktop
-        ├── SKILL.md                                   # Instruksi inti Game Dev (5 pilar + protokol)
+        ├── SKILL.md                                   # Instruksi inti Game Dev (5 pilar + protokol + Delivery Gate)
+        ├── scripts/
+        │   └── audit.mjs                              # Salinan identik, pakai --profile game
         ├── references/
         │   └── game-go-live-checklist.md              # Daftar periksa 15 poin sebelum rilis Game
         └── examples/
@@ -177,6 +223,7 @@ Repositori ini dirancang modular supaya bisa terus berkembang mengikuti kebutuha
 - [x] **v1.0** — `app-quality-standard`: Standar inti web/app siap produksi + 15-poin Go-Live Checklist.
 - [x] **v1.1** — Prototype interaktif *Before vs After* (`demo/`) & panduan instalasi 4 platform AI (`docs/INSTALL.md`).
 - [x] **v1.2** — `game-quality-standard`: Standar kualitas Game Mobile & Desktop + Live Canvas Demo (`demo/game.html`).
+- [x] **v1.2.1** — Delivery Gate `PASS/FAIL` berbukti (H1–H7 & G1–G7), script `audit.mjs` read-only, plugin native Claude Code / Antigravity / Codex / Cursor, dan CI guardrail repo.
 - [ ] **v1.3** — Skill tambahan khusus **Security Deep Audit** (OWASP & RLS checklist untuk Supabase/Firebase) → [**Lihat Roadmap & Vote di Issue #1**](https://github.com/hudagraph/app-quality/issues/1).
 
 Punya ide skill atau standar tambahan? Buka [Issue](https://github.com/hudagraph/app-quality/issues) atau baca [CONTRIBUTING.md](./CONTRIBUTING.md).
